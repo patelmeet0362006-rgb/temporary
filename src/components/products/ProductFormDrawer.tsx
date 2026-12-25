@@ -7,7 +7,9 @@ import type {
   Product,
   UpdateProductPayload,
 } from '../../types/product';
+import { generateUniqueEan13 } from '../../utils/barcode';
 import { formatINR } from '../../utils/formatters';
+import { MotionDrawer } from '../motion/Overlay';
 import { Button } from '../ui/Button';
 
 interface ProductFormDrawerProps {
@@ -99,8 +101,6 @@ export function ProductFormDrawer({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, submitting, onClose]);
 
-  if (!open) return null;
-
   const parsedCost = Number(costPrice);
   const parsedSell = Number(sellingPrice);
   const hasValidPrices =
@@ -183,6 +183,24 @@ export function ProductFormDrawer({
     };
   };
 
+  const handleGenerateBarcode = () => {
+    const otherBarcodes = existingProducts
+      .filter((item) => item.id !== editingProduct?.id)
+      .map((item) => item.barcode);
+    try {
+      setBarcode(generateUniqueEan13(otherBarcodes));
+      setErrors((prev) => ({ ...prev, barcode: undefined }));
+    } catch (err) {
+      setErrors((prev) => ({
+        ...prev,
+        barcode:
+          err instanceof Error
+            ? err.message
+            : 'Unable to generate a barcode. Enter one manually.',
+      }));
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
@@ -220,32 +238,27 @@ export function ProductFormDrawer({
   };
 
   const fieldBase = (hasError?: string) =>
-    `w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] transition-colors ${
+    `w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] transition-colors ${
       hasError
-        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/12'
-        : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+        ? 'border-[#A62E37] focus:border-[#A62E37] focus:ring-[#A62E37]/12'
+        : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
     }`;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="product-drawer-title"
+    <MotionDrawer
+      open={open}
+      onClose={onClose}
+      dismissible={!submitting}
+      label={editingProduct ? 'Edit Product' : 'Add Product'}
+      labelledBy="product-drawer-title"
+      panelClassName="relative w-full max-w-[480px] h-full bg-surface border-l border-line shadow-panel flex flex-col"
     >
-      <div
-        className="fixed inset-0 bg-[#161920]/40"
-        onClick={() => !submitting && onClose()}
-        aria-hidden="true"
-      />
-
-      <div className="relative w-full max-w-[480px] h-full bg-white border-l border-[#E2E4E9] shadow-[0_12px_32px_rgba(22,25,32,0.14)] flex flex-col">
-        <div className="px-6 py-4 border-b border-[#E2E4E9] flex items-start justify-between gap-4">
+        <div className="px-6 py-4 border-b border-[#E8DDD0] flex items-start justify-between gap-4">
           <div>
-            <h2 id="product-drawer-title" className="text-[17px] font-semibold text-[#161920]">
+            <h2 id="product-drawer-title" className="text-[17px] font-semibold text-[#7D2435]">
               {editingProduct ? 'Edit Product' : 'Add Product'}
             </h2>
-            <p className="text-[12px] text-[#5C6470] mt-0.5">
+            <p className="text-[12px] text-[#6E5C60] mt-0.5">
               {editingProduct
                 ? `Updating ${editingProduct.sku} · prices in ₹ (INR)`
                 : 'Enter product details, barcode, pricing, and reorder threshold.'}
@@ -255,7 +268,7 @@ export function ProductFormDrawer({
             type="button"
             disabled={submitting}
             onClick={onClose}
-            className="p-1.5 rounded-[6px] text-[#5C6470] hover:bg-[#F4F5F7] hover:text-[#161920] cursor-pointer disabled:opacity-40"
+            className="p-1.5 rounded-[6px] text-[#6E5C60] hover:bg-[#F4EEE4] hover:text-[#7D2435] cursor-pointer disabled:opacity-40"
             aria-label="Close form"
           >
             <X className="w-4 h-4" />
@@ -266,7 +279,7 @@ export function ProductFormDrawer({
           {submitError && (
             <div
               role="alert"
-              className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#B42318]"
+              className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#A62E37]"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span className="leading-relaxed">{submitError}</span>
@@ -274,8 +287,8 @@ export function ProductFormDrawer({
           )}
 
           <div>
-            <label htmlFor="prod-name" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Product Name <span className="text-[#B42318]">*</span>
+            <label htmlFor="prod-name" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Product Name <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="prod-name"
@@ -288,13 +301,13 @@ export function ProductFormDrawer({
               placeholder="Enter product name"
               className={fieldBase(errors.name)}
             />
-            {errors.name && <p className="mt-1 text-[11px] text-[#B42318]">{errors.name}</p>}
+            {errors.name && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.name}</p>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label htmlFor="prod-sku" className="block text-[13px] font-medium text-[#161920] mb-1">
-                SKU <span className="text-[#B42318]">*</span>
+              <label htmlFor="prod-sku" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                SKU <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="prod-sku"
@@ -307,13 +320,22 @@ export function ProductFormDrawer({
                 placeholder="SKU-001"
                 className={`${fieldBase(errors.sku)} font-[var(--font-mono)] uppercase`}
               />
-              {errors.sku && <p className="mt-1 text-[11px] text-[#B42318]">{errors.sku}</p>}
+              {errors.sku && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.sku}</p>}
             </div>
 
             <div>
-              <label htmlFor="prod-barcode" className="block text-[13px] font-medium text-[#161920] mb-1">
-                Barcode <span className="text-[#B42318]">*</span>
-              </label>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <label htmlFor="prod-barcode" className="block text-[13px] font-medium text-[#7D2435]">
+                  Barcode <span className="text-[#A62E37]">*</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={handleGenerateBarcode}
+                  className="text-[12px] font-medium text-[#7D2435] hover:underline cursor-pointer"
+                >
+                  Generate unique code
+                </button>
+              </div>
               <input
                 id="prod-barcode"
                 type="text"
@@ -323,17 +345,27 @@ export function ProductFormDrawer({
                   if (errors.barcode) setErrors((p) => ({ ...p, barcode: undefined }));
                 }}
                 placeholder="Numeric or alphanumeric"
+                aria-invalid={Boolean(errors.barcode)}
+                aria-describedby={errors.barcode ? 'prod-barcode-error' : 'prod-barcode-hint'}
                 className={`${fieldBase(errors.barcode)} font-[var(--font-mono)]`}
               />
-              {errors.barcode && <p className="mt-1 text-[11px] text-[#B42318]">{errors.barcode}</p>}
+              {errors.barcode ? (
+                <p id="prod-barcode-error" className="mt-1 text-[11px] text-[#A62E37]">
+                  {errors.barcode}
+                </p>
+              ) : (
+                <p id="prod-barcode-hint" className="mt-1 text-[11px] text-[#6E5C60]">
+                  One unique barcode per product variant. Generated codes use in-store EAN-13.
+                </p>
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {categories.length > 0 && (
               <div>
-                <label htmlFor="prod-category" className="block text-[13px] font-medium text-[#161920] mb-1">
-                  Category <span className="text-[#B42318]">*</span>
+                <label htmlFor="prod-category" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                  Category <span className="text-[#A62E37]">*</span>
                 </label>
                 <select
                   id="prod-category"
@@ -356,8 +388,8 @@ export function ProductFormDrawer({
 
             {(categories.length === 0 || categorySelection === '__new__') && (
               <div className={categories.length === 0 ? 'sm:col-span-2' : ''}>
-                <label htmlFor="prod-new-cat" className="block text-[13px] font-medium text-[#161920] mb-1">
-                  {categories.length === 0 ? 'Category' : 'New Category'} <span className="text-[#B42318]">*</span>
+                <label htmlFor="prod-new-cat" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                  {categories.length === 0 ? 'Category' : 'New Category'} <span className="text-[#A62E37]">*</span>
                 </label>
                 <input
                   id="prod-new-cat"
@@ -370,15 +402,15 @@ export function ProductFormDrawer({
                   placeholder="Enter category name"
                   className={fieldBase(errors.category)}
                 />
-                {errors.category && <p className="mt-1 text-[11px] text-[#B42318]">{errors.category}</p>}
+                {errors.category && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.category}</p>}
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E2E4E9]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E8DDD0]">
             <div>
-              <label htmlFor="prod-cost" className="block text-[13px] font-medium text-[#161920] mb-1">
-                Cost Price (₹) <span className="text-[#B42318]">*</span>
+              <label htmlFor="prod-cost" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                Cost Price (₹) <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="prod-cost"
@@ -393,12 +425,12 @@ export function ProductFormDrawer({
                 placeholder="0.00"
                 className={`${fieldBase(errors.costPrice)} font-[var(--font-mono)] tabular-nums`}
               />
-              {errors.costPrice && <p className="mt-1 text-[11px] text-[#B42318]">{errors.costPrice}</p>}
+              {errors.costPrice && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.costPrice}</p>}
             </div>
 
             <div>
-              <label htmlFor="prod-sell" className="block text-[13px] font-medium text-[#161920] mb-1">
-                Selling Price (₹) <span className="text-[#B42318]">*</span>
+              <label htmlFor="prod-sell" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                Selling Price (₹) <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="prod-sell"
@@ -414,7 +446,7 @@ export function ProductFormDrawer({
                 className={`${fieldBase(errors.sellingPrice)} font-[var(--font-mono)] tabular-nums`}
               />
               {errors.sellingPrice && (
-                <p className="mt-1 text-[11px] text-[#B42318]">{errors.sellingPrice}</p>
+                <p className="mt-1 text-[11px] text-[#A62E37]">{errors.sellingPrice}</p>
               )}
             </div>
           </div>
@@ -423,8 +455,8 @@ export function ProductFormDrawer({
             <div
               className={`rounded-[6px] border px-3.5 py-2.5 flex items-center justify-between text-[12px] ${
                 belowCost
-                  ? 'bg-[#FEF3F2] border-[#FECACA] text-[#B42318]'
-                  : 'bg-[#F4F5F7] border-[#E2E4E9] text-[#343942]'
+                  ? 'bg-[#FCEEEF] border-[#F3C6C9] text-[#A62E37]'
+                  : 'bg-[#F4EEE4] border-[#E8DDD0] text-[#4A3B3F]'
               }`}
             >
               <span className="inline-flex items-center gap-1.5 font-medium">
@@ -437,24 +469,24 @@ export function ProductFormDrawer({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E2E4E9]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E8DDD0]">
             {editingProduct ? (
               <div>
-                <span className="block text-[13px] font-medium text-[#161920] mb-1">
+                <span className="block text-[13px] font-medium text-[#7D2435] mb-1">
                   Current Stock
                 </span>
-                <div className="w-full h-10 px-3 flex items-center justify-between text-[13px] font-[var(--font-mono)] text-[#5C6470] bg-[#F4F5F7] border border-[#E2E4E9] rounded-[6px]">
+                <div className="w-full h-10 px-3 flex items-center justify-between text-[13px] font-[var(--font-mono)] text-[#6E5C60] bg-[#F4EEE4] border border-[#E8DDD0] rounded-[6px]">
                   <span className="tabular-nums">{editingProduct.stockQty} units</span>
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
-                <p className="mt-1 text-[11px] text-[#5C6470] leading-snug">
+                <p className="mt-1 text-[11px] text-[#6E5C60] leading-snug">
                   Adjusted via purchases, sales, returns, or logged inventory movements.
                 </p>
               </div>
             ) : (
               <div>
-                <label htmlFor="prod-stock" className="block text-[13px] font-medium text-[#161920] mb-1">
-                  Opening Stock <span className="text-[#B42318]">*</span>
+                <label htmlFor="prod-stock" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                  Opening Stock <span className="text-[#A62E37]">*</span>
                 </label>
                 <input
                   id="prod-stock"
@@ -470,14 +502,14 @@ export function ProductFormDrawer({
                   className={`${fieldBase(errors.openingStockQty)} font-[var(--font-mono)] tabular-nums`}
                 />
                 {errors.openingStockQty && (
-                  <p className="mt-1 text-[11px] text-[#B42318]">{errors.openingStockQty}</p>
+                  <p className="mt-1 text-[11px] text-[#A62E37]">{errors.openingStockQty}</p>
                 )}
               </div>
             )}
 
             <div>
-              <label htmlFor="prod-threshold" className="block text-[13px] font-medium text-[#161920] mb-1">
-                Reorder Threshold <span className="text-[#B42318]">*</span>
+              <label htmlFor="prod-threshold" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                Reorder Threshold <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="prod-threshold"
@@ -493,13 +525,13 @@ export function ProductFormDrawer({
                 className={`${fieldBase(errors.minThreshold)} font-[var(--font-mono)] tabular-nums`}
               />
               {errors.minThreshold && (
-                <p className="mt-1 text-[11px] text-[#B42318]">{errors.minThreshold}</p>
+                <p className="mt-1 text-[11px] text-[#A62E37]">{errors.minThreshold}</p>
               )}
             </div>
           </div>
 
           <div>
-            <label htmlFor="prod-desc" className="block text-[13px] font-medium text-[#161920] mb-1">
+            <label htmlFor="prod-desc" className="block text-[13px] font-medium text-[#7D2435] mb-1">
               Notes (optional)
             </label>
             <textarea
@@ -508,12 +540,12 @@ export function ProductFormDrawer({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Optional description or shelf note"
-              className="w-full px-3 py-2 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border border-[#E2E4E9] rounded-[6px] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12 resize-none"
+              className="w-full px-3 py-2 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border border-[#E8DDD0] rounded-[6px] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12 resize-none"
             />
           </div>
         </form>
 
-        <div className="px-6 py-4 border-t border-[#E2E4E9] flex items-center justify-end gap-2.5">
+        <div className="px-6 py-4 border-t border-[#E8DDD0] flex items-center justify-end gap-2.5">
           <Button variant="secondary" size="md" onClick={onClose} disabled={submitting}>
             Cancel
           </Button>
@@ -521,7 +553,6 @@ export function ProductFormDrawer({
             {editingProduct ? 'Save Changes' : 'Add Product'}
           </Button>
         </div>
-      </div>
-    </div>
+    </MotionDrawer>
   );
 }

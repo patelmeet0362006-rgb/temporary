@@ -5,8 +5,10 @@ coverage/
 .DS_Store
 *.log
 *.zip
+*.tsbuildinfo
 .env*
 !.env.example
+.vercel/
 __pycache__/
 *.pyc
 .venv/

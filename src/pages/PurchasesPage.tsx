@@ -18,8 +18,9 @@ import {
   SuccessBanner,
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isBackendConfigured } from '../services/api';
 import { fetchProducts } from '../services/productService';
 import { createPurchase, fetchPurchases } from '../services/purchaseService';
@@ -183,19 +184,19 @@ export function PurchasesPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Purchase Management
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Record incoming stock purchases from suppliers and track payment status.
           </p>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
           <Link
             to="/purchase-returns"
-            className="inline-flex items-center gap-1.5 h-9 sm:h-8 px-3 rounded-[6px] border border-[#CBCFD8] bg-white text-[13px] font-medium text-[#161920] hover:bg-[#F8F9FB] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 h-9 sm:h-8 px-3 rounded-[6px] border border-[#D8C7AE] bg-white text-[13px] font-medium text-[#7D2435] hover:bg-[#FBF7F1] whitespace-nowrap"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#5C6470]" aria-hidden="true" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#6E5C60]" aria-hidden="true" />
             Purchase Returns
           </Link>
           <Button variant="secondary" size="sm" onClick={() => void loadData()} loading={loading}>
@@ -221,7 +222,7 @@ export function PurchasesPage() {
 
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
 
-      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E4E9] overflow-hidden">
+      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8DDD0] overflow-hidden">
         {[
           { label: 'Total Orders', value: summary ? String(summary.totalOrders) : '—', sub: 'Recorded purchases' },
           { label: 'Total Spend', value: summary ? formatINR(summary.totalSpend) : '—', sub: 'Including tax' },
@@ -229,14 +230,16 @@ export function PurchasesPage() {
           { label: 'Units Received', value: summary ? String(summary.unitsReceived) : '—', sub: 'Stock-in total' },
         ].map((m) => (
           <div key={m.label} className="p-4 sm:p-5">
-            <div className="text-[12px] font-medium text-[#5C6470]">{m.label}</div>
-            <div className="text-[22px] font-semibold text-[#161920] tabular-nums mt-1.5 leading-none">
+            <div className="text-[12px] font-medium text-[#6E5C60]">{m.label}</div>
+            <div className="text-[22px] font-semibold text-[#7D2435] tabular-nums mt-1.5 leading-none">
               {m.value}
             </div>
-            <div className="text-[11px] text-[#7E8794] mt-1.5">{m.sub}</div>
+            <div className="text-[11px] text-[#9A888C] mt-1.5">{m.sub}</div>
           </div>
         ))}
       </Card>
+
+      {loading && !error && <ListSkeleton label="Loading purchases" rows={5} />}
 
       {error && (
         <ErrorState title="Unable to load purchases" description={error} onRetry={() => void loadData()} />
@@ -255,18 +258,18 @@ export function PurchasesPage() {
 
       {!error && !loading && purchases.length > 0 && (
         <Card className="overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-[#E2E4E9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-[#E8DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 text-[#5C6470] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+              <Search className="w-3.5 h-3.5 text-[#6E5C60] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search reference # or supplier"
-                className="w-full h-9 pl-8 pr-8 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-9 pl-8 pr-8 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
               {search && (
-                <button type="button" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5C6470] cursor-pointer">
+                <button type="button" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] cursor-pointer">
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -274,7 +277,7 @@ export function PurchasesPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | PurchasePaymentStatus)}
-              className="h-9 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="h-9 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             >
               <option value="all">All Statuses</option>
               <option value="paid">Paid</option>
@@ -294,16 +297,16 @@ export function PurchasesPage() {
                   <th className="py-2.5 px-4 sm:px-5 whitespace-nowrap">Payment</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+              <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                 {filtered.map((po) => (
-                  <tr key={po.id} className="hover:bg-[#F8F9FB]">
-                    <td className="py-3 px-4 sm:px-5 font-[var(--font-mono)] text-[12px] font-medium text-[#161920]">
+                  <tr key={po.id} className="hover:bg-[#FBF7F1]">
+                    <td className="py-3 px-4 sm:px-5 font-[var(--font-mono)] text-[12px] font-medium text-[#7D2435]">
                       {po.referenceNumber}
                     </td>
-                    <td className="py-3 px-4 font-medium text-[#161920]">{po.supplierName}</td>
-                    <td className="py-3 px-4 text-[#5C6470]">{po.purchaseDate}</td>
+                    <td className="py-3 px-4 font-medium text-[#7D2435]">{po.supplierName}</td>
+                    <td className="py-3 px-4 text-[#6E5C60]">{po.purchaseDate}</td>
                     <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{po.items.length}</td>
-                    <td className="py-3 px-4 text-right font-[var(--font-mono)] font-medium tabular-nums text-[#161920]">
+                    <td className="py-3 px-4 text-right font-[var(--font-mono)] font-medium tabular-nums text-[#7D2435]">
                       {formatINR(po.totalAmount, true)}
                     </td>
                     <td className="py-3 px-4 sm:px-5">
@@ -339,7 +342,7 @@ export function PurchasesPage() {
       >
         <form id="purchase-form" onSubmit={handleSubmit} noValidate className="space-y-4">
           {formError && (
-            <div role="alert" className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#B42318]">
+            <div role="alert" className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#A62E37]">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{formError}</span>
             </div>
@@ -347,14 +350,14 @@ export function PurchasesPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label htmlFor="po-supplier" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-                Supplier <span className="text-[#B42318]">*</span>
+              <label htmlFor="po-supplier" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+                Supplier <span className="text-[#A62E37]">*</span>
               </label>
               <select
                 id="po-supplier"
                 value={supplierId}
                 onChange={(e) => setSupplierId(e.target.value)}
-                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
               >
                 <option value="">Select supplier…</option>
                 {suppliers.map((s) => (
@@ -365,8 +368,8 @@ export function PurchasesPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="po-ref" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-                Invoice / PO ref <span className="text-[#B42318]">*</span>
+              <label htmlFor="po-ref" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+                Invoice / PO ref <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="po-ref"
@@ -374,14 +377,14 @@ export function PurchasesPage() {
                 value={referenceNumber}
                 onChange={(e) => setReferenceNumber(e.target.value)}
                 placeholder="Supplier bill number"
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label htmlFor="po-date" className="block text-[12px] font-medium text-[#5C6470] mb-1">
+              <label htmlFor="po-date" className="block text-[12px] font-medium text-[#6E5C60] mb-1">
                 Purchase date
               </label>
               <input
@@ -389,18 +392,18 @@ export function PurchasesPage() {
                 type="date"
                 value={purchaseDate}
                 onChange={(e) => setPurchaseDate(e.target.value)}
-                className="w-full h-9 px-2.5 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-9 px-2.5 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
             </div>
             <div>
-              <label htmlFor="po-status" className="block text-[12px] font-medium text-[#5C6470] mb-1">
+              <label htmlFor="po-status" className="block text-[12px] font-medium text-[#6E5C60] mb-1">
                 Payment status
               </label>
               <select
                 id="po-status"
                 value={paymentStatus}
                 onChange={(e) => setPaymentStatus(e.target.value as PurchasePaymentStatus)}
-                className="w-full h-9 px-2.5 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-9 px-2.5 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
               >
                 <option value="paid">Paid</option>
                 <option value="partial">Partial</option>
@@ -408,7 +411,7 @@ export function PurchasesPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="po-tax" className="block text-[12px] font-medium text-[#5C6470] mb-1">
+              <label htmlFor="po-tax" className="block text-[12px] font-medium text-[#6E5C60] mb-1">
                 Tax / GST (%)
               </label>
               <input
@@ -419,18 +422,18 @@ export function PurchasesPage() {
                 step="0.1"
                 value={taxRatePercent}
                 onChange={(e) => setTaxRatePercent(e.target.value)}
-                className="w-full h-9 px-2.5 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-9 px-2.5 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
             </div>
           </div>
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-medium text-[#161920]">Line Items</span>
+              <span className="text-[13px] font-medium text-[#7D2435]">Line Items</span>
               <button
                 type="button"
                 onClick={() => setLines((prev) => [...prev, { productId: '', quantity: '1', unitCost: '' }])}
-                className="text-[12px] font-medium text-[#254E8A] hover:underline cursor-pointer"
+                className="text-[12px] font-medium text-[#7D2435] hover:underline cursor-pointer"
               >
                 + Add line
               </button>
@@ -451,7 +454,7 @@ export function PurchasesPage() {
                     );
                   }}
                   aria-label={`Line item ${index + 1} product`}
-                  className="col-span-6 h-9 px-2.5 text-[12px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                  className="col-span-6 h-9 px-2.5 text-[12px] bg-white border border-[#E8DDD0] rounded-[6px]"
                 >
                   <option value="">Select product…</option>
                   {products.map((p) => (
@@ -470,7 +473,7 @@ export function PurchasesPage() {
                   }
                   placeholder="Qty"
                   aria-label={`Line item ${index + 1} quantity`}
-                  className="col-span-2 h-9 px-2 text-[12px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                  className="col-span-2 h-9 px-2 text-[12px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
                 />
                 <input
                   type="number"
@@ -482,13 +485,13 @@ export function PurchasesPage() {
                   }
                   placeholder="Cost ₹"
                   aria-label={`Line item ${index + 1} unit cost`}
-                  className="col-span-3 h-9 px-2 text-[12px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                  className="col-span-3 h-9 px-2 text-[12px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
                 />
                 <button
                   type="button"
                   disabled={lines.length === 1}
                   onClick={() => setLines((prev) => prev.filter((_, idx) => idx !== index))}
-                  className="col-span-1 flex justify-center text-[#B42318] disabled:opacity-30 cursor-pointer"
+                  className="col-span-1 flex justify-center text-[#A62E37] disabled:opacity-30 cursor-pointer"
                   aria-label="Remove line"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -497,23 +500,23 @@ export function PurchasesPage() {
             ))}
           </div>
 
-          <div className="bg-[#F8F9FB] border border-[#E2E4E9] rounded-[6px] p-3.5 space-y-1.5 text-[12px]">
-            <div className="flex justify-between text-[#5C6470]">
+          <div className="bg-[#FBF7F1] border border-[#E8DDD0] rounded-[6px] p-3.5 space-y-1.5 text-[12px]">
+            <div className="flex justify-between text-[#6E5C60]">
               <span>Subtotal</span>
               <span className="font-[var(--font-mono)] tabular-nums">{formatINR(draftSubtotal, true)}</span>
             </div>
-            <div className="flex justify-between text-[#5C6470]">
+            <div className="flex justify-between text-[#6E5C60]">
               <span>Tax ({taxRatePercent || 0}%)</span>
               <span className="font-[var(--font-mono)] tabular-nums">{formatINR(draftTax, true)}</span>
             </div>
-            <div className="flex justify-between font-semibold text-[#161920] pt-1 border-t border-[#E2E4E9]">
+            <div className="flex justify-between font-semibold text-[#7D2435] pt-1 border-t border-[#E8DDD0]">
               <span>Total Purchase Value</span>
               <span className="font-[var(--font-mono)] tabular-nums">{formatINR(draftTotal, true)}</span>
             </div>
           </div>
 
           <div>
-            <label htmlFor="po-notes" className="block text-[12px] font-medium text-[#5C6470] mb-1">
+            <label htmlFor="po-notes" className="block text-[12px] font-medium text-[#6E5C60] mb-1">
               Notes (optional)
             </label>
             <textarea
@@ -522,7 +525,7 @@ export function PurchasesPage() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Delivery note or batch details"
-              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             />
           </div>
         </form>

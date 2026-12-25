@@ -1,58 +1,116 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Approved RetailIQ palette: Obsidian Ink + Deep Sapphire + Muted Iris */
-  --color-obsidian: #161920;
-  --color-obsidian-hover: #272C36;
-  --color-sapphire: #254E8A;
-  --color-sapphire-hover: #1C3D6E;
-  --color-sapphire-soft: #EEF3FA;
-  --color-iris: #5B4394;
-  --color-iris-hover: #4A357A;
-  --color-iris-soft: #F4F1FA;
-  --color-iris-border: #DED6EE;
+  /* RetailIQ approved brand palette — Burgundy & Champagne (light theme) */
+  --color-warm-white: #faf8f4;
+  --color-burgundy: #7d2435;
+  --color-burgundy-hover: #641b2a;
+  --color-burgundy-deep: #561622;
+  --color-burgundy-soft: #f8eaec;
+  --color-burgundy-border: #ebcbd0;
+  --color-burgundy-on-dark: #efb9c2;
 
-  /* Neutral light-theme surfaces & ink */
-  --color-canvas: #F4F5F7;
-  --color-rail: #ECEEF2;
-  --color-surface: #FFFFFF;
-  --color-row-hover: #F8F9FB;
-  --color-border-subtle: #E2E4E9;
-  --color-border-strong: #CBCFD8;
-  --color-ink-body: #343942;
-  --color-ink-muted: #5C6470;
+  --color-coral: #e64b55;
+  --color-coral-hover: #d83b46;
+  --color-coral-deep: #c73a45;
+  --color-coral-press: #b02f39;
+  --color-coral-soft: #fdecec;
+  --color-coral-border: #f6c6c9;
 
-  /* Semantic tokens (WCAG AA compliant) */
-  --color-pewter: #525B6B;
-  --color-positive: #166534;
-  --color-positive-soft: #F0FDF4;
-  --color-warning: #A16207;
-  --color-warning-soft: #FEFCE8;
-  --color-danger: #B42318;
-  --color-danger-soft: #FEF3F2;
+  --color-champagne: #e9d8b8;
+  --color-champagne-hover: #dfcba4;
+  --color-champagne-soft: #f7efe1;
+  --color-champagne-border: #e2d1b2;
+  --color-champagne-deep: #b08d4f;
+  --color-champagne-ink: #6b5220;
+  --color-champagne-ink-hover: #57421a;
+
+  /* Ink scale: deep burgundy for headings/nav, warm charcoal for reading text */
+  --color-ink: #7d2435;
+  --color-ink-hover: #641b2a;
+  --color-ink-soft: #4a3b3f;
+  --color-ink-muted: #6e5c60;
+  --color-ink-faint: #a39396;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #e9d2d6;
+  --color-on-ink-line: #9c4353;
+
+  /* Neutral surfaces — warm paper tones */
+  --color-canvas: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fbf8f3;
+  --color-rail: #f2ece2;
+  --color-line: #e8ddd0;
+  --color-line-strong: #d6c7ae;
+
+  /* Semantic status tokens (WCAG AA on white) */
+  --color-positive: #1f6b4a;
+  --color-positive-soft: #f0f7f2;
+  --color-positive-border: #c4e3d0;
+  --color-warning: #8a5a12;
+  --color-warning-soft: #fbf3e4;
+  --color-warning-border: #efd9af;
+  --color-danger: #a62e37;
+  --color-danger-soft: #fceeef;
+  --color-danger-border: #f3c6c9;
+  --color-positive-on-dark: #9be0bc;
+  --color-danger-on-dark: #ffb4ab;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --shadow-card: 0 1px 2px rgba(86, 22, 34, 0.05), 0 1px 1px rgba(86, 22, 34, 0.02);
+  --shadow-lift: 0 16px 36px -18px rgba(86, 22, 34, 0.28);
+  --shadow-panel: 0 26px 64px -26px rgba(86, 22, 34, 0.42);
+  --shadow-coral: 0 10px 24px -12px rgba(230, 75, 85, 0.55);
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
-    color: var(--color-ink-body);
+    color: var(--color-ink-soft);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-soft);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
-    color: var(--color-obsidian);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-burgundy-deep);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sapphire);
+    outline: 2px solid var(--color-coral-deep);
     outline-offset: 2px;
   }
 }
@@ -61,13 +119,103 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Low-contrast shimmer sweep that matches final card geometry. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-rail);
+  border-radius: 6px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Fine champagne rule used under page headers and section titles. */
+.rule-champagne {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-champagne) 0%,
+    var(--color-line) 45%,
+    transparent 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+/* Barcode labels: a print-only sheet rendered through a body portal. */
+.barcode-print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  body > *:not(.barcode-print-sheet) {
+    display: none !important;
+  }
+  body > .barcode-print-sheet {
+    display: block !important;
+    padding: 10mm;
+  }
+  .barcode-print-label {
+    width: 70mm;
+    border: 1px solid #2b1418;
+    border-radius: 3mm;
+    padding: 4mm;
+    color: #2b1418;
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .barcode-print-store {
+    font-size: 9pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #7d2435;
+  }
+  .barcode-print-name {
+    font-size: 11pt;
+    font-weight: 600;
+    margin-top: 1mm;
+    line-height: 1.25;
+  }
+  .barcode-print-code {
+    width: 100%;
+    height: auto;
+    margin: 2mm 0 1mm;
+  }
+  .barcode-print-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+    font-size: 8.5pt;
+    font-family: ui-monospace, monospace;
+  }
+  @page {
+    margin: 8mm;
   }
 }

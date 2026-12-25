@@ -3,33 +3,46 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, PublicOnlyAuthRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
-import { AuthProvider } from './context/AuthContext';
-import { AiInsightsPage } from './pages/AiInsightsPage';
-import { CustomersPage } from './pages/CustomersPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { ExpensesPage } from './pages/ExpensesPage';
-import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
-import { InventoryPage } from './pages/InventoryPage';
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
-import { PosBillingPage } from './pages/PosBillingPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { PurchaseReturnsPage } from './pages/PurchaseReturnsPage';
-import { PurchasesPage } from './pages/PurchasesPage';
-import { SalesReportsPage } from './pages/SalesReportsPage';
-import { SalesReturnsPage } from './pages/SalesReturnsPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { SignUpPage } from './pages/SignUpPage';
-import { SuppliersPage } from './pages/SuppliersPage';
+import { MotionProvider } from './components/motion/MotionProvider';
+import { AuthProvider } from './context/AuthContext';
+const AiInsightsPage = lazy(() => import('./pages/AiInsightsPage').then((module) => ({ default: module.AiInsightsPage })));
+const CustomersPage = lazy(() => import('./pages/CustomersPage').then((module) => ({ default: module.CustomersPage })));
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })));
+const ExpensesPage = lazy(() => import('./pages/ExpensesPage').then((module) => ({ default: module.ExpensesPage })));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage').then((module) => ({ default: module.ForgotPasswordPage })));
+const InventoryPage = lazy(() => import('./pages/InventoryPage').then((module) => ({ default: module.InventoryPage })));
+const LoginPage = lazy(() => import('./pages/LoginPage').then((module) => ({ default: module.LoginPage })));
+const PosBillingPage = lazy(() => import('./pages/PosBillingPage').then((module) => ({ default: module.PosBillingPage })));
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then((module) => ({ default: module.ProductsPage })));
+const PurchaseReturnsPage = lazy(() => import('./pages/PurchaseReturnsPage').then((module) => ({ default: module.PurchaseReturnsPage })));
+const PurchasesPage = lazy(() => import('./pages/PurchasesPage').then((module) => ({ default: module.PurchasesPage })));
+const SalesReportsPage = lazy(() => import('./pages/SalesReportsPage').then((module) => ({ default: module.SalesReportsPage })));
+const SalesReturnsPage = lazy(() => import('./pages/SalesReturnsPage').then((module) => ({ default: module.SalesReturnsPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })));
+const SignUpPage = lazy(() => import('./pages/SignUpPage').then((module) => ({ default: module.SignUpPage })));
+const SuppliersPage = lazy(() => import('./pages/SuppliersPage').then((module) => ({ default: module.SuppliersPage })));
 
 interface WorkspaceRouteProps {
   activeNavId: string;
   pageTitle: string;
   children: ReactNode;
+}
+
+/** Lightweight route-level loading state while a lazily imported page chunk downloads. */
+function RouteFallback() {
+  return (
+    <div className="min-h-screen bg-canvas flex items-center justify-center" role="status" aria-label="Loading page">
+      <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-ink-muted">
+        <span className="w-4 h-4 rounded-full border-2 border-champagne border-t-burgundy animate-spin" aria-hidden="true" />
+        Loading RetailIQ&hellip;
+      </span>
+    </div>
+  );
 }
 
 function WorkspaceRoute({ activeNavId, pageTitle, children }: WorkspaceRouteProps) {
@@ -45,8 +58,10 @@ function WorkspaceRoute({ activeNavId, pageTitle, children }: WorkspaceRouteProp
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+      <MotionProvider>
+        <BrowserRouter>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
           {/* Public Landing Page */}
           <Route path="/" element={<LandingPage />} />
 
@@ -176,9 +191,11 @@ export default function App() {
           />
 
           {/* Redirect unknown routes to Landing Page */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+            <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </MotionProvider>
     </AuthProvider>
   );
 }

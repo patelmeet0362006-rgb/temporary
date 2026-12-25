@@ -46,7 +46,7 @@ export function ForgotPasswordPage() {
       title="Reset your password"
       subtitle="Enter your account email and we will send password recovery instructions."
       footer={
-        <Link to="/login" className="font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline">
+        <Link to="/login" className="font-medium text-[#7D2435] hover:text-[#641B2A] hover:underline">
           &larr; Return to Sign in
         </Link>
       }
@@ -54,7 +54,7 @@ export function ForgotPasswordPage() {
       {formError && (
         <div
           role="alert"
-          className="mb-5 bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#B42318]"
+          className="mb-5 bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#A62E37]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
           <span>{formError}</span>
@@ -64,7 +64,7 @@ export function ForgotPasswordPage() {
       {successMessage && (
         <div
           role="status"
-          className="mb-5 bg-[#F0FDF4] border border-[#BBF7D0] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#166534]"
+          className="mb-5 bg-[#F0F7F2] border border-[#C4E3D0] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#1F6B4A]"
         >
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
           <span>{successMessage}</span>
@@ -73,8 +73,8 @@ export function ForgotPasswordPage() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="reset-email" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-            Email address <span className="text-[#B42318]">*</span>
+          <label htmlFor="reset-email" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+            Email address <span className="text-[#A62E37]">*</span>
           </label>
           <input
             id="reset-email"
@@ -87,13 +87,13 @@ export function ForgotPasswordPage() {
             }}
             placeholder="name@company.com"
             aria-invalid={Boolean(fieldError)}
-            className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
+            className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
               fieldError
-                ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
             }`}
           />
-          {fieldError && <p className="mt-1 text-[12px] text-[#B42318]">{fieldError}</p>}
+          {fieldError && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldError}</p>}
         </div>
 
         <Button type="submit" variant="primary" size="lg" loading={submitting} className="w-full">

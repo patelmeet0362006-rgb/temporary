@@ -17,12 +17,12 @@ interface SummaryStripProps {
 }
 
 const VALUE_TONE_CLASSES: Record<SummaryTone, string> = {
-  default: 'text-[#161920]',
-  positive: 'text-[#166534]',
-  warning: 'text-[#A16207]',
-  danger: 'text-[#B42318]',
-  accent: 'text-[#254E8A]',
-  ai: 'text-[#5B4394]',
+  default: 'text-ink',
+  positive: 'text-positive',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  accent: 'text-burgundy',
+  ai: 'text-champagne-ink',
 };
 
 /**
@@ -31,26 +31,22 @@ const VALUE_TONE_CLASSES: Record<SummaryTone, string> = {
  */
 export function SummaryStrip({ ariaLabel, items, columns = 4 }: SummaryStripProps) {
   const gridColsClass =
-    columns === 3
-      ? 'grid-cols-1 sm:grid-cols-3'
-      : 'grid-cols-2 xl:grid-cols-4';
+    columns === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 xl:grid-cols-4';
 
   return (
     <section
       aria-label={ariaLabel}
-      className={`bg-white border border-[#E2E4E9] rounded-[8px] grid ${gridColsClass} overflow-hidden`}
+      className={`bg-surface border border-line rounded-card grid ${gridColsClass} overflow-hidden`}
     >
       {items.map((item, idx) => {
         const tone = item.tone ?? 'default';
         const borderClasses =
           columns === 3
-            ? [
-                idx < 2 ? 'border-b sm:border-b-0 sm:border-r border-[#E2E4E9]' : '',
-              ].join(' ')
+            ? [idx < 2 ? 'border-b sm:border-b-0 sm:border-r border-line' : ''].join(' ')
             : [
-                idx % 2 === 0 ? 'border-r border-[#E2E4E9]' : '',
-                idx < 2 ? 'border-b xl:border-b-0 border-[#E2E4E9]' : '',
-                idx === 1 ? 'xl:border-r border-[#E2E4E9]' : '',
+                idx % 2 === 0 ? 'border-r border-line' : '',
+                idx < 2 ? 'border-b xl:border-b-0 border-line' : '',
+                idx === 1 ? 'xl:border-r border-line' : '',
               ].join(' ');
 
         return (
@@ -59,7 +55,7 @@ export function SummaryStrip({ ariaLabel, items, columns = 4 }: SummaryStripProp
             className={`p-4 sm:p-5 flex flex-col justify-between gap-2 ${borderClasses}`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-medium text-[#5C6470] truncate">{item.label}</span>
+              <span className="text-[12px] font-medium text-ink-muted truncate">{item.label}</span>
               {item.action}
             </div>
             <div
@@ -68,7 +64,7 @@ export function SummaryStrip({ ariaLabel, items, columns = 4 }: SummaryStripProp
               {item.value}
             </div>
             {item.helper && (
-              <div className="text-[11px] sm:text-[12px] text-[#5C6470] leading-snug truncate">
+              <div className="text-[11px] sm:text-[12px] text-ink-muted leading-snug truncate">
                 {item.helper}
               </div>
             )}

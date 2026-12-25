@@ -3,7 +3,7 @@ import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/auth/AuthLayout';
 import { Button } from '../components/ui/Button';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isApiError } from '../types/api';
 import type { UserRole } from '../types/dashboard';
 
@@ -102,7 +102,7 @@ export function SignUpPage() {
       footer={
         <>
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline">
+          <Link to="/login" className="font-medium text-[#7D2435] hover:text-[#641B2A] hover:underline">
             Sign in
           </Link>
         </>
@@ -111,7 +111,7 @@ export function SignUpPage() {
       {formError && (
         <div
           role="alert"
-          className="mb-5 bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#B42318]"
+          className="mb-5 bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#A62E37]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
           <span className="leading-relaxed">{formError}</span>
@@ -121,8 +121,8 @@ export function SignUpPage() {
       <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label htmlFor="signup-name" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Full name <span className="text-[#B42318]">*</span>
+            <label htmlFor="signup-name" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Full name <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="signup-name"
@@ -134,18 +134,18 @@ export function SignUpPage() {
                 clearError('fullName');
               }}
               placeholder="Full name"
-              className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
+              className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 errors.fullName
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {errors.fullName && <p className="mt-1 text-[11px] text-[#B42318]">{errors.fullName}</p>}
+            {errors.fullName && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.fullName}</p>}
           </div>
 
           <div>
-            <label htmlFor="signup-shop" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Business name <span className="text-[#B42318]">*</span>
+            <label htmlFor="signup-shop" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Business name <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="signup-shop"
@@ -156,19 +156,19 @@ export function SignUpPage() {
                 clearError('shopName');
               }}
               placeholder="Store or business name"
-              className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
+              className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 errors.shopName
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {errors.shopName && <p className="mt-1 text-[11px] text-[#B42318]">{errors.shopName}</p>}
+            {errors.shopName && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.shopName}</p>}
           </div>
         </div>
 
         <div>
-          <label htmlFor="signup-email" className="block text-[13px] font-medium text-[#161920] mb-1">
-            Work email <span className="text-[#B42318]">*</span>
+          <label htmlFor="signup-email" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+            Work email <span className="text-[#A62E37]">*</span>
           </label>
           <input
             id="signup-email"
@@ -180,18 +180,18 @@ export function SignUpPage() {
               clearError('email');
             }}
             placeholder="name@company.com"
-            className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
+            className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
               errors.email
-                ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
             }`}
           />
-          {errors.email && <p className="mt-1 text-[11px] text-[#B42318]">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.email}</p>}
         </div>
 
         <div>
-          <span className="block text-[13px] font-medium text-[#161920] mb-1.5">Account role</span>
-          <div className="grid grid-cols-2 p-0.5 bg-[#ECEEF2] border border-[#E2E4E9] rounded-[6px]">
+          <span className="block text-[13px] font-medium text-[#7D2435] mb-1.5">Account role</span>
+          <div className="grid grid-cols-2 p-0.5 bg-[#F0E7DB] border border-[#E8DDD0] rounded-[6px]">
             {([
               { key: 'owner', label: 'Shop Owner' },
               { key: 'cashier', label: 'Cashier' },
@@ -203,8 +203,8 @@ export function SignUpPage() {
                 aria-pressed={role === item.key}
                 className={`h-8 text-[12px] font-medium rounded-[4px] transition-colors cursor-pointer ${
                   role === item.key
-                    ? 'bg-white text-[#161920] shadow-[0_1px_2px_rgba(22,25,32,0.06)]'
-                    : 'text-[#5C6470] hover:text-[#161920]'
+                    ? 'bg-white text-[#7D2435] shadow-[0_1px_2px_rgba(86,22,34,0.06)]'
+                    : 'text-[#6E5C60] hover:text-[#7D2435]'
                 }`}
               >
                 {item.label}
@@ -214,8 +214,8 @@ export function SignUpPage() {
         </div>
 
         <div>
-          <label htmlFor="signup-password" className="block text-[13px] font-medium text-[#161920] mb-1">
-            Password <span className="text-[#B42318]">*</span>
+          <label htmlFor="signup-password" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+            Password <span className="text-[#A62E37]">*</span>
           </label>
           <div className="relative">
             <input
@@ -228,16 +228,16 @@ export function SignUpPage() {
                 clearError('password');
               }}
               placeholder="Create a strong password"
-              className={`w-full h-10 pl-3 pr-10 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
+              className={`w-full h-10 pl-3 pr-10 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 errors.password
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-[4px] text-[#5C6470] hover:text-[#161920] hover:bg-[#F4F5F7] cursor-pointer transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-[4px] text-[#6E5C60] hover:text-[#7D2435] hover:bg-[#F4EEE4] cursor-pointer transition-colors"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -248,7 +248,7 @@ export function SignUpPage() {
               <li
                 key={rule.label}
                 className={`inline-flex items-center gap-1 ${
-                  rule.met ? 'text-[#166534]' : 'text-[#5C6470]'
+                  rule.met ? 'text-[#1F6B4A]' : 'text-[#6E5C60]'
                 }`}
               >
                 <Check className={`w-3 h-3 ${rule.met ? 'opacity-100' : 'opacity-30'}`} aria-hidden="true" />
@@ -259,8 +259,8 @@ export function SignUpPage() {
         </div>
 
         <div>
-          <label htmlFor="signup-confirm" className="block text-[13px] font-medium text-[#161920] mb-1">
-            Confirm password <span className="text-[#B42318]">*</span>
+          <label htmlFor="signup-confirm" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+            Confirm password <span className="text-[#A62E37]">*</span>
           </label>
           <input
             id="signup-confirm"
@@ -272,14 +272,14 @@ export function SignUpPage() {
               clearError('confirmPassword');
             }}
             placeholder="Re-enter password"
-            className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
+            className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
               errors.confirmPassword
-                ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
             }`}
           />
           {errors.confirmPassword && (
-            <p className="mt-1 text-[11px] text-[#B42318]">{errors.confirmPassword}</p>
+            <p className="mt-1 text-[11px] text-[#A62E37]">{errors.confirmPassword}</p>
           )}
         </div>
 

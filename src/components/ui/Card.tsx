@@ -7,7 +7,7 @@ interface CardProps {
 
 export function Card({ children, className = '' }: CardProps) {
   return (
-    <section className={`bg-white border border-[#E2E4E9] rounded-[8px] ${className}`}>
+    <section className={`bg-surface border border-line rounded-card shadow-card ${className}`}>
       {children}
     </section>
   );

@@ -1,6 +1,6 @@
 {
   "name": "RetailIQ",
   "description": "Smart Retail Management System frontend for billing, inventory, purchases, reports, and AI-assisted retail insights.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
 }
