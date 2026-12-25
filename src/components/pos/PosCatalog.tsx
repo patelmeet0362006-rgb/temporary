@@ -46,7 +46,7 @@ export function PosCatalog({
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search product name, SKU, or barcode"
             aria-label="Search POS product catalog"
-            className="w-full h-9 pl-8 pr-3 text-[13px] text-ink placeholder:text-ink-faint bg-surface border border-line rounded-control hover:border-line-strong focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+            className="w-full h-9 pl-8 pr-3 text-[13px] text-ink placeholder:text-ink-faint bg-surface border border-line rounded-control hover:border-line-strong focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
           />
         </div>
       </div>

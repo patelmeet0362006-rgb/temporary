@@ -22,7 +22,7 @@ export function InventoryTable({
     <div className="overflow-x-auto">
       <table className="w-full text-left border-collapse min-w-[820px]">
         <thead>
-          <tr className="bg-[#F4F5F7] border-b border-[#E2E4E9] text-[12px] font-medium text-[#5C6470]">
+          <tr className="bg-[#F4EEE4] border-b border-[#E8DDD0] text-[12px] font-medium text-[#6E5C60]">
             <th scope="col" className="py-2.5 px-5 whitespace-nowrap">Product</th>
             <th scope="col" className="py-2.5 px-3 whitespace-nowrap">SKU / Barcode</th>
             <th scope="col" className="py-2.5 px-3 whitespace-nowrap">Stock Level</th>
@@ -32,10 +32,10 @@ export function InventoryTable({
             <th scope="col" className="py-2.5 px-5 text-right whitespace-nowrap">Action</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#E2E4E9] text-[13px]">
+        <tbody className="divide-y divide-[#E8DDD0] text-[13px]">
           {items.length === 0 ? (
             <tr>
-              <td colSpan={7} className="py-12 px-5 text-center text-[#5C6470]">
+              <td colSpan={7} className="py-12 px-5 text-center text-[#6E5C60]">
                 {hasActiveFilters ? (
                   <>
                     No inventory items match your current filters.{' '}
@@ -43,7 +43,7 @@ export function InventoryTable({
                       <button
                         type="button"
                         onClick={onResetFilters}
-                        className="text-[#254E8A] font-medium hover:underline cursor-pointer"
+                        className="text-[#7D2435] font-medium hover:underline cursor-pointer"
                       >
                         Reset filters
                       </button>
@@ -63,32 +63,32 @@ export function InventoryTable({
               );
               const barColor =
                 health === 'out_of_stock'
-                  ? 'bg-[#B42318]'
+                  ? 'bg-[#A62E37]'
                   : health === 'low_stock'
-                  ? 'bg-[#A16207]'
-                  : 'bg-[#166534]';
+                  ? 'bg-[#8A5A12]'
+                  : 'bg-[#1F6B4A]';
 
               return (
-                <tr key={item.id} className="h-[56px] hover:bg-[#F8F9FB] transition-colors">
+                <tr key={item.id} className="h-[56px] hover:bg-[#FBF7F1] transition-colors">
                   <td className="py-2.5 px-5">
-                    <div className="font-medium text-[#161920] leading-tight">
+                    <div className="font-medium text-[#7D2435] leading-tight">
                       {item.productName}
                     </div>
-                    <div className="text-[11px] text-[#5C6470] mt-0.5 flex items-center gap-1.5">
+                    <div className="text-[11px] text-[#6E5C60] mt-0.5 flex items-center gap-1.5">
                       <span>{item.category}</span>
-                      <span className="text-[#CBCFD8]" aria-hidden="true">&middot;</span>
+                      <span className="text-[#D8C7AE]" aria-hidden="true">&middot;</span>
                       <span>Updated {item.updatedAt}</span>
                     </div>
                   </td>
 
                   <td className="py-2.5 px-3 font-[var(--font-mono)] whitespace-nowrap">
-                    <div className="text-[12px] font-medium text-[#161920]">{item.sku}</div>
-                    <div className="text-[11px] text-[#5C6470] mt-0.5">{item.barcode}</div>
+                    <div className="text-[12px] font-medium text-[#7D2435]">{item.sku}</div>
+                    <div className="text-[11px] text-[#6E5C60] mt-0.5">{item.barcode}</div>
                   </td>
 
                   <td className="py-2.5 px-3 w-[160px]">
                     <div
-                      className="h-[4px] w-full bg-[#ECEEF2] rounded-full overflow-hidden"
+                      className="h-[4px] w-full bg-[#F0E7DB] rounded-full overflow-hidden"
                       aria-hidden="true"
                     >
                       <div
@@ -100,11 +100,11 @@ export function InventoryTable({
                     </div>
                   </td>
 
-                  <td className="py-2.5 px-3 text-right font-[var(--font-mono)] font-medium text-[#161920] tabular-nums whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right font-[var(--font-mono)] font-medium text-[#7D2435] tabular-nums whitespace-nowrap">
                     {item.currentStock}
                   </td>
 
-                  <td className="py-2.5 px-3 text-right font-[var(--font-mono)] text-[12px] text-[#5C6470] tabular-nums whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right font-[var(--font-mono)] text-[12px] text-[#6E5C60] tabular-nums whitespace-nowrap">
                     {item.minThreshold}
                   </td>
 

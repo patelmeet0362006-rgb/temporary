@@ -43,6 +43,7 @@ export async function fetchInvoicePdfBlob(saleId: string): Promise<Blob> {
   assertBackendConfigured('Downloading PDF invoice');
   const { data } = await apiClient.get<Blob>(`/api/sales/${saleId}/invoice`, {
     responseType: 'blob',
+    headers: { Accept: 'application/pdf' },
   });
   return data;
 }

@@ -31,7 +31,11 @@ export function KpiGrid({ kpis, periodLabel, onViewInventory }: KpiGridProps) {
     <section aria-label="Key business metrics" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
       {/* Total Sales — hero KPI */}
       <Reveal className="lg:col-span-5 h-full">
-        <div className="h-full bg-ink text-on-ink rounded-panel p-5 sm:p-6 shadow-card flex flex-col justify-between gap-5">
+        <div className="relative h-full overflow-hidden bg-gradient-to-br from-burgundy to-burgundy-deep text-on-ink rounded-panel p-5 sm:p-6 shadow-card flex flex-col justify-between gap-5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-20 w-56 h-56 rounded-full border border-champagne/15"
+          />
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="font-[var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.12em] text-on-ink-muted">
@@ -45,7 +49,7 @@ export function KpiGrid({ kpis, periodLabel, onViewInventory }: KpiGridProps) {
                 )}
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-on-ink-line bg-ink-hover px-2.5 py-1 text-[11px] font-[var(--font-mono)] text-on-ink-muted whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/30 bg-white/10 px-2.5 py-1 text-[11px] font-[var(--font-mono)] text-champagne whitespace-nowrap">
               <ReceiptText className="w-3 h-3" aria-hidden="true" />
               {kpis ? `${kpis.billsCount} bills` : 'No bills yet'}
             </span>
@@ -164,7 +168,7 @@ export function KpiGrid({ kpis, periodLabel, onViewInventory }: KpiGridProps) {
               <button
                 type="button"
                 onClick={onViewInventory}
-                className="inline-flex items-center gap-0.5 text-[12px] font-medium text-sapphire hover:text-sapphire-hover hover:underline cursor-pointer whitespace-nowrap -mt-0.5"
+                className="inline-flex items-center gap-0.5 text-[12px] font-medium text-burgundy hover:text-burgundy-hover hover:underline cursor-pointer whitespace-nowrap -mt-0.5"
               >
                 Review
                 <ArrowRight className="w-3 h-3" aria-hidden="true" />

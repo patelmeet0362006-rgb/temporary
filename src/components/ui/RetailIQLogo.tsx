@@ -25,13 +25,13 @@ const SIZE_MAP: Record<LogoSize, { box: string; wordmark: string; gap: string }>
 };
 
 const PALETTE: Record<LogoVariant, { tile: string; glyph: string; node: string }> = {
-  light: { tile: '#10141C', glyph: '#FFFFFF', node: '#8FB4E6' },
-  dark: { tile: '#FFFFFF', glyph: '#10141C', node: '#1F4F8F' },
+  light: { tile: '#7D2435', glyph: '#FFFFFF', node: '#E9D8B8' },
+  dark: { tile: '#E9D8B8', glyph: '#7D2435', node: '#E64B55' },
 };
 
 /**
  * RetailIQ "Ledger Pulse" symbol — three ledger rules, a counter pulse line,
- * and a single sapphire decision node. Flat and geometric by design.
+ * and a single champagne decision node. Flat and geometric by design.
  */
 export function RetailIQMark({ variant = 'light', className = '' }: RetailIQMarkProps) {
   const palette = PALETTE[variant];
@@ -109,9 +109,7 @@ export function RetailIQLogo({
           Retail
         </span>
         <span
-          className={
-            isDarkSurface ? 'font-bold text-sapphire-on-dark' : 'font-bold text-sapphire'
-          }
+          className={isDarkSurface ? 'font-bold text-champagne' : 'font-bold text-coral-deep'}
         >
           IQ
         </span>

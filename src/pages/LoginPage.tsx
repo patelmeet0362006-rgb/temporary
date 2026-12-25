@@ -64,7 +64,7 @@ export function LoginPage() {
       footer={
         <>
           Don&rsquo;t have an account?{' '}
-          <Link to="/signup" className="font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline">
+          <Link to="/signup" className="font-medium text-[#7D2435] hover:text-[#641B2A] hover:underline">
             Create an account
           </Link>
         </>
@@ -73,7 +73,7 @@ export function LoginPage() {
       {formError && (
         <div
           role="alert"
-          className="mb-5 bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#B42318]"
+          className="mb-5 bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#A62E37]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
           <span className="leading-relaxed">{formError}</span>
@@ -82,8 +82,8 @@ export function LoginPage() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="login-email" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-            Email address <span className="text-[#B42318]">*</span>
+          <label htmlFor="login-email" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+            Email address <span className="text-[#A62E37]">*</span>
           </label>
           <input
             id="login-email"
@@ -96,25 +96,25 @@ export function LoginPage() {
             }}
             placeholder="name@company.com"
             aria-invalid={Boolean(fieldErrors.email)}
-            className={`w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
+            className={`w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
               fieldErrors.email
-                ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/12'
-                : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                ? 'border-[#A62E37] focus:border-[#A62E37] focus:ring-[#A62E37]/12'
+                : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
             }`}
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.email}</p>
+            <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.email}</p>
           )}
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label htmlFor="login-password" className="text-[13px] font-medium text-[#161920]">
-              Password <span className="text-[#B42318]">*</span>
+            <label htmlFor="login-password" className="text-[13px] font-medium text-[#7D2435]">
+              Password <span className="text-[#A62E37]">*</span>
             </label>
             <Link
               to="/forgot-password"
-              className="text-[12px] font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline"
+              className="text-[12px] font-medium text-[#7D2435] hover:text-[#641B2A] hover:underline"
             >
               Forgot password?
             </Link>
@@ -131,32 +131,32 @@ export function LoginPage() {
               }}
               placeholder="Enter your password"
               aria-invalid={Boolean(fieldErrors.password)}
-              className={`w-full h-10 pl-3 pr-10 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
+              className={`w-full h-10 pl-3 pr-10 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] transition-colors focus:outline-none focus:ring-[3px] ${
                 fieldErrors.password
-                  ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-[4px] text-[#5C6470] hover:text-[#161920] hover:bg-[#F4F5F7] cursor-pointer transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-[4px] text-[#6E5C60] hover:text-[#7D2435] hover:bg-[#F4EEE4] cursor-pointer transition-colors"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
           {fieldErrors.password && (
-            <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.password}</p>
+            <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.password}</p>
           )}
         </div>
 
-        <label className="inline-flex items-center gap-2 text-[13px] text-[#343942] cursor-pointer select-none">
+        <label className="inline-flex items-center gap-2 text-[13px] text-[#4A3B3F] cursor-pointer select-none">
           <input
             type="checkbox"
             checked={rememberMe}
             onChange={(event) => setRememberMe(event.target.checked)}
-            className="w-4 h-4 rounded-[3px] border-[#CBCFD8] accent-[#161920]"
+            className="w-4 h-4 rounded-[3px] border-[#D8C7AE] accent-[#7D2435]"
           />
           Keep me signed in on this device
         </label>
@@ -167,7 +167,7 @@ export function LoginPage() {
       </form>
 
       {!isBackendConfigured && (
-        <div className="mt-5 pt-5 border-t border-[#E2E4E9]">
+        <div className="mt-5 pt-5 border-t border-[#E8DDD0]">
           <Button variant="secondary" size="md" onClick={handleOpenDashboard} className="w-full">
             Open Dashboard Preview
           </Button>

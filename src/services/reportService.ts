@@ -18,6 +18,7 @@ export async function downloadSalesReportCsv(params: {
   const { data } = await apiClient.get<Blob>('/api/reports/sales/export', {
     params,
     responseType: 'blob',
+    headers: { Accept: 'text/csv, application/octet-stream' },
   });
   return data;
 }

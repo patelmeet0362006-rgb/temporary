@@ -1,60 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* RetailIQ approved brand palette — Sapphire & Porcelain */
-  --color-ink: #10141c;
-  --color-ink-hover: #1d2634;
+  /* RetailIQ approved brand palette — Burgundy & Champagne (light theme) */
+  --color-warm-white: #faf8f4;
+  --color-burgundy: #7d2435;
+  --color-burgundy-hover: #641b2a;
+  --color-burgundy-deep: #561622;
+  --color-burgundy-soft: #f8eaec;
+  --color-burgundy-border: #ebcbd0;
+  --color-burgundy-on-dark: #efb9c2;
+
+  --color-coral: #e64b55;
+  --color-coral-hover: #d83b46;
+  --color-coral-deep: #c73a45;
+  --color-coral-press: #b02f39;
+  --color-coral-soft: #fdecec;
+  --color-coral-border: #f6c6c9;
+
+  --color-champagne: #e9d8b8;
+  --color-champagne-hover: #dfcba4;
+  --color-champagne-soft: #f7efe1;
+  --color-champagne-border: #e2d1b2;
+  --color-champagne-deep: #b08d4f;
+  --color-champagne-ink: #6b5220;
+  --color-champagne-ink-hover: #57421a;
+
+  /* Ink scale: deep burgundy for headings/nav, warm charcoal for reading text */
+  --color-ink: #7d2435;
+  --color-ink-hover: #641b2a;
+  --color-ink-soft: #4a3b3f;
+  --color-ink-muted: #6e5c60;
+  --color-ink-faint: #a39396;
   --color-on-ink: #ffffff;
-  --color-on-ink-muted: #a9b2c0;
-  --color-on-ink-line: #2b3343;
-  --color-ink-soft: #323a47;
-  --color-ink-muted: #58606e;
-  --color-ink-faint: #8a93a1;
+  --color-on-ink-muted: #e9d2d6;
+  --color-on-ink-line: #9c4353;
 
-  --color-sapphire: #1f4f8f;
-  --color-sapphire-hover: #173e72;
-  --color-sapphire-soft: #edf2fa;
-  --color-sapphire-border: #c6d6eb;
-  --color-sapphire-on-dark: #9db9e4;
-
-  --color-iris: #5b4699;
-  --color-iris-hover: #49377c;
-  --color-iris-ink: #4a3880;
-  --color-iris-soft: #f2eff9;
-  --color-iris-border: #dcd3ee;
-
-  /* Neutral surfaces */
-  --color-canvas: #f5f6f8;
+  /* Neutral surfaces — warm paper tones */
+  --color-canvas: #faf8f4;
   --color-surface: #ffffff;
-  --color-surface-muted: #f8f9fb;
-  --color-rail: #eef0f4;
-  --color-line: #e1e4ea;
-  --color-line-strong: #c8cdd8;
+  --color-surface-muted: #fbf8f3;
+  --color-rail: #f2ece2;
+  --color-line: #e8ddd0;
+  --color-line-strong: #d6c7ae;
 
   /* Semantic status tokens (WCAG AA on white) */
-  --color-positive: #166534;
-  --color-positive-soft: #f0fdf4;
-  --color-positive-border: #bbf0ce;
-  --color-warning: #9a5b06;
-  --color-warning-soft: #fef8e7;
-  --color-warning-border: #f1d9a6;
-  --color-danger: #b42318;
-  --color-danger-soft: #fef3f2;
-  --color-danger-border: #f6c9c4;
-  --color-positive-on-dark: #8fe0ae;
+  --color-positive: #1f6b4a;
+  --color-positive-soft: #f0f7f2;
+  --color-positive-border: #c4e3d0;
+  --color-warning: #8a5a12;
+  --color-warning-soft: #fbf3e4;
+  --color-warning-border: #efd9af;
+  --color-danger: #a62e37;
+  --color-danger-soft: #fceeef;
+  --color-danger-border: #f3c6c9;
+  --color-positive-on-dark: #9be0bc;
   --color-danger-on-dark: #ffb4ab;
 
   --radius-control: 8px;
-  --radius-card: 10px;
-  --radius-panel: 14px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
 
-  --shadow-card: 0 1px 2px rgba(16, 20, 28, 0.05), 0 1px 1px rgba(16, 20, 28, 0.02);
-  --shadow-lift: 0 14px 34px -16px rgba(16, 20, 28, 0.22);
-  --shadow-panel: 0 24px 60px -24px rgba(16, 20, 28, 0.38);
+  --shadow-card: 0 1px 2px rgba(86, 22, 34, 0.05), 0 1px 1px rgba(86, 22, 34, 0.02);
+  --shadow-lift: 0 16px 36px -18px rgba(86, 22, 34, 0.28);
+  --shadow-panel: 0 26px 64px -26px rgba(86, 22, 34, 0.42);
+  --shadow-coral: 0 10px 24px -12px rgba(230, 75, 85, 0.55);
 
   --animate-shimmer: shimmer 1.4s linear infinite;
 
@@ -92,12 +105,12 @@
   }
 
   ::selection {
-    background-color: var(--color-sapphire-soft);
-    color: var(--color-ink);
+    background-color: var(--color-champagne);
+    color: var(--color-burgundy-deep);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sapphire);
+    outline: 2px solid var(--color-coral-deep);
     outline-offset: 2px;
   }
 }
@@ -119,8 +132,19 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
   animation: shimmer 1.4s linear infinite;
+}
+
+/* Fine champagne rule used under page headers and section titles. */
+.rule-champagne {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-champagne) 0%,
+    var(--color-line) 45%,
+    transparent 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

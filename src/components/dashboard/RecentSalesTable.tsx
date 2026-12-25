@@ -60,7 +60,7 @@ export function RecentSalesTable({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search invoice or customer"
               aria-label="Search recent bills"
-              className="w-full h-9 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-faint bg-surface border border-line rounded-control hover:border-line-strong focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+              className="w-full h-9 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-faint bg-surface border border-line rounded-control hover:border-line-strong focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
             />
             {query && (
               <button
@@ -76,7 +76,7 @@ export function RecentSalesTable({
           <button
             type="button"
             onClick={onViewReports}
-            className="text-[12px] font-medium text-sapphire hover:text-sapphire-hover hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-[12px] font-medium text-burgundy hover:text-burgundy-hover hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
             All reports
           </button>
@@ -135,7 +135,7 @@ export function RecentSalesTable({
                       <button
                         type="button"
                         onClick={() => setQuery('')}
-                        className="text-sapphire font-medium hover:underline cursor-pointer"
+                        className="text-burgundy font-medium hover:underline cursor-pointer"
                       >
                         Clear search
                       </button>
@@ -168,9 +168,9 @@ export function RecentSalesTable({
                     }}
                     tabIndex={0}
                     aria-current={isSelected ? 'true' : undefined}
-                    className={`h-[44px] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sapphire ${
+                    className={`h-[44px] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-burgundy ${
                       isSelected
-                        ? 'bg-sapphire-soft hover:bg-sapphire-soft'
+                        ? 'bg-burgundy-soft hover:bg-burgundy-soft'
                         : 'hover:bg-surface-muted focus:bg-surface-muted'
                     }`}
                   >
@@ -178,7 +178,7 @@ export function RecentSalesTable({
                       <span className="inline-flex items-center gap-2">
                         <span
                           className={`w-[2px] h-4 rounded-full ${
-                            isSelected ? 'bg-sapphire' : 'bg-transparent'
+                            isSelected ? 'bg-burgundy' : 'bg-transparent'
                           }`}
                           aria-hidden="true"
                         />

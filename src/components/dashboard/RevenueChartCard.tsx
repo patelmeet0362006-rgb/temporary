@@ -14,7 +14,7 @@ import {
   type ChartOptions,
 } from 'chart.js';
 import { Activity, BarChart3, LineChart as LineChartIcon } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { Chart } from 'react-chartjs-2';
 import type { ChartSeriesData } from '../../types/dashboard';
 import { formatCompactINR, formatINR } from '../../utils/formatters';
@@ -54,8 +54,8 @@ const SERIES_OPTIONS: ReadonlyArray<{
   lineSwatch: string;
   barSwatch: string;
 }> = [
-  { key: 'revenue', label: 'Revenue', swatch: 'bg-sapphire', lineSwatch: 'bg-sapphire', barSwatch: 'bg-sapphire' },
-  { key: 'expenses', label: 'Expenses', swatch: 'bg-line-strong', lineSwatch: 'bg-ink-muted', barSwatch: 'bg-line-strong' },
+  { key: 'revenue', label: 'Revenue', swatch: 'bg-burgundy', lineSwatch: 'bg-burgundy', barSwatch: 'bg-burgundy' },
+  { key: 'expenses', label: 'Expenses', swatch: 'bg-champagne-deep', lineSwatch: 'bg-champagne-deep', barSwatch: 'bg-champagne-deep' },
   { key: 'profit', label: 'Net Profit', swatch: 'bg-positive', lineSwatch: 'bg-positive', barSwatch: 'bg-positive' },
 ];
 
@@ -86,15 +86,15 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
           label: 'Revenue',
           data: safeChart.revenue,
           hidden: hiddenSeries.revenue,
-          backgroundColor: '#1F4F8F',
-          borderColor: '#1F4F8F',
+          backgroundColor: '#7D2435',
+          borderColor: '#7D2435',
           borderWidth: isAllLine ? 2 : 0,
           borderRadius: isAllLine ? 0 : 4,
           maxBarThickness: 28,
           tension: 0.25,
           pointRadius: isAllLine ? 3.5 : 0,
           pointHoverRadius: 5,
-          pointBackgroundColor: '#1F4F8F',
+          pointBackgroundColor: '#7D2435',
           order: 2,
         },
         {
@@ -102,15 +102,15 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
           label: 'Expenses',
           data: safeChart.expenses,
           hidden: hiddenSeries.expenses,
-          backgroundColor: '#A7B0BE',
-          borderColor: '#58606E',
+          backgroundColor: '#C7AC7A',
+          borderColor: '#8F7239',
           borderWidth: isAllLine ? 2 : 0,
           borderRadius: isAllLine ? 0 : 4,
           maxBarThickness: 28,
           tension: 0.25,
           pointRadius: isAllLine ? 3.5 : 0,
           pointHoverRadius: 5,
-          pointBackgroundColor: '#58606E',
+          pointBackgroundColor: '#8F7239',
           order: 3,
         },
         {
@@ -118,8 +118,8 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
           label: 'Net Profit',
           data: safeChart.profit,
           hidden: hiddenSeries.profit,
-          backgroundColor: isAllBar ? '#166534' : '#FFFFFF',
-          borderColor: '#166534',
+          backgroundColor: isAllBar ? '#1F6B4A' : '#FFFFFF',
+          borderColor: '#1F6B4A',
           borderWidth: isAllBar ? 0 : 2.25,
           borderRadius: isAllBar ? 4 : 0,
           maxBarThickness: 28,
@@ -127,7 +127,7 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
           pointRadius: isAllBar ? 0 : 4,
           pointHoverRadius: 6,
           pointBackgroundColor: '#FFFFFF',
-          pointBorderColor: '#166534',
+          pointBorderColor: '#1F6B4A',
           pointBorderWidth: 2,
           order: 1,
         },
@@ -144,15 +144,15 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#10141C',
+          backgroundColor: '#5B1826',
           titleColor: '#FFFFFF',
-          bodyColor: '#E1E4EA',
-          borderColor: '#2B3343',
+          bodyColor: '#E8DDD0',
+          borderColor: '#9C4353',
           borderWidth: 1,
           padding: 10,
           cornerRadius: 6,
-          titleFont: { family: 'IBM Plex Sans, sans-serif', size: 12, weight: 600 },
-          bodyFont: { family: 'IBM Plex Mono, monospace', size: 12 },
+          titleFont: { family: 'Inter, sans-serif', size: 12, weight: 600 },
+          bodyFont: { family: 'Inter, sans-serif', size: 12 },
           displayColors: true,
           boxWidth: 8,
           boxHeight: 8,
@@ -165,18 +165,18 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
       scales: {
         x: {
           grid: { display: false },
-          border: { color: '#E1E4EA' },
-          ticks: { color: '#58606E', font: { family: 'IBM Plex Sans, sans-serif', size: 12 } },
+          border: { color: '#E8DDD0' },
+          ticks: { color: '#6E5C60', font: { family: 'Inter, sans-serif', size: 12 } },
         },
         y: {
           beginAtZero: true,
           border: { display: false },
-          grid: { color: '#E1E4EA', tickLength: 0 },
+          grid: { color: '#E8DDD0', tickLength: 0 },
           ticks: {
-            color: '#58606E',
+            color: '#6E5C60',
             padding: 8,
             maxTicksLimit: 5,
-            font: { family: 'IBM Plex Mono, monospace', size: 11 },
+            font: { family: 'Inter, sans-serif', size: 11 },
             callback: (val) => formatCompactINR(Number(val)),
           },
         },
@@ -238,12 +238,18 @@ export function RevenueChartCard({ chart, periodLabel }: RevenueChartCardProps) 
       </div>
 
       {hasData ? (
-        <div className="relative h-[260px] sm:h-[280px] w-full">
+        <m.div
+          key={mode}
+          className="relative h-[260px] sm:h-[280px] w-full"
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Chart key={mode} type="bar" data={chartData} options={options} />
-        </div>
+        </m.div>
       ) : (
         <div className="h-[260px] sm:h-[280px] w-full bg-surface-muted border border-dashed border-line rounded-[8px] flex flex-col items-center justify-center text-center px-6">
-          <div className="w-10 h-10 rounded-[9px] bg-rail text-ink-muted flex items-center justify-center mb-3">
+          <div className="w-11 h-11 rounded-[11px] bg-champagne-soft border border-champagne-border text-champagne-ink flex items-center justify-center mb-3">
             <BarChart3 className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </div>
           <p className="text-[14px] font-medium text-ink">No sales records yet</p>

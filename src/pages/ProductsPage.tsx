@@ -176,10 +176,10 @@ export function ProductsPage() {
       {/* Page header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Product Management
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Manage SKUs, barcodes, purchase costs, selling prices, and reorder thresholds.
           </p>
         </div>
@@ -210,11 +210,11 @@ export function ProductsPage() {
 
       {/* Role restriction notice for Cashier view */}
       {!canManage && (
-        <div className="bg-[#F4F5F7] border border-[#E2E4E9] rounded-[8px] px-4 py-2.5 flex items-center gap-2.5 text-[12px] text-[#343942]">
-          <Lock className="w-4 h-4 text-[#5C6470] shrink-0" aria-hidden="true" />
+        <div className="bg-[#F4EEE4] border border-[#E8DDD0] rounded-[8px] px-4 py-2.5 flex items-center gap-2.5 text-[12px] text-[#4A3B3F]">
+          <Lock className="w-4 h-4 text-[#6E5C60] shrink-0" aria-hidden="true" />
           <span>
-            <strong className="font-medium text-[#161920]">Read-only Cashier view</strong>
-            <span className="mx-1.5 text-[#CBCFD8]">&middot;</span>
+            <strong className="font-medium text-[#7D2435]">Read-only Cashier view</strong>
+            <span className="mx-1.5 text-[#D8C7AE]">&middot;</span>
             You can search products and check barcodes. Adding, editing, or deleting items requires Shop Owner permission.
           </span>
         </div>
@@ -223,7 +223,7 @@ export function ProductsPage() {
       {noticeMessage && (
         <div
           role="status"
-          className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-[8px] px-4 py-2.5 flex items-center justify-between gap-3 text-[13px] text-[#166534]"
+          className="bg-[#F0F7F2] border border-[#C4E3D0] rounded-[8px] px-4 py-2.5 flex items-center justify-between gap-3 text-[13px] text-[#1F6B4A]"
         >
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function ProductsPage() {
           <button
             type="button"
             onClick={() => setNoticeMessage(null)}
-            className="p-1 rounded-[4px] hover:bg-[#DCFCE7] cursor-pointer"
+            className="p-1 rounded-[4px] hover:bg-[#DDF0E4] cursor-pointer"
             aria-label="Dismiss message"
           >
             <X className="w-3.5 h-3.5" />
@@ -242,18 +242,18 @@ export function ProductsPage() {
 
       {loading && (
         <div className="space-y-5" aria-busy="true" aria-label="Loading products">
-          <div className="bg-white border border-[#E2E4E9] rounded-[8px] grid grid-cols-2 xl:grid-cols-4 divide-x divide-[#E2E4E9]">
+          <div className="bg-white border border-[#E8DDD0] rounded-[8px] grid grid-cols-2 xl:grid-cols-4 divide-x divide-[#E8DDD0]">
             {[0, 1, 2, 3].map((idx) => (
               <div key={idx} className="p-5 space-y-2.5">
-                <div className="h-3 w-20 bg-[#E2E4E9] rounded-[4px] animate-pulse" />
-                <div className="h-6 w-12 bg-[#E2E4E9] rounded-[4px] animate-pulse" />
-                <div className="h-3 w-24 bg-[#ECEEF2] rounded-[4px] animate-pulse" />
+                <div className="h-3 w-20 bg-[#E8DDD0] rounded-[4px] animate-pulse" />
+                <div className="h-6 w-12 bg-[#E8DDD0] rounded-[4px] animate-pulse" />
+                <div className="h-3 w-24 bg-[#F0E7DB] rounded-[4px] animate-pulse" />
               </div>
             ))}
           </div>
           <Card className="p-5 space-y-3">
             {[0, 1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="h-10 bg-[#F8F9FB] rounded-[4px] animate-pulse" />
+              <div key={idx} className="h-10 bg-[#FBF7F1] rounded-[4px] animate-pulse" />
             ))}
           </Card>
         </div>
@@ -282,11 +282,11 @@ export function ProductsPage() {
             </Card>
           ) : (
             <Card className="overflow-hidden">
-              <div className="p-4 sm:p-5 border-b border-[#E2E4E9] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-b border-[#E8DDD0] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
                   <div className="relative flex-1 max-w-md">
                     <Search
-                      className="w-3.5 h-3.5 text-[#5C6470] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="w-3.5 h-3.5 text-[#6E5C60] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                       aria-hidden="true"
                     />
                     <input
@@ -295,13 +295,13 @@ export function ProductsPage() {
                       onChange={(event) => setSearchQuery(event.target.value)}
                       placeholder="Search name, SKU, or barcode"
                       aria-label="Search products"
-                      className="w-full h-9 pl-8 pr-8 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border border-[#E2E4E9] rounded-[6px] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                      className="w-full h-9 pl-8 pr-8 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border border-[#E8DDD0] rounded-[6px] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5C6470] hover:text-[#161920] cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] hover:text-[#7D2435] cursor-pointer"
                         aria-label="Clear search"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export function ProductsPage() {
                     value={categoryFilter}
                     onChange={(event) => setCategoryFilter(event.target.value)}
                     aria-label="Filter by category"
-                    className="h-9 px-3 text-[13px] text-[#343942] bg-white border border-[#E2E4E9] rounded-[6px] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12 sm:w-[170px]"
+                    className="h-9 px-3 text-[13px] text-[#4A3B3F] bg-white border border-[#E8DDD0] rounded-[6px] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12 sm:w-[170px]"
                   >
                     <option value="all">All Categories</option>
                     {categories.map((cat) => (
@@ -326,7 +326,7 @@ export function ProductsPage() {
 
                 <div className="flex items-center justify-between lg:justify-end gap-3 flex-wrap">
                   <div
-                    className="inline-flex items-center p-0.5 bg-[#ECEEF2] border border-[#E2E4E9] rounded-[6px]"
+                    className="inline-flex items-center p-0.5 bg-[#F0E7DB] border border-[#E8DDD0] rounded-[6px]"
                     role="group"
                     aria-label="Filter by stock status"
                   >
@@ -338,8 +338,8 @@ export function ProductsPage() {
                         aria-pressed={stockFilter === opt.key}
                         className={`px-2.5 py-1 text-[12px] font-medium rounded-[4px] transition-colors cursor-pointer whitespace-nowrap ${
                           stockFilter === opt.key
-                            ? 'bg-white text-[#161920] shadow-[0_1px_2px_rgba(22,25,32,0.06)]'
-                            : 'text-[#5C6470] hover:text-[#161920]'
+                            ? 'bg-white text-[#7D2435] shadow-[0_1px_2px_rgba(86,22,34,0.06)]'
+                            : 'text-[#6E5C60] hover:text-[#7D2435]'
                         }`}
                       >
                         {opt.label}
@@ -347,7 +347,7 @@ export function ProductsPage() {
                     ))}
                   </div>
 
-                  <span className="font-[var(--font-mono)] text-[11px] text-[#5C6470] tabular-nums whitespace-nowrap">
+                  <span className="font-[var(--font-mono)] text-[11px] text-[#6E5C60] tabular-nums whitespace-nowrap">
                     {filteredProducts.length} of {products.length}
                   </span>
                 </div>

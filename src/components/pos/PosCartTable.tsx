@@ -49,10 +49,10 @@ export function PosCartTable({ cart, onUpdateQty, onRemove }: PosCartTableProps)
                   return (
                     <m.tr
                       key={item.product.id}
-                      initial={{ opacity: 0, y: -4 }}
+                      initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.12, ease: 'easeOut' }}
+                      exit={{ opacity: 0, x: 14 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="hover:bg-surface-muted transition-colors"
                     >
                       <td className="py-3 px-4 sm:px-5">
@@ -79,9 +79,15 @@ export function PosCartTable({ cart, onUpdateQty, onRemove }: PosCartTableProps)
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="min-w-[30px] text-center font-[var(--font-mono)] text-[12px] font-medium tabular-nums text-ink">
+                          <m.span
+                            key={item.quantity}
+                            initial={{ scale: 1.35 }}
+                            animate={{ scale: 1 }}
+                            transition={{ duration: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
+                            className="min-w-[30px] text-center font-[var(--font-mono)] text-[12px] font-medium tabular-nums text-ink inline-block"
+                          >
                             {item.quantity}
-                          </span>
+                          </m.span>
                           <button
                             type="button"
                             onClick={() => onUpdateQty(item.product.id, item.quantity + 1)}

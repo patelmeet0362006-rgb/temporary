@@ -16,6 +16,7 @@ import {
   SuccessBanner,
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
 import { isBackendConfigured } from '../services/api';
 import {
@@ -211,15 +212,15 @@ export function SalesReturnsPage() {
         <div>
           <Link
             to="/pos"
-            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#254E8A] hover:underline mb-1.5"
+            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7D2435] hover:underline mb-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to POS Billing
           </Link>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Sales Returns
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Process customer returns against invoices. Sellable returns restore inventory; damaged items are logged separately.
           </p>
         </div>
@@ -237,7 +238,7 @@ export function SalesReturnsPage() {
 
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
 
-      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E4E9] overflow-hidden">
+      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8DDD0] overflow-hidden">
         {[
           { label: 'Total Returns', value: summary ? String(summary.totalReturns) : '—', sub: 'Logged entries' },
           { label: 'Sellable Restocked', value: summary ? String(summary.sellableRestockedUnits) : '—', sub: 'Units added back to stock' },
@@ -245,14 +246,16 @@ export function SalesReturnsPage() {
           { label: 'Refund Value', value: summary ? formatINR(summary.totalRefundValue) : '—', sub: 'All return methods' },
         ].map((m) => (
           <div key={m.label} className="p-4 sm:p-5">
-            <div className="text-[12px] font-medium text-[#5C6470]">{m.label}</div>
-            <div className="text-[22px] font-semibold text-[#161920] tabular-nums mt-1.5 leading-none">
+            <div className="text-[12px] font-medium text-[#6E5C60]">{m.label}</div>
+            <div className="text-[22px] font-semibold text-[#7D2435] tabular-nums mt-1.5 leading-none">
               {m.value}
             </div>
-            <div className="text-[11px] text-[#7E8794] mt-1.5">{m.sub}</div>
+            <div className="text-[11px] text-[#9A888C] mt-1.5">{m.sub}</div>
           </div>
         ))}
       </Card>
+
+      {loading && !error && <ListSkeleton label="Loading sales returns" rows={5} />}
 
       {error && (
         <ErrorState title="Unable to load sales returns" description={error} onRetry={() => void loadReturns()} />
@@ -271,21 +274,21 @@ export function SalesReturnsPage() {
 
       {!error && !loading && returnsList.length > 0 && (
         <Card className="overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-[#E2E4E9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-[#E8DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 text-[#5C6470] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+              <Search className="w-3.5 h-3.5 text-[#6E5C60] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search return #, invoice #, product, or reason"
-                className="w-full h-9 pl-8 pr-8 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-9 pl-8 pr-8 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5C6470] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -294,7 +297,7 @@ export function SalesReturnsPage() {
             <select
               value={conditionFilter}
               onChange={(e) => setConditionFilter(e.target.value as 'all' | ReturnCondition)}
-              className="h-9 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="h-9 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             >
               <option value="all">All Conditions</option>
               <option value="sellable">Sellable (Restocked)</option>
@@ -313,20 +316,20 @@ export function SalesReturnsPage() {
                   <th className="py-2.5 px-4 sm:px-5 whitespace-nowrap">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+              <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                 {filtered.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8F9FB]">
+                  <tr key={row.id} className="hover:bg-[#FBF7F1]">
                     <td className="py-3 px-4 sm:px-5">
-                      <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#161920]">
+                      <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#7D2435]">
                         {row.returnNumber}
                       </div>
-                      <div className="font-[var(--font-mono)] text-[11px] text-[#5C6470]">
+                      <div className="font-[var(--font-mono)] text-[11px] text-[#6E5C60]">
                         {row.invoiceNumber}
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-[#161920]">{row.productName}</div>
-                      <div className="font-[var(--font-mono)] text-[11px] text-[#5C6470]">{row.sku}</div>
+                      <div className="font-medium text-[#7D2435]">{row.productName}</div>
+                      <div className="font-[var(--font-mono)] text-[11px] text-[#6E5C60]">{row.sku}</div>
                     </td>
                     <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{row.quantity}</td>
                     <td className="py-3 px-4">
@@ -336,12 +339,12 @@ export function SalesReturnsPage() {
                       />
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-[var(--font-mono)] font-medium tabular-nums text-[#161920]">
+                      <div className="font-[var(--font-mono)] font-medium tabular-nums text-[#7D2435]">
                         {formatINR(row.refundAmount, true)}
                       </div>
-                      <div className="text-[11px] text-[#5C6470] uppercase">{row.refundMethod.replace('_', ' ')}</div>
+                      <div className="text-[11px] text-[#6E5C60] uppercase">{row.refundMethod.replace('_', ' ')}</div>
                     </td>
-                    <td className="py-3 px-4 sm:px-5 text-[#5C6470]">{row.reason}</td>
+                    <td className="py-3 px-4 sm:px-5 text-[#6E5C60]">{row.reason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -368,15 +371,15 @@ export function SalesReturnsPage() {
       >
         <form id="sales-return-form" onSubmit={handleSubmit} noValidate className="space-y-4">
           {formError && (
-            <div role="alert" className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#B42318]">
+            <div role="alert" className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#A62E37]">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{formError}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="ret-invoice" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Original invoice number <span className="text-[#B42318]">*</span>
+            <label htmlFor="ret-invoice" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Original invoice number <span className="text-[#A62E37]">*</span>
             </label>
             <div className="flex gap-2">
               <input
@@ -385,18 +388,18 @@ export function SalesReturnsPage() {
                 value={invoiceQuery}
                 onChange={(e) => setInvoiceQuery(e.target.value)}
                 placeholder="Enter invoice number"
-                className="flex-1 h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="flex-1 h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
               <Button type="button" variant="secondary" size="md" loading={lookupLoading} onClick={() => void handleInvoiceLookup()}>
                 Find
               </Button>
             </div>
-            {lookupError && <p className="mt-1 text-[12px] text-[#B42318]">{lookupError}</p>}
+            {lookupError && <p className="mt-1 text-[12px] text-[#A62E37]">{lookupError}</p>}
           </div>
 
           {matchedSale && (
             <div>
-              <label htmlFor="ret-item" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+              <label htmlFor="ret-item" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
                 Returned item
               </label>
               <select
@@ -408,7 +411,7 @@ export function SalesReturnsPage() {
                   const found = matchedSale.items.find((i) => i.productId === id);
                   if (found) setRefundAmount(String(found.unitPrice * Math.max(1, Number(quantity) || 1)));
                 }}
-                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
               >
                 {matchedSale.items.map((item) => (
                   <option key={item.productId} value={item.productId}>
@@ -421,8 +424,8 @@ export function SalesReturnsPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ret-qty" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-                Quantity <span className="text-[#B42318]">*</span>
+              <label htmlFor="ret-qty" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+                Quantity <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="ret-qty"
@@ -431,11 +434,11 @@ export function SalesReturnsPage() {
                 step="1"
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
             </div>
             <div>
-              <label htmlFor="ret-amount" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+              <label htmlFor="ret-amount" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
                 Refund amount (₹)
               </label>
               <input
@@ -446,13 +449,13 @@ export function SalesReturnsPage() {
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px]"
+                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px]"
               />
             </div>
           </div>
 
           <div>
-            <div className="text-[13px] font-medium text-[#161920] mb-1.5">Item condition</div>
+            <div className="text-[13px] font-medium text-[#7D2435] mb-1.5">Item condition</div>
             <div className="grid grid-cols-2 gap-2.5">
               {([
                 { value: 'sellable', label: 'Sellable', hint: 'Restores stock (+qty)' },
@@ -465,26 +468,26 @@ export function SalesReturnsPage() {
                   aria-pressed={condition === opt.value}
                   className={`p-3 rounded-[6px] border text-left cursor-pointer transition-colors ${
                     condition === opt.value
-                      ? 'border-[#254E8A] bg-[#EEF3FA]/70'
-                      : 'border-[#E2E4E9] bg-white hover:bg-[#F8F9FB]'
+                      ? 'border-[#7D2435] bg-[#F7EFE1]/70'
+                      : 'border-[#E8DDD0] bg-white hover:bg-[#FBF7F1]'
                   }`}
                 >
-                  <div className="text-[13px] font-medium text-[#161920]">{opt.label}</div>
-                  <div className="text-[11px] text-[#5C6470] mt-0.5">{opt.hint}</div>
+                  <div className="text-[13px] font-medium text-[#7D2435]">{opt.label}</div>
+                  <div className="text-[11px] text-[#6E5C60] mt-0.5">{opt.hint}</div>
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <label htmlFor="ret-method" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+            <label htmlFor="ret-method" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
               Refund method
             </label>
             <select
               id="ret-method"
               value={refundMethod}
               onChange={(e) => setRefundMethod(e.target.value as RefundMethod)}
-              className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             >
               <option value="cash">Cash</option>
               <option value="upi">UPI</option>
@@ -494,8 +497,8 @@ export function SalesReturnsPage() {
           </div>
 
           <div>
-            <label htmlFor="ret-reason" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Audit reason <span className="text-[#B42318]">*</span>
+            <label htmlFor="ret-reason" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Audit reason <span className="text-[#A62E37]">*</span>
             </label>
             <textarea
               id="ret-reason"
@@ -503,7 +506,7 @@ export function SalesReturnsPage() {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Explain why the item was returned"
-              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             />
           </div>
         </form>

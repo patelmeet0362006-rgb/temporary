@@ -20,6 +20,7 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { Line } from 'react-chartjs-2';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -29,6 +30,7 @@ import {
   SuccessBanner,
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton, PanelSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -43,10 +45,12 @@ import type {
 import { formatINR } from '../utils/formatters';
 
 ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, Tooltip, Legend);
+ChartJS.defaults.font.family = "Inter, ui-sans-serif, system-ui, sans-serif";
 
 type AiTab = 'forecasts' | 'pricing' | 'approvals' | 'models';
 
 export function AiInsightsPage() {
+  const reduceMotion = useReducedMotion();
   const { effectiveRole } = useAuth();
   const isOwner = effectiveRole === 'owner';
 
@@ -123,8 +127,8 @@ export function AiInsightsPage() {
         {
           label: 'Historical Sales (Units)',
           data: data?.forecastSeries.map((p) => p.actualUnits) ?? [],
-          borderColor: '#161920',
-          backgroundColor: '#161920',
+          borderColor: '#7D2435',
+          backgroundColor: '#7D2435',
           borderWidth: 2,
           tension: 0.25,
           pointRadius: 2.5,
@@ -132,8 +136,8 @@ export function AiInsightsPage() {
         {
           label: `Estimated Demand (${horizon}d)`,
           data: data?.forecastSeries.map((p) => p.forecastUnits) ?? [],
-          borderColor: '#5B4394',
-          backgroundColor: '#5B4394',
+          borderColor: '#6B5220',
+          backgroundColor: '#6B5220',
           borderDash: [6, 4],
           borderWidth: 2,
           tension: 0.25,
@@ -149,41 +153,42 @@ export function AiInsightsPage() {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
+      animation: reduceMotion ? false : { duration: 600, easing: 'easeOutQuart' },
       plugins: {
         legend: {
           position: 'top',
           align: 'end',
-          labels: { boxWidth: 10, boxHeight: 10, color: '#343942', font: { size: 12 } },
+          labels: { boxWidth: 10, boxHeight: 10, color: '#4A3B3F', font: { size: 12 } },
         },
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: '#5C6470', font: { size: 11 } } },
-        y: { grid: { color: '#ECEEF2' }, ticks: { color: '#5C6470', font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { color: '#6E5C60', font: { size: 11 } } },
+        y: { grid: { color: '#F0E7DB' }, ticks: { color: '#6E5C60', font: { size: 11 } } },
       },
     }),
-    []
+    [reduceMotion]
   );
 
   const pendingCount = data?.recommendations.filter((r) => r.status === 'pending').length ?? 0;
 
   return (
     <div className="space-y-5">
-      {/* Header with Muted Iris identity */}
+      {/* Header with champagne AI identity */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5B4394] mb-1">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B5220] mb-1">
             AI Decision Support
           </div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             AI Insights &amp; Forecasts
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Demand estimates, loss-risk warnings, pricing comparisons, combo suggestions, and owner approvals.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="inline-flex items-center p-0.5 bg-[#F2EFF9] border border-[#DDD5EE] rounded-[6px]">
+          <div className="inline-flex items-center p-0.5 bg-[#F7EFE1] border border-[#E2D1B2] rounded-[6px]">
             {([7, 30] as const).map((days) => (
               <button
                 key={days}
@@ -191,8 +196,8 @@ export function AiInsightsPage() {
                 onClick={() => setHorizon(days)}
                 className={`px-3 py-1 text-[12px] font-medium rounded-[4px] cursor-pointer ${
                   horizon === days
-                    ? 'bg-[#5B4394] text-white'
-                    : 'text-[#5B4394] hover:bg-white/70'
+                    ? 'bg-[#6B5220] text-white'
+                    : 'text-[#6B5220] hover:bg-white/70'
                 }`}
               >
                 {days} Days
@@ -207,8 +212,8 @@ export function AiInsightsPage() {
       </div>
 
       {/* Estimates disclaimer (strict PDF rule) */}
-      <div className="bg-[#F6F4FB] border border-[#DDD5EE] rounded-[8px] px-4 py-3 flex items-start gap-2.5 text-[12px] text-[#43306E]">
-        <Info className="w-4 h-4 text-[#5B4394] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="bg-[#FBF5EA] border border-[#E2D1B2] rounded-[8px] px-4 py-3 flex items-start gap-2.5 text-[12px] text-[#57421A]">
+        <Info className="w-4 h-4 text-[#6B5220] shrink-0 mt-0.5" aria-hidden="true" />
         <p className="leading-relaxed">
           <strong className="font-semibold">Estimates only — not guaranteed profit.</strong> All forecasts and pricing or purchase suggestions are statistical model outputs visually separated from actual business records.{' '}
           <strong className="font-semibold">Shop Owner approval is required</strong> before any price, discount, combo, or reorder change takes effect.
@@ -225,8 +230,17 @@ export function AiInsightsPage() {
         <ErrorState title="Unable to load AI insights" description={error} onRetry={() => void loadInsights()} />
       )}
 
+      {loading && !error && (
+        <div className="space-y-5">
+          <PanelSkeleton label="Loading AI insights" />
+          <ListSkeleton label="Loading forecast details" rows={4} toolbar={false} />
+        </div>
+      )}
+
+      {!loading && (
+        <>
       {/* Tabs */}
-      <div className="border-b border-[#E2E4E9] flex items-center gap-6 overflow-x-auto">
+      <div className="border-b border-[#E8DDD0] flex items-center gap-6 overflow-x-auto">
         {([
           { key: 'forecasts', label: 'Demand Forecasts' },
           { key: 'pricing', label: 'Loss Risk & Pricing' },
@@ -241,8 +255,8 @@ export function AiInsightsPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`pb-3 text-[13px] font-medium border-b-2 whitespace-nowrap cursor-pointer transition-colors ${
                 active
-                  ? 'border-[#5B4394] text-[#5B4394]'
-                  : 'border-transparent text-[#5C6470] hover:text-[#161920]'
+                  ? 'border-[#6B5220] text-[#6B5220]'
+                  : 'border-transparent text-[#6E5C60] hover:text-[#7D2435]'
               }`}
             >
               {tab.label}
@@ -254,23 +268,23 @@ export function AiInsightsPage() {
       {/* Tab 1: Forecasts */}
       {activeTab === 'forecasts' && (
         <div className="space-y-5">
-          <Card className="p-5 border-[#DDD5EE]">
+          <Card className="p-5 border-[#E2D1B2]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-[15px] font-semibold text-[#161920]">
+                <h2 className="text-[15px] font-semibold text-[#7D2435]">
                   {horizon}-Day Demand Estimate
                 </h2>
-                <p className="text-[12px] text-[#5C6470] mt-0.5">
+                <p className="text-[12px] text-[#6E5C60] mt-0.5">
                   Compares historical sales against model-estimated future demand.
                 </p>
               </div>
-              <span className="text-[11px] font-medium text-[#5B4394]">
+              <span className="text-[11px] font-medium text-[#6B5220]">
                 {data?.lastTrainedAt ? `Last updated: ${data.lastTrainedAt}` : 'Awaiting sales history'}
               </span>
             </div>
 
             {!data || data.forecastSeries.length === 0 ? (
-              <div className="h-[240px] border border-dashed border-[#D3C9E8] rounded-[8px] flex items-center justify-center bg-[#FAF8FD]">
+              <div className="h-[240px] border border-dashed border-[#D9C5A2] rounded-[8px] flex items-center justify-center bg-[#FDFAF4]">
                 <EmptyState
                   title="No forecast data available"
                   description="Once sufficient sales history is available, 7-day and 30-day demand curves will appear here."
@@ -283,9 +297,9 @@ export function AiInsightsPage() {
             )}
           </Card>
 
-          <Card className="overflow-hidden border-[#DDD5EE]">
-            <div className="px-5 py-4 border-b border-[#E2E4E9]">
-              <h2 className="text-[15px] font-semibold text-[#161920]">Product Demand &amp; Reorder Estimates</h2>
+          <Card className="overflow-hidden border-[#E2D1B2]">
+            <div className="px-5 py-4 border-b border-[#E8DDD0]">
+              <h2 className="text-[15px] font-semibold text-[#7D2435]">Product Demand &amp; Reorder Estimates</h2>
             </div>
             {!data || data.productForecasts.length === 0 ? (
               <EmptyState
@@ -304,19 +318,19 @@ export function AiInsightsPage() {
                       <th className="py-2.5 px-4 sm:px-5 whitespace-nowrap">Model</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+                  <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                     {data.productForecasts.map((row) => (
                       <tr key={row.productId}>
                         <td className="py-3 px-4 sm:px-5">
-                          <div className="font-medium text-[#161920]">{row.productName}</div>
-                          <div className="font-[var(--font-mono)] text-[11px] text-[#5C6470]">{row.sku}</div>
+                          <div className="font-medium text-[#7D2435]">{row.productName}</div>
+                          <div className="font-[var(--font-mono)] text-[11px] text-[#6E5C60]">{row.sku}</div>
                         </td>
                         <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{row.currentStock}</td>
-                        <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums text-[#5B4394] font-medium">
+                        <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums text-[#6B5220] font-medium">
                           {row.predictedDemand}
                         </td>
                         <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{row.suggestedReorderQty}</td>
-                        <td className="py-3 px-4 sm:px-5 text-[#5C6470] capitalize">
+                        <td className="py-3 px-4 sm:px-5 text-[#6E5C60] capitalize">
                           {row.modelUsed.replace('_', ' ')}
                         </td>
                       </tr>
@@ -331,10 +345,10 @@ export function AiInsightsPage() {
 
       {/* Tab 2: Loss Risk & Pricing */}
       {activeTab === 'pricing' && (
-        <Card className="overflow-hidden border-[#DDD5EE]">
-          <div className="px-5 py-4 border-b border-[#E2E4E9]">
-            <h2 className="text-[15px] font-semibold text-[#161920]">Loss-Risk &amp; Discount Comparison</h2>
-            <p className="text-[12px] text-[#5C6470] mt-0.5">
+        <Card className="overflow-hidden border-[#E2D1B2]">
+          <div className="px-5 py-4 border-b border-[#E8DDD0]">
+            <h2 className="text-[15px] font-semibold text-[#7D2435]">Loss-Risk &amp; Discount Comparison</h2>
+            <p className="text-[12px] text-[#6E5C60] mt-0.5">
               Compares selling price, no-discount baseline, purchase cost, fees, and operating overhead to flag negative margins.
             </p>
           </div>
@@ -344,43 +358,43 @@ export function AiInsightsPage() {
               description="Cost price, fees, expenses, and discounts are evaluated here to flag loss-making SKUs."
             />
           ) : (
-            <div className="divide-y divide-[#ECEEF2]">
+            <div className="divide-y divide-[#F0E7DB]">
               {data.lossAlerts.map((alert) => (
                 <div key={alert.id} className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-5 h-5 text-[#B42318] shrink-0 mt-0.5" aria-hidden="true" />
+                    <ShieldAlert className="w-5 h-5 text-[#A62E37] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <div className="text-[14px] font-semibold text-[#161920]">
+                      <div className="text-[14px] font-semibold text-[#7D2435]">
                         {alert.productName}{' '}
-                        <span className="font-[var(--font-mono)] text-[11px] font-normal text-[#5C6470]">
+                        <span className="font-[var(--font-mono)] text-[11px] font-normal text-[#6E5C60]">
                           {alert.sku}
                         </span>
                       </div>
-                      <p className="text-[12px] text-[#5C6470] mt-0.5">{alert.reason}</p>
+                      <p className="text-[12px] text-[#6E5C60] mt-0.5">{alert.reason}</p>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[12px] shrink-0">
                     <div>
-                      <div className="text-[#7E8794]">Cost + Fees</div>
-                      <div className="font-[var(--font-mono)] tabular-nums text-[#161920]">
+                      <div className="text-[#9A888C]">Cost + Fees</div>
+                      <div className="font-[var(--font-mono)] tabular-nums text-[#7D2435]">
                         {formatINR(alert.costPrice + alert.estimatedFeesAndOverhead, true)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#7E8794]">Current Price</div>
-                      <div className="font-[var(--font-mono)] tabular-nums text-[#B42318] font-medium">
+                      <div className="text-[#9A888C]">Current Price</div>
+                      <div className="font-[var(--font-mono)] tabular-nums text-[#A62E37] font-medium">
                         {formatINR(alert.sellingPrice, true)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#7E8794]">No-Discount Price</div>
-                      <div className="font-[var(--font-mono)] tabular-nums text-[#161920]">
+                      <div className="text-[#9A888C]">No-Discount Price</div>
+                      <div className="font-[var(--font-mono)] tabular-nums text-[#7D2435]">
                         {formatINR(alert.noDiscountPrice, true)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#7E8794]">Est. Margin</div>
-                      <div className="font-[var(--font-mono)] tabular-nums font-semibold text-[#B42318]">
+                      <div className="text-[#9A888C]">Est. Margin</div>
+                      <div className="font-[var(--font-mono)] tabular-nums font-semibold text-[#A62E37]">
                         {formatINR(alert.estimatedMarginPerUnit, true)}
                       </div>
                     </div>
@@ -394,16 +408,16 @@ export function AiInsightsPage() {
 
       {/* Tab 3: Owner Approvals (Pricing, Purchase PuLP, Combo Apriori) */}
       {activeTab === 'approvals' && (
-        <Card className="overflow-hidden border-[#DDD5EE]">
-          <div className="px-5 py-4 border-b border-[#E2E4E9] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <Card className="overflow-hidden border-[#E2D1B2]">
+          <div className="px-5 py-4 border-b border-[#E8DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-[15px] font-semibold text-[#161920]">Recommendation Approval Queue</h2>
-              <p className="text-[12px] text-[#5C6470] mt-0.5">
+              <h2 className="text-[15px] font-semibold text-[#7D2435]">Recommendation Approval Queue</h2>
+              <p className="text-[12px] text-[#6E5C60] mt-0.5">
                 Includes price adjustments, discount controls, budget-optimized purchase plans (PuLP), and combo offers (Apriori / mlxtend).
               </p>
             </div>
             {!isOwner && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C6470]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6E5C60]">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 Owner approval locked
               </span>
@@ -416,25 +430,25 @@ export function AiInsightsPage() {
               description="Actionable pricing, purchase budget, and combo offer suggestions will appear here for Shop Owner approval once generated from sales history."
             />
           ) : (
-            <div className="divide-y divide-[#ECEEF2]">
+            <div className="divide-y divide-[#F0E7DB]">
               {data.recommendations.map((rec) => (
                 <div key={rec.id} className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1 max-w-2xl">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-semibold capitalize text-[#5B4394]">
+                      <span className="text-[11px] font-semibold capitalize text-[#6B5220]">
                         {rec.type}
                       </span>
-                      <span className="text-[#CBCFD8]">&middot;</span>
-                      <span className="text-[11px] text-[#5C6470]">{rec.engineSource}</span>
+                      <span className="text-[#D8C7AE]">&middot;</span>
+                      <span className="text-[11px] text-[#6E5C60]">{rec.engineSource}</span>
                     </div>
-                    <h3 className="text-[14px] font-semibold text-[#161920]">{rec.title}</h3>
-                    <p className="text-[12px] text-[#5C6470] leading-relaxed">{rec.rationale}</p>
+                    <h3 className="text-[14px] font-semibold text-[#7D2435]">{rec.title}</h3>
+                    <p className="text-[12px] text-[#6E5C60] leading-relaxed">{rec.rationale}</p>
                     {(rec.currentValue || rec.suggestedValue) && (
-                      <div className="text-[12px] font-[var(--font-mono)] text-[#343942] pt-1">
+                      <div className="text-[12px] font-[var(--font-mono)] text-[#4A3B3F] pt-1">
                         {rec.currentValue && <span>Current: {rec.currentValue}</span>}
-                        {rec.currentValue && rec.suggestedValue && <span className="mx-2 text-[#94A3B8]">→</span>}
+                        {rec.currentValue && rec.suggestedValue && <span className="mx-2 text-[#A69497]">→</span>}
                         {rec.suggestedValue && (
-                          <span className="text-[#5B4394] font-medium">Suggested: {rec.suggestedValue}</span>
+                          <span className="text-[#6B5220] font-medium">Suggested: {rec.suggestedValue}</span>
                         )}
                       </div>
                     )}
@@ -483,10 +497,10 @@ export function AiInsightsPage() {
       {/* Tab 4: Model Metrics (MAE, WAPE) & SHAP Drivers */}
       {activeTab === 'models' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <Card className="overflow-hidden border-[#DDD5EE]">
-            <div className="px-5 py-4 border-b border-[#E2E4E9]">
-              <h2 className="text-[15px] font-semibold text-[#161920]">Model Evaluation (MAE &amp; WAPE)</h2>
-              <p className="text-[12px] text-[#5C6470] mt-0.5">
+          <Card className="overflow-hidden border-[#E2D1B2]">
+            <div className="px-5 py-4 border-b border-[#E8DDD0]">
+              <h2 className="text-[15px] font-semibold text-[#7D2435]">Model Evaluation (MAE &amp; WAPE)</h2>
+              <p className="text-[12px] text-[#6E5C60] mt-0.5">
                 Compares Moving Average, Random Forest, and XGBoost on 18-month train, 3-month validation, and 3-month final test splits.
               </p>
             </div>
@@ -505,17 +519,17 @@ export function AiInsightsPage() {
                     <th className="py-2.5 px-4 whitespace-nowrap">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+                <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                   {data.modelMetrics.map((m) => (
                     <tr key={m.model}>
-                      <td className="py-3 px-4 font-medium text-[#161920]">{m.label}</td>
+                      <td className="py-3 px-4 font-medium text-[#7D2435]">{m.label}</td>
                       <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{m.mae.toFixed(2)}</td>
                       <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{m.wapePercent.toFixed(1)}%</td>
                       <td className="py-3 px-4">
                         {m.isSelected ? (
                           <StatusLabel tone="success" label="Active" />
                         ) : (
-                          <span className="text-[12px] text-[#7E8794]">Benchmark</span>
+                          <span className="text-[12px] text-[#9A888C]">Benchmark</span>
                         )}
                       </td>
                     </tr>
@@ -525,10 +539,10 @@ export function AiInsightsPage() {
             )}
           </Card>
 
-          <Card className="overflow-hidden border-[#DDD5EE]">
-            <div className="px-5 py-4 border-b border-[#E2E4E9]">
-              <h2 className="text-[15px] font-semibold text-[#161920]">Key Forecast Drivers (SHAP)</h2>
-              <p className="text-[12px] text-[#5C6470] mt-0.5">
+          <Card className="overflow-hidden border-[#E2D1B2]">
+            <div className="px-5 py-4 border-b border-[#E8DDD0]">
+              <h2 className="text-[15px] font-semibold text-[#7D2435]">Key Forecast Drivers (SHAP)</h2>
+              <p className="text-[12px] text-[#6E5C60] mt-0.5">
                 Explains which historical signals pushed demand estimates higher or lower.
               </p>
             </div>
@@ -538,21 +552,21 @@ export function AiInsightsPage() {
                 description="Feature importance explanations appear here once demand forecasts are generated."
               />
             ) : (
-              <div className="divide-y divide-[#ECEEF2]">
+              <div className="divide-y divide-[#F0E7DB]">
                 {data.shapDrivers.map((d) => (
                   <div key={d.feature} className="p-4 flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5">
                       {d.impactDirection === 'up' ? (
-                        <TrendingUp className="w-4 h-4 text-[#166534] shrink-0 mt-0.5" aria-hidden="true" />
+                        <TrendingUp className="w-4 h-4 text-[#1F6B4A] shrink-0 mt-0.5" aria-hidden="true" />
                       ) : (
-                        <TrendingDown className="w-4 h-4 text-[#A16207] shrink-0 mt-0.5" aria-hidden="true" />
+                        <TrendingDown className="w-4 h-4 text-[#8A5A12] shrink-0 mt-0.5" aria-hidden="true" />
                       )}
                       <div>
-                        <div className="text-[13px] font-medium text-[#161920]">{d.feature}</div>
-                        <div className="text-[12px] text-[#5C6470] mt-0.5">{d.summary}</div>
+                        <div className="text-[13px] font-medium text-[#7D2435]">{d.feature}</div>
+                        <div className="text-[12px] text-[#6E5C60] mt-0.5">{d.summary}</div>
                       </div>
                     </div>
-                    <span className="font-[var(--font-mono)] text-[12px] text-[#5B4394] tabular-nums shrink-0">
+                    <span className="font-[var(--font-mono)] text-[12px] text-[#6B5220] tabular-nums shrink-0">
                       {(d.relativeWeight * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -563,8 +577,11 @@ export function AiInsightsPage() {
         </div>
       )}
 
+        </>
+      )}
+
       {/* Honest policy reminder */}
-      <div className="text-[11px] text-[#7E8794] flex items-center gap-1.5">
+      <div className="text-[11px] text-[#9A888C] flex items-center gap-1.5">
         <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>
           Forecasts are based on past sales trends and seasonality. External demand shifts cannot be guaranteed.

@@ -65,7 +65,7 @@ export function DashboardSkeleton() {
             <div key={idx} className="skeleton h-9 w-full" />
           ))}
         </Card>
-        <Card className="xl:col-span-4 p-5 space-y-3 border-iris-border">
+        <Card className="xl:col-span-4 p-5 space-y-3 border-champagne-border">
           <div className="flex items-center gap-2.5">
             <div className="skeleton h-8 w-8" />
             <div className="space-y-1.5">
@@ -73,7 +73,7 @@ export function DashboardSkeleton() {
               <div className="skeleton h-3 w-32" />
             </div>
           </div>
-          <div className="skeleton h-24 w-full bg-iris-soft!" />
+          <div className="skeleton h-24 w-full bg-champagne-soft!" />
           <div className="skeleton h-3 w-3/4" />
           <div className="skeleton h-3 w-2/3" />
         </Card>

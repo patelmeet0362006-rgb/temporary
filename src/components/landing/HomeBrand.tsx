@@ -22,7 +22,7 @@ export function BrandMark({ className = 'brandmark', intro = false }: BrandMarkP
       viewBox="0 0 32 32"
       aria-hidden="true"
     >
-      <rect className="brandmark__tile" width="32" height="32" rx="9" fill="#D94A4A" />
+      <rect className="brandmark__tile" width="32" height="32" rx="9" fill="#7D2435" />
       {BARS.map((bar, index) => (
         <rect
           key={bar.x}
@@ -33,7 +33,7 @@ export function BrandMark({ className = 'brandmark', intro = false }: BrandMarkP
           width={bar.width}
           height="14"
           rx={bar.rx}
-          fill="#fff"
+          fill="#E9D8B8"
         />
       ))}
     </svg>

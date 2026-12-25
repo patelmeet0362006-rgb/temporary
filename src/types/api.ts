@@ -2,7 +2,11 @@ export type ApiErrorKind =
   | 'not_configured'
   | 'network_error'
   | 'unauthorized'
+  | 'forbidden'
+  | 'not_found'
+  | 'conflict'
   | 'validation_error'
+  | 'rate_limited'
   | 'server_error'
   | 'unknown';
 

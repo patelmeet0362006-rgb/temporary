@@ -1,4 +1,4 @@
-import { Menu, Plus } from 'lucide-react';
+import { CalendarDays, Menu, Plus } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { RetailIQLogo } from '../ui/RetailIQLogo';
 
@@ -17,6 +17,10 @@ export function TopBar({ pageTitle, onOpenMobileMenu, onNewBillClick }: TopBarPr
 
   return (
     <header className="sticky top-0 z-10 h-16 bg-surface/92 backdrop-blur-sm border-b border-line px-4 sm:px-6 flex items-center justify-between gap-4">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-px bg-gradient-to-r from-champagne via-line to-transparent"
+      />
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -31,19 +35,20 @@ export function TopBar({ pageTitle, onOpenMobileMenu, onNewBillClick }: TopBarPr
             <RetailIQLogo iconOnly size="sm" />
           </span>
           <span className="hidden lg:inline text-ink-muted">RetailIQ</span>
-          <span className="hidden sm:inline text-line-strong" aria-hidden="true">
+          <span className="hidden sm:inline text-champagne" aria-hidden="true">
             /
           </span>
           <span className="font-semibold text-ink truncate">{pageTitle}</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-        <span className="hidden md:inline text-[12px] text-ink-muted font-[var(--font-mono)] tabular-nums whitespace-nowrap">
+      <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <span className="hidden md:inline-flex items-center gap-1.5 text-[12px] text-ink-muted tabular-nums whitespace-nowrap px-2.5 h-8 rounded-full border border-line bg-surface-muted">
+          <CalendarDays className="w-3.5 h-3.5 text-champagne-ink" strokeWidth={1.8} aria-hidden="true" />
           {formattedToday}
         </span>
-        <Button variant="brand" size="sm" onClick={onNewBillClick}>
-          <Plus className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
+        <Button variant="primary" size="sm" onClick={onNewBillClick}>
+          <Plus className="w-3.5 h-3.5" strokeWidth={2.4} aria-hidden="true" />
           New Bill
         </Button>
       </div>

@@ -19,6 +19,7 @@ import {
   SuccessBanner,
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
 import { useAuth } from '../context/AuthContext';
 import { isBackendConfigured } from '../services/api';
@@ -240,10 +241,10 @@ export function SuppliersPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Supplier Management
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Manage vendor contacts, payment terms, GST details, and linked purchase orders.
           </p>
         </div>
@@ -271,7 +272,7 @@ export function SuppliersPage() {
 
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
 
-      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E4E9] overflow-hidden">
+      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8DDD0] overflow-hidden">
         {[
           { label: 'Total Suppliers', value: summary ? String(summary.totalSuppliers) : '—', sub: 'Registered vendors' },
           { label: 'Active Suppliers', value: summary ? String(summary.activeSuppliers) : '—', sub: 'With purchase orders' },
@@ -279,14 +280,16 @@ export function SuppliersPage() {
           { label: 'Total Spend', value: summary ? formatINR(summary.totalSpend) : '—', sub: 'All-time purchases' },
         ].map((m) => (
           <div key={m.label} className="p-4 sm:p-5">
-            <div className="text-[12px] font-medium text-[#5C6470]">{m.label}</div>
-            <div className="text-[22px] font-semibold text-[#161920] tabular-nums mt-1.5 leading-none">
+            <div className="text-[12px] font-medium text-[#6E5C60]">{m.label}</div>
+            <div className="text-[22px] font-semibold text-[#7D2435] tabular-nums mt-1.5 leading-none">
               {m.value}
             </div>
-            <div className="text-[11px] text-[#7E8794] mt-1.5">{m.sub}</div>
+            <div className="text-[11px] text-[#9A888C] mt-1.5">{m.sub}</div>
           </div>
         ))}
       </Card>
+
+      {loading && !error && <ListSkeleton label="Loading suppliers" rows={5} />}
 
       {error && (
         <ErrorState title="Unable to load suppliers" description={error} onRetry={() => void loadSuppliers()} />
@@ -305,29 +308,29 @@ export function SuppliersPage() {
 
       {!error && !loading && suppliers.length > 0 && (
         <Card className="overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-[#E2E4E9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-[#E8DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 text-[#5C6470] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+              <Search className="w-3.5 h-3.5 text-[#6E5C60] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search supplier, contact, phone, or GSTIN"
                 aria-label="Search suppliers"
-                className="w-full h-9 pl-8 pr-8 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-9 pl-8 pr-8 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5C6470] hover:text-[#161920] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] hover:text-[#7D2435] cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-            <span className="font-[var(--font-mono)] text-[11px] text-[#5C6470] tabular-nums">
+            <span className="font-[var(--font-mono)] text-[11px] text-[#6E5C60] tabular-nums">
               {filtered.length} of {suppliers.length}
             </span>
           </div>
@@ -345,26 +348,26 @@ export function SuppliersPage() {
                   <th className="py-2.5 px-4 sm:px-5 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+              <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                 {filtered.map((s) => (
-                  <tr key={s.id} className="hover:bg-[#F8F9FB]">
+                  <tr key={s.id} className="hover:bg-[#FBF7F1]">
                     <td className="py-3 px-4 sm:px-5">
-                      <div className="font-medium text-[#161920]">{s.name}</div>
+                      <div className="font-medium text-[#7D2435]">{s.name}</div>
                       {s.contactPerson && (
-                        <div className="text-[11px] text-[#5C6470]">{s.contactPerson}</div>
+                        <div className="text-[11px] text-[#6E5C60]">{s.contactPerson}</div>
                       )}
                     </td>
-                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#343942] whitespace-nowrap">
+                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#4A3B3F] whitespace-nowrap">
                       {s.phone}
                     </td>
-                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#5C6470]">
+                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#6E5C60]">
                       {s.gstNumber || '—'}
                     </td>
-                    <td className="py-3 px-4 text-[#5C6470]">{s.paymentTerms || '—'}</td>
+                    <td className="py-3 px-4 text-[#6E5C60]">{s.paymentTerms || '—'}</td>
                     <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">
                       {s.totalPurchases}
                     </td>
-                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums font-medium text-[#161920]">
+                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums font-medium text-[#7D2435]">
                       {formatINR(s.totalSpend)}
                     </td>
                     <td className="py-3 px-4 sm:px-5 text-right">
@@ -385,7 +388,7 @@ export function SuppliersPage() {
                                 setDeleteTarget(s);
                               }}
                               title="Delete supplier"
-                              className="text-[#B42318] hover:bg-[#FEF3F2]"
+                              className="text-[#A62E37] hover:bg-[#FCEEEF]"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </Button>
@@ -419,15 +422,15 @@ export function SuppliersPage() {
       >
         <form id="supplier-form" onSubmit={handleSubmit} noValidate className="space-y-4">
           {formError && (
-            <div role="alert" className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#B42318]">
+            <div role="alert" className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#A62E37]">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{formError}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="sup-name" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Supplier name <span className="text-[#B42318]">*</span>
+            <label htmlFor="sup-name" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Supplier name <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="sup-name"
@@ -439,15 +442,15 @@ export function SuppliersPage() {
               }}
               placeholder="Business or distributor name"
               className={`w-full h-10 px-3 text-[13px] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
-                fieldErrors.name ? 'border-[#B42318] focus:ring-[#B42318]/12' : 'border-[#E2E4E9] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                fieldErrors.name ? 'border-[#A62E37] focus:ring-[#A62E37]/12' : 'border-[#E8DDD0] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {fieldErrors.name && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.name}</p>}
+            {fieldErrors.name && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.name}</p>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="sup-contact" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+              <label htmlFor="sup-contact" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
                 Contact person
               </label>
               <input
@@ -456,12 +459,12 @@ export function SuppliersPage() {
                 value={form.contactPerson ?? ''}
                 onChange={(e) => setForm((p) => ({ ...p, contactPerson: e.target.value }))}
                 placeholder="Primary contact"
-                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
             </div>
             <div>
-              <label htmlFor="sup-phone" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-                Phone <span className="text-[#B42318]">*</span>
+              <label htmlFor="sup-phone" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+                Phone <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="sup-phone"
@@ -473,16 +476,16 @@ export function SuppliersPage() {
                 }}
                 placeholder="Contact number"
                 className={`w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
-                  fieldErrors.phone ? 'border-[#B42318] focus:ring-[#B42318]/12' : 'border-[#E2E4E9] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  fieldErrors.phone ? 'border-[#A62E37] focus:ring-[#A62E37]/12' : 'border-[#E8DDD0] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
                 }`}
               />
-              {fieldErrors.phone && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.phone}</p>}
+              {fieldErrors.phone && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.phone}</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="sup-email" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+              <label htmlFor="sup-email" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
                 Email
               </label>
               <input
@@ -494,12 +497,12 @@ export function SuppliersPage() {
                   setFieldErrors((p) => ({ ...p, email: '' }));
                 }}
                 placeholder="orders@supplier.com"
-                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
-              {fieldErrors.email && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.email}</p>}
+              {fieldErrors.email && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.email}</p>}
             </div>
             <div>
-              <label htmlFor="sup-gst" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+              <label htmlFor="sup-gst" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
                 GSTIN / Tax ID
               </label>
               <input
@@ -508,13 +511,13 @@ export function SuppliersPage() {
                 value={form.gstNumber ?? ''}
                 onChange={(e) => setForm((p) => ({ ...p, gstNumber: e.target.value.toUpperCase() }))}
                 placeholder="Optional tax identifier"
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="sup-terms" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+            <label htmlFor="sup-terms" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
               Payment terms
             </label>
             <input
@@ -523,12 +526,12 @@ export function SuppliersPage() {
               value={form.paymentTerms ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, paymentTerms: e.target.value }))}
               placeholder="e.g., Immediate, Net 15, Net 30"
-              className="w-full h-10 px-3 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+              className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
             />
           </div>
 
           <div>
-            <label htmlFor="sup-address" className="block text-[13px] font-medium text-[#161920] mb-1.5">
+            <label htmlFor="sup-address" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
               Address
             </label>
             <textarea
@@ -537,7 +540,7 @@ export function SuppliersPage() {
               value={form.address ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, address: e.target.value }))}
               placeholder="Warehouse or office address"
-              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
             />
           </div>
         </form>
@@ -554,7 +557,7 @@ export function SuppliersPage() {
           </Button>
         }
       >
-        {ordersLoading && <p className="text-[13px] text-[#5C6470]">Loading purchase orders…</p>}
+        {ordersLoading && <p className="text-[13px] text-[#6E5C60]">Loading purchase orders…</p>}
         {!ordersLoading && ordersError && <ErrorState title="Unable to load orders" description={ordersError} />}
         {!ordersLoading && !ordersError && orders.length === 0 && (
           <EmptyState
@@ -563,19 +566,19 @@ export function SuppliersPage() {
           />
         )}
         {!ordersLoading && !ordersError && orders.length > 0 && (
-          <div className="divide-y divide-[#ECEEF2] border border-[#E2E4E9] rounded-[8px]">
+          <div className="divide-y divide-[#F0E7DB] border border-[#E8DDD0] rounded-[8px]">
             {orders.map((o) => (
               <div key={o.id} className="p-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#161920]">
+                  <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#7D2435]">
                     {o.referenceNumber}
                   </div>
-                  <div className="text-[11px] text-[#5C6470] mt-0.5">
+                  <div className="text-[11px] text-[#6E5C60] mt-0.5">
                     {o.purchaseDate} &middot; {o.itemCount} item(s)
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-[var(--font-mono)] text-[13px] font-semibold text-[#161920] tabular-nums">
+                  <div className="font-[var(--font-mono)] text-[13px] font-semibold text-[#7D2435] tabular-nums">
                     {formatINR(o.totalAmount)}
                   </div>
                   <StatusLabel
@@ -594,9 +597,9 @@ export function SuppliersPage() {
         title="Remove supplier?"
         description={
           <>
-            Remove <strong className="text-[#161920]">{deleteTarget?.name}</strong> from your vendor directory?
+            Remove <strong className="text-[#7D2435]">{deleteTarget?.name}</strong> from your vendor directory?
             {deleteError && (
-              <p className="mt-3 text-[12px] text-[#B42318] bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3 py-2">
+              <p className="mt-3 text-[12px] text-[#A62E37] bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3 py-2">
                 {deleteError}
               </p>
             )}

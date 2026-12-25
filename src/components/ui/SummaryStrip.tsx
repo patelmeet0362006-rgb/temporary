@@ -21,8 +21,8 @@ const VALUE_TONE_CLASSES: Record<SummaryTone, string> = {
   positive: 'text-positive',
   warning: 'text-warning',
   danger: 'text-danger',
-  accent: 'text-sapphire',
-  ai: 'text-iris',
+  accent: 'text-burgundy',
+  ai: 'text-champagne-ink',
 };
 
 /**

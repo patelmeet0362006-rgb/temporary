@@ -20,6 +20,7 @@ import {
   SuccessBanner,
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
 import { useAuth } from '../context/AuthContext';
 import { isBackendConfigured } from '../services/api';
@@ -237,10 +238,10 @@ export function CustomersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Customer Management
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Maintain customer profiles, search existing buyers, and review purchase history.
           </p>
         </div>
@@ -263,14 +264,14 @@ export function CustomersPage() {
       </div>
 
       {/* Guest Billing note per PDF */}
-      <div className="bg-[#EEF3FA] border border-[#CFDCEE] rounded-[8px] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-[#254E8A]">
+      <div className="bg-[#F7EFE1] border border-[#E5D5BA] rounded-[8px] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-[#7D2435]">
         <span className="flex items-center gap-2">
           <UserCheck className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           Walk-in shoppers can be billed as <strong>Guest</strong> in POS Billing without saving a customer profile.
         </span>
         <Link
           to="/pos"
-          className="font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline whitespace-nowrap shrink-0"
+          className="font-medium text-[#7D2435] hover:text-[#641B2A] hover:underline whitespace-nowrap shrink-0"
         >
           Open POS Billing →
         </Link>
@@ -279,7 +280,7 @@ export function CustomersPage() {
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
 
       {/* Summary strip */}
-      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E4E9] overflow-hidden">
+      <Card className="grid grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8DDD0] overflow-hidden">
         {[
           {
             label: 'Total Customers',
@@ -303,14 +304,16 @@ export function CustomersPage() {
           },
         ].map((metric) => (
           <div key={metric.label} className="p-4 sm:p-5">
-            <div className="text-[12px] font-medium text-[#5C6470]">{metric.label}</div>
-            <div className="text-[22px] font-semibold text-[#161920] tabular-nums mt-1.5 leading-none">
+            <div className="text-[12px] font-medium text-[#6E5C60]">{metric.label}</div>
+            <div className="text-[22px] font-semibold text-[#7D2435] tabular-nums mt-1.5 leading-none">
               {metric.value}
             </div>
-            <div className="text-[11px] text-[#7E8794] mt-1.5">{metric.sub}</div>
+            <div className="text-[11px] text-[#9A888C] mt-1.5">{metric.sub}</div>
           </div>
         ))}
       </Card>
+
+      {loading && !error && <ListSkeleton label="Loading customers" rows={5} />}
 
       {error && (
         <ErrorState
@@ -333,10 +336,10 @@ export function CustomersPage() {
 
       {!error && !loading && customers.length > 0 && (
         <Card className="overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-[#E2E4E9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-[#E8DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search
-                className="w-3.5 h-3.5 text-[#5C6470] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-3.5 h-3.5 text-[#6E5C60] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -345,20 +348,20 @@ export function CustomersPage() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, phone, or email"
                 aria-label="Search customers"
-                className="w-full h-9 pl-8 pr-8 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border border-[#E2E4E9] rounded-[6px] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+                className="w-full h-9 pl-8 pr-8 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border border-[#E8DDD0] rounded-[6px] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5C6470] hover:text-[#161920] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] hover:text-[#7D2435] cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-            <span className="font-[var(--font-mono)] text-[11px] text-[#5C6470] tabular-nums">
+            <span className="font-[var(--font-mono)] text-[11px] text-[#6E5C60] tabular-nums">
               {filteredCustomers.length} of {customers.length}
             </span>
           </div>
@@ -375,25 +378,25 @@ export function CustomersPage() {
                   <th className="py-2.5 px-4 sm:px-5 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+              <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                 {filteredCustomers.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#F8F9FB] transition-colors">
+                  <tr key={c.id} className="hover:bg-[#FBF7F1] transition-colors">
                     <td className="py-3 px-4 sm:px-5">
-                      <div className="font-medium text-[#161920]">{c.name}</div>
+                      <div className="font-medium text-[#7D2435]">{c.name}</div>
                       {c.address && (
-                        <div className="text-[11px] text-[#5C6470] truncate max-w-[220px]">
+                        <div className="text-[11px] text-[#6E5C60] truncate max-w-[220px]">
                           {c.address}
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#343942] tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 font-[var(--font-mono)] text-[12px] text-[#4A3B3F] tabular-nums whitespace-nowrap">
                       {c.phone}
                     </td>
-                    <td className="py-3 px-4 text-[#5C6470]">{c.email || '—'}</td>
-                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums text-[#343942]">
+                    <td className="py-3 px-4 text-[#6E5C60]">{c.email || '—'}</td>
+                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums text-[#4A3B3F]">
                       {c.totalOrders}
                     </td>
-                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums font-medium text-[#161920]">
+                    <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums font-medium text-[#7D2435]">
                       {formatINR(c.totalSpent)}
                     </td>
                     <td className="py-3 px-4 sm:px-5 text-right">
@@ -426,7 +429,7 @@ export function CustomersPage() {
                             }}
                             aria-label={`Delete ${c.name}`}
                             title="Delete customer"
-                            className="text-[#B42318] hover:bg-[#FEF3F2]"
+                            className="text-[#A62E37] hover:bg-[#FCEEEF]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -437,7 +440,7 @@ export function CustomersPage() {
                 ))}
                 {filteredCustomers.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-10 text-center text-[13px] text-[#5C6470]">
+                    <td colSpan={6} className="py-10 text-center text-[13px] text-[#6E5C60]">
                       No customers match &ldquo;{search}&rdquo;.
                     </td>
                   </tr>
@@ -480,7 +483,7 @@ export function CustomersPage() {
           {formError && (
             <div
               role="alert"
-              className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#B42318]"
+              className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2 text-[12px] text-[#A62E37]"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{formError}</span>
@@ -488,8 +491,8 @@ export function CustomersPage() {
           )}
 
           <div>
-            <label htmlFor="customer-name" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Full name <span className="text-[#B42318]">*</span>
+            <label htmlFor="customer-name" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Full name <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="customer-name"
@@ -502,16 +505,16 @@ export function CustomersPage() {
               placeholder="Enter customer full name"
               className={`w-full h-10 px-3 text-[13px] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 fieldErrors.name
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {fieldErrors.name && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.name}</p>}
+            {fieldErrors.name && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.name}</p>}
           </div>
 
           <div>
-            <label htmlFor="customer-phone" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Phone number <span className="text-[#B42318]">*</span>
+            <label htmlFor="customer-phone" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Phone number <span className="text-[#A62E37]">*</span>
             </label>
             <input
               id="customer-phone"
@@ -524,16 +527,16 @@ export function CustomersPage() {
               placeholder="10-digit mobile number"
               className={`w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 fieldErrors.phone
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {fieldErrors.phone && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.phone}</p>}
+            {fieldErrors.phone && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.phone}</p>}
           </div>
 
           <div>
-            <label htmlFor="customer-email" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Email address <span className="text-[#7E8794] font-normal">(optional)</span>
+            <label htmlFor="customer-email" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Email address <span className="text-[#9A888C] font-normal">(optional)</span>
             </label>
             <input
               id="customer-email"
@@ -546,16 +549,16 @@ export function CustomersPage() {
               placeholder="customer@domain.com"
               className={`w-full h-10 px-3 text-[13px] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] ${
                 fieldErrors.email
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {fieldErrors.email && <p className="mt-1 text-[12px] text-[#B42318]">{fieldErrors.email}</p>}
+            {fieldErrors.email && <p className="mt-1 text-[12px] text-[#A62E37]">{fieldErrors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="customer-address" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Address <span className="text-[#7E8794] font-normal">(optional)</span>
+            <label htmlFor="customer-address" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Address <span className="text-[#9A888C] font-normal">(optional)</span>
             </label>
             <textarea
               id="customer-address"
@@ -563,13 +566,13 @@ export function CustomersPage() {
               value={form.address ?? ''}
               onChange={(e) => setForm((prev) => ({ ...prev, address: e.target.value }))}
               placeholder="Street, city, PIN code"
-              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
             />
           </div>
 
           <div>
-            <label htmlFor="customer-notes" className="block text-[13px] font-medium text-[#161920] mb-1.5">
-              Notes <span className="text-[#7E8794] font-normal">(optional)</span>
+            <label htmlFor="customer-notes" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
+              Notes <span className="text-[#9A888C] font-normal">(optional)</span>
             </label>
             <textarea
               id="customer-notes"
@@ -577,7 +580,7 @@ export function CustomersPage() {
               value={form.notes ?? ''}
               onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
               placeholder="Preferences or billing note"
-              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E2E4E9] rounded-[6px] focus:border-[#254E8A] focus:outline-none focus:ring-[3px] focus:ring-[#254E8A]/12"
+              className="w-full px-3 py-2 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
             />
           </div>
         </form>
@@ -596,7 +599,7 @@ export function CustomersPage() {
         }
       >
         {historyLoading && (
-          <p className="text-[13px] text-[#5C6470]">Loading purchase history…</p>
+          <p className="text-[13px] text-[#6E5C60]">Loading purchase history…</p>
         )}
         {!historyLoading && historyError && (
           <ErrorState title="Unable to load history" description={historyError} />
@@ -608,19 +611,19 @@ export function CustomersPage() {
           />
         )}
         {!historyLoading && !historyError && historyRows.length > 0 && (
-          <div className="divide-y divide-[#ECEEF2] border border-[#E2E4E9] rounded-[8px]">
+          <div className="divide-y divide-[#F0E7DB] border border-[#E8DDD0] rounded-[8px]">
             {historyRows.map((row) => (
               <div key={row.id} className="p-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#161920]">
+                  <div className="font-[var(--font-mono)] text-[12px] font-medium text-[#7D2435]">
                     {row.invoiceNumber}
                   </div>
-                  <div className="text-[11px] text-[#5C6470] mt-0.5">
+                  <div className="text-[11px] text-[#6E5C60] mt-0.5">
                     {row.createdAt} &middot; {row.itemCount} item(s) &middot; {row.paymentMethod.toUpperCase()}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-[var(--font-mono)] text-[13px] font-semibold text-[#161920] tabular-nums">
+                  <div className="font-[var(--font-mono)] text-[13px] font-semibold text-[#7D2435] tabular-nums">
                     {formatINR(row.totalAmount)}
                   </div>
                   <StatusLabel
@@ -639,9 +642,9 @@ export function CustomersPage() {
         title="Remove customer?"
         description={
           <>
-            Remove <strong className="text-[#161920]">{deleteTarget?.name}</strong> from your customer directory? Historical invoices remain preserved.
+            Remove <strong className="text-[#7D2435]">{deleteTarget?.name}</strong> from your customer directory? Historical invoices remain preserved.
             {deleteError && (
-              <p className="mt-3 text-[12px] text-[#B42318] bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3 py-2">
+              <p className="mt-3 text-[12px] text-[#A62E37] bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3 py-2">
                 {deleteError}
               </p>
             )}

@@ -60,7 +60,7 @@ export function ConfirmDialog({
           {cancelLabel}
         </Button>
         <Button
-          variant={variant === 'danger' ? 'danger' : 'brand'}
+          variant={variant === 'danger' ? 'danger' : 'primary'}
           size="sm"
           loading={loading}
           onClick={onConfirm}

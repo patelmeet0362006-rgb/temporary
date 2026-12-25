@@ -32,7 +32,7 @@ export function ProductSummaryStrip({ products, hasDataSource }: ProductSummaryS
           value: hasDataSource ? lowStockCount : '—',
           tone: 'warning',
           helper: hasDataSource ? (
-            <span className="inline-flex items-center gap-1 text-[#A16207]">
+            <span className="inline-flex items-center gap-1 text-[#8A5A12]">
               <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
               At or below threshold
             </span>

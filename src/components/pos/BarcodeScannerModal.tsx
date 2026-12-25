@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
 import { AlertCircle, Camera, X } from 'lucide-react';
+import { m } from 'motion/react';
 import { MotionDialog } from '../motion/Overlay';
 import { Button } from '../ui/Button';
 
@@ -97,7 +98,7 @@ export function BarcodeScannerModal({ open, onDetected, onClose }: BarcodeScanne
     >
       <div className="px-4 py-3.5 border-b border-line flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Camera className="w-4 h-4 text-sapphire" aria-hidden="true" />
+          <Camera className="w-4 h-4 text-burgundy" aria-hidden="true" />
           <h2 className="text-[15px] font-semibold text-ink">Scan Product Barcode</h2>
         </div>
         <button
@@ -122,8 +123,10 @@ export function BarcodeScannerModal({ open, onDetected, onClose }: BarcodeScanne
         ) : (
           <div className="relative bg-ink rounded-[10px] overflow-hidden aspect-[4/3]">
             <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
-            <div
-              className="pointer-events-none absolute inset-x-8 top-1/2 -translate-y-1/2 h-[2px] bg-sapphire"
+            <m.span
+              className="pointer-events-none absolute inset-x-8 top-1/2 h-[2px] -mt-[1px] rounded-full bg-coral shadow-[0_0_14px_3px_rgba(230,75,85,0.55)]"
+              animate={{ y: [-64, 64, -64] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
               aria-hidden="true"
             />
             <div

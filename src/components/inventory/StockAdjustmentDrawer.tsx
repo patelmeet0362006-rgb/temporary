@@ -6,6 +6,7 @@ import type {
   InventoryItem,
   ManualAdjustmentType,
 } from '../../types/inventory';
+import { MotionDrawer } from '../motion/Overlay';
 import { Button } from '../ui/Button';
 
 interface StockAdjustmentDrawerProps {
@@ -64,8 +65,6 @@ export function StockAdjustmentDrawer({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, submitting, onClose]);
-
-  if (!open) return null;
 
   const selectedItem = items.find((item) => item.productId === productId) ?? null;
   const qtyNum = Number(quantity);
@@ -126,32 +125,27 @@ export function StockAdjustmentDrawer({
   };
 
   const fieldBase = (hasError?: string) =>
-    `w-full h-10 px-3 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] transition-colors ${
+    `w-full h-10 px-3 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] transition-colors ${
       hasError
-        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/12'
-        : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+        ? 'border-[#A62E37] focus:border-[#A62E37] focus:ring-[#A62E37]/12'
+        : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
     }`;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="stock-adjustment-title"
+    <MotionDrawer
+      open={open}
+      onClose={onClose}
+      dismissible={!submitting}
+      label="Record Stock Adjustment"
+      labelledBy="stock-adjustment-title"
+      panelClassName="relative w-full max-w-[460px] h-full bg-surface border-l border-line shadow-panel flex flex-col"
     >
-      <div
-        className="fixed inset-0 bg-[#161920]/40"
-        onClick={() => !submitting && onClose()}
-        aria-hidden="true"
-      />
-
-      <div className="relative w-full max-w-[460px] h-full bg-white border-l border-[#E2E4E9] shadow-[0_12px_32px_rgba(22,25,32,0.14)] flex flex-col">
-        <div className="px-6 py-4 border-b border-[#E2E4E9] flex items-start justify-between gap-4">
+        <div className="px-6 py-4 border-b border-[#E8DDD0] flex items-start justify-between gap-4">
           <div>
-            <h2 id="stock-adjustment-title" className="text-[17px] font-semibold text-[#161920]">
+            <h2 id="stock-adjustment-title" className="text-[17px] font-semibold text-[#7D2435]">
               Record Stock Adjustment
             </h2>
-            <p className="text-[12px] text-[#5C6470] mt-0.5">
+            <p className="text-[12px] text-[#6E5C60] mt-0.5">
               Every change is logged in the stock movements ledger.
             </p>
           </div>
@@ -159,7 +153,7 @@ export function StockAdjustmentDrawer({
             type="button"
             disabled={submitting}
             onClick={onClose}
-            className="p-1.5 rounded-[6px] text-[#5C6470] hover:bg-[#F4F5F7] hover:text-[#161920] cursor-pointer disabled:opacity-40"
+            className="p-1.5 rounded-[6px] text-[#6E5C60] hover:bg-[#F4EEE4] hover:text-[#7D2435] cursor-pointer disabled:opacity-40"
             aria-label="Close adjustment drawer"
           >
             <X className="w-4 h-4" />
@@ -170,7 +164,7 @@ export function StockAdjustmentDrawer({
           {submitError && (
             <div
               role="alert"
-              className="bg-[#FEF3F2] border border-[#FECACA] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#B42318]"
+              className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#A62E37]"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span className="leading-relaxed">{submitError}</span>
@@ -178,8 +172,8 @@ export function StockAdjustmentDrawer({
           )}
 
           <div>
-            <label htmlFor="adj-product" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Product <span className="text-[#B42318]">*</span>
+            <label htmlFor="adj-product" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Product <span className="text-[#A62E37]">*</span>
             </label>
             <select
               id="adj-product"
@@ -189,7 +183,7 @@ export function StockAdjustmentDrawer({
                 if (errors.productId) setErrors((p) => ({ ...p, productId: undefined }));
               }}
               disabled={items.length === 0}
-              className={`${fieldBase(errors.productId)} disabled:bg-[#F4F5F7] disabled:text-[#5C6470]`}
+              className={`${fieldBase(errors.productId)} disabled:bg-[#F4EEE4] disabled:text-[#6E5C60]`}
             >
               {items.length === 0 ? (
                 <option value="">No products available yet</option>
@@ -202,13 +196,13 @@ export function StockAdjustmentDrawer({
               )}
             </select>
             {errors.productId && (
-              <p className="mt-1 text-[11px] text-[#B42318]">{errors.productId}</p>
+              <p className="mt-1 text-[11px] text-[#A62E37]">{errors.productId}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="adj-type" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Adjustment Type <span className="text-[#B42318]">*</span>
+            <label htmlFor="adj-type" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Adjustment Type <span className="text-[#A62E37]">*</span>
             </label>
             <select
               id="adj-type"
@@ -226,8 +220,8 @@ export function StockAdjustmentDrawer({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label htmlFor="adj-qty" className="block text-[13px] font-medium text-[#161920] mb-1">
-                Quantity <span className="text-[#B42318]">*</span>
+              <label htmlFor="adj-qty" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+                Quantity <span className="text-[#A62E37]">*</span>
               </label>
               <input
                 id="adj-qty"
@@ -243,12 +237,12 @@ export function StockAdjustmentDrawer({
                 className={`${fieldBase(errors.quantity)} font-[var(--font-mono)] tabular-nums`}
               />
               {errors.quantity && (
-                <p className="mt-1 text-[11px] text-[#B42318]">{errors.quantity}</p>
+                <p className="mt-1 text-[11px] text-[#A62E37]">{errors.quantity}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="adj-ref" className="block text-[13px] font-medium text-[#161920] mb-1">
+              <label htmlFor="adj-ref" className="block text-[13px] font-medium text-[#7D2435] mb-1">
                 Reference ID (optional)
               </label>
               <input
@@ -266,8 +260,8 @@ export function StockAdjustmentDrawer({
             <div
               className={`rounded-[6px] border px-3.5 py-2.5 flex items-center justify-between text-[12px] ${
                 wouldGoNegative
-                  ? 'bg-[#FEF3F2] border-[#FECACA] text-[#B42318]'
-                  : 'bg-[#F4F5F7] border-[#E2E4E9] text-[#343942]'
+                  ? 'bg-[#FCEEEF] border-[#F3C6C9] text-[#A62E37]'
+                  : 'bg-[#F4EEE4] border-[#E8DDD0] text-[#4A3B3F]'
               }`}
             >
               <span className="font-medium">
@@ -280,8 +274,8 @@ export function StockAdjustmentDrawer({
           )}
 
           <div>
-            <label htmlFor="adj-reason" className="block text-[13px] font-medium text-[#161920] mb-1">
-              Reason / Audit Note <span className="text-[#B42318]">*</span>
+            <label htmlFor="adj-reason" className="block text-[13px] font-medium text-[#7D2435] mb-1">
+              Reason / Audit Note <span className="text-[#A62E37]">*</span>
             </label>
             <textarea
               id="adj-reason"
@@ -292,17 +286,17 @@ export function StockAdjustmentDrawer({
                 if (errors.reason) setErrors((p) => ({ ...p, reason: undefined }));
               }}
               placeholder="Explain why stock quantity is being adjusted"
-              className={`w-full px-3 py-2 text-[13px] text-[#161920] placeholder:text-[#94A3B8] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] resize-none ${
+              className={`w-full px-3 py-2 text-[13px] text-[#7D2435] placeholder:text-[#A69497] bg-white border rounded-[6px] focus:outline-none focus:ring-[3px] resize-none ${
                 errors.reason
-                  ? 'border-[#B42318] focus:ring-[#B42318]/12'
-                  : 'border-[#E2E4E9] hover:border-[#CBCFD8] focus:border-[#254E8A] focus:ring-[#254E8A]/12'
+                  ? 'border-[#A62E37] focus:ring-[#A62E37]/12'
+                  : 'border-[#E8DDD0] hover:border-[#D8C7AE] focus:border-[#7D2435] focus:ring-[#7D2435]/12'
               }`}
             />
-            {errors.reason && <p className="mt-1 text-[11px] text-[#B42318]">{errors.reason}</p>}
+            {errors.reason && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.reason}</p>}
           </div>
         </form>
 
-        <div className="px-6 py-4 border-t border-[#E2E4E9] flex items-center justify-end gap-2.5">
+        <div className="px-6 py-4 border-t border-[#E8DDD0] flex items-center justify-end gap-2.5">
           <Button variant="secondary" size="md" onClick={onClose} disabled={submitting}>
             Cancel
           </Button>
@@ -316,7 +310,6 @@ export function StockAdjustmentDrawer({
             Record Adjustment
           </Button>
         </div>
-      </div>
-    </div>
+    </MotionDrawer>
   );
 }

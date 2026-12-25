@@ -11,11 +11,13 @@ import {
   type ChartOptions,
 } from 'chart.js';
 import { Download, RefreshCw } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { Chart } from 'react-chartjs-2';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { TABLE_HEAD_ROW_CLASS } from '../components/ui/DataTable';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
+import { ListSkeleton, PanelSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
 import { isBackendConfigured } from '../services/api';
 import { downloadSalesReportCsv, fetchSalesReport } from '../services/reportService';
@@ -23,6 +25,7 @@ import type { ReportPreset, ReportSaleRow, ReportSeriesPoint, ReportSummary } fr
 import { formatCompactINR, formatINR } from '../utils/formatters';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Legend);
+ChartJS.defaults.font.family = "Inter, ui-sans-serif, system-ui, sans-serif";
 
 function getPresetRange(preset: Exclude<ReportPreset, 'custom'>): { from: string; to: string } {
   const end = new Date();
@@ -36,6 +39,7 @@ function getPresetRange(preset: Exclude<ReportPreset, 'custom'>): { from: string
 }
 
 export function SalesReportsPage() {
+  const reduceMotion = useReducedMotion();
 
   const initial = useMemo(() => getPresetRange('30d'), []);
   const [preset, setPreset] = useState<ReportPreset>('30d');
@@ -115,7 +119,7 @@ export function SalesReportsPage() {
           type: 'bar' as const,
           label: 'Revenue',
           data: series.map((p) => p.revenue),
-          backgroundColor: '#254E8A',
+          backgroundColor: '#7D2435',
           borderRadius: 4,
           maxBarThickness: 28,
         },
@@ -123,7 +127,7 @@ export function SalesReportsPage() {
           type: 'bar' as const,
           label: 'Expenses',
           data: series.map((p) => p.expenses),
-          backgroundColor: '#CBD5E1',
+          backgroundColor: '#C7AC7A',
           borderRadius: 4,
           maxBarThickness: 28,
         },
@@ -131,8 +135,8 @@ export function SalesReportsPage() {
           type: 'line' as const,
           label: 'Net Profit',
           data: series.map((p) => p.profit),
-          borderColor: '#166534',
-          backgroundColor: '#166534',
+          borderColor: '#1F6B4A',
+          backgroundColor: '#1F6B4A',
           borderWidth: 2,
           tension: 0.25,
           pointRadius: 3,
@@ -147,11 +151,12 @@ export function SalesReportsPage() {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
+      animation: reduceMotion ? false : { duration: 600, easing: 'easeOutQuart' },
       plugins: {
         legend: {
           position: 'top',
           align: 'end',
-          labels: { boxWidth: 10, boxHeight: 10, color: '#343942', font: { size: 12 } },
+          labels: { boxWidth: 10, boxHeight: 10, color: '#4A3B3F', font: { size: 12 } },
         },
         tooltip: {
           callbacks: {
@@ -162,29 +167,29 @@ export function SalesReportsPage() {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { color: '#5C6470', font: { size: 11 } },
+          ticks: { color: '#6E5C60', font: { size: 11 } },
         },
         y: {
-          grid: { color: '#ECEEF2' },
+          grid: { color: '#F0E7DB' },
           ticks: {
-            color: '#5C6470',
+            color: '#6E5C60',
             font: { size: 11 },
             callback: (val) => formatCompactINR(Number(val)),
           },
         },
       },
     }),
-    []
+    [reduceMotion]
   );
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#161920] tracking-[-0.02em]">
+          <h1 className="text-[22px] leading-[1.25] font-semibold text-[#7D2435] tracking-[-0.02em]">
             Sales Reports
           </h1>
-          <p className="text-[13px] text-[#5C6470] mt-1">
+          <p className="text-[13px] text-[#6E5C60] mt-1">
             Date-wise sales history, revenue vs expense vs profit charts, and CSV export.
           </p>
         </div>
@@ -209,7 +214,7 @@ export function SalesReportsPage() {
 
       {/* Date range toolbar */}
       <Card className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="inline-flex items-center p-0.5 bg-[#ECEEF2] border border-[#E2E4E9] rounded-[6px] self-start">
+        <div className="inline-flex items-center p-0.5 bg-[#F0E7DB] border border-[#E8DDD0] rounded-[6px] self-start">
           {([
             { key: 'today', label: 'Today' },
             { key: '7d', label: '7 Days' },
@@ -221,8 +226,8 @@ export function SalesReportsPage() {
               onClick={() => handleSelectPreset(item.key)}
               className={`px-3 py-1 text-[12px] font-medium rounded-[4px] cursor-pointer ${
                 preset === item.key
-                  ? 'bg-white text-[#161920] shadow-[0_1px_2px_rgba(22,25,32,0.06)]'
-                  : 'text-[#5C6470] hover:text-[#161920]'
+                  ? 'bg-white text-[#7D2435] shadow-[0_1px_2px_rgba(86,22,34,0.06)]'
+                  : 'text-[#6E5C60] hover:text-[#7D2435]'
               }`}
             >
               {item.label}
@@ -230,7 +235,7 @@ export function SalesReportsPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#5C6470]">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#6E5C60]">
           <label className="inline-flex items-center gap-1.5">
             From
             <input
@@ -240,7 +245,7 @@ export function SalesReportsPage() {
                 setPreset('custom');
                 setFromDate(e.target.value);
               }}
-              className="h-9 px-2.5 text-[12px] text-[#161920] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="h-9 px-2.5 text-[12px] text-[#7D2435] bg-white border border-[#E8DDD0] rounded-[6px]"
             />
           </label>
           <label className="inline-flex items-center gap-1.5">
@@ -252,14 +257,14 @@ export function SalesReportsPage() {
                 setPreset('custom');
                 setToDate(e.target.value);
               }}
-              className="h-9 px-2.5 text-[12px] text-[#161920] bg-white border border-[#E2E4E9] rounded-[6px]"
+              className="h-9 px-2.5 text-[12px] text-[#7D2435] bg-white border border-[#E8DDD0] rounded-[6px]"
             />
           </label>
         </div>
       </Card>
 
       {/* Summary strip */}
-      <Card className="grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E4E9] overflow-hidden">
+      <Card className="grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#E8DDD0] overflow-hidden">
         {[
           { label: 'Revenue', value: summary ? formatINR(summary.revenue) : '—' },
           { label: 'Expenses', value: summary ? formatINR(summary.expenses) : '—' },
@@ -268,8 +273,8 @@ export function SalesReportsPage() {
           { label: 'Returns', value: summary ? formatINR(summary.returnsTotal) : '—' },
         ].map((m) => (
           <div key={m.label} className="p-4 sm:p-5">
-            <div className="text-[12px] font-medium text-[#5C6470]">{m.label}</div>
-            <div className="text-[20px] font-semibold text-[#161920] tabular-nums mt-1.5 leading-none">
+            <div className="text-[12px] font-medium text-[#6E5C60]">{m.label}</div>
+            <div className="text-[20px] font-semibold text-[#7D2435] tabular-nums mt-1.5 leading-none">
               {m.value}
             </div>
           </div>
@@ -280,16 +285,25 @@ export function SalesReportsPage() {
         <ErrorState title="Unable to load report" description={error} onRetry={() => void loadReport()} />
       )}
 
+      {loading && !error && (
+        <div className="space-y-5">
+          <PanelSkeleton label="Loading sales report chart" heightClass="h-[300px]" />
+          <ListSkeleton label="Loading sales history" rows={5} toolbar={false} />
+        </div>
+      )}
+
+      {!loading && (
+        <>
       {/* Chart */}
       <Card className="p-5">
         <div className="mb-4">
-          <h2 className="text-[15px] font-semibold text-[#161920]">Revenue vs Expenses vs Profit</h2>
-          <p className="text-[12px] text-[#5C6470] mt-0.5">
+          <h2 className="text-[15px] font-semibold text-[#7D2435]">Revenue vs Expenses vs Profit</h2>
+          <p className="text-[12px] text-[#6E5C60] mt-0.5">
             Period breakdown of revenue, operating expenses, and net profit.
           </p>
         </div>
         {series.length === 0 ? (
-          <div className="h-[260px] border border-dashed border-[#CBCFD8] rounded-[8px] flex items-center justify-center bg-[#F8F9FB]">
+          <div className="h-[260px] border border-dashed border-[#D8C7AE] rounded-[8px] flex items-center justify-center bg-[#FBF7F1]">
             <EmptyState
               title="No report series to plot yet"
               description="Revenue, expense, and net profit bars render here once completed sales and expenses are recorded."
@@ -304,8 +318,8 @@ export function SalesReportsPage() {
 
       {/* Sales history */}
       <Card className="overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E2E4E9]">
-          <h2 className="text-[15px] font-semibold text-[#161920]">Sales History</h2>
+        <div className="px-5 py-4 border-b border-[#E8DDD0]">
+          <h2 className="text-[15px] font-semibold text-[#7D2435]">Sales History</h2>
         </div>
         {sales.length === 0 ? (
           <EmptyState
@@ -326,17 +340,17 @@ export function SalesReportsPage() {
                   <th className="py-2.5 px-4 sm:px-5 whitespace-nowrap">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEF2] text-[13px]">
+              <tbody className="divide-y divide-[#F0E7DB] text-[13px]">
                 {sales.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8F9FB]">
-                    <td className="py-3 px-4 sm:px-5 font-[var(--font-mono)] text-[12px] font-medium text-[#161920]">
+                  <tr key={row.id} className="hover:bg-[#FBF7F1]">
+                    <td className="py-3 px-4 sm:px-5 font-[var(--font-mono)] text-[12px] font-medium text-[#7D2435]">
                       {row.invoiceNumber}
                     </td>
-                    <td className="py-3 px-4 text-[#5C6470] whitespace-nowrap">{row.dateLabel}</td>
-                    <td className="py-3 px-4 text-[#161920]">{row.isGuest ? 'Guest' : row.customerName}</td>
-                    <td className="py-3 px-4 text-[12px] uppercase text-[#5C6470]">{row.paymentMethod}</td>
+                    <td className="py-3 px-4 text-[#6E5C60] whitespace-nowrap">{row.dateLabel}</td>
+                    <td className="py-3 px-4 text-[#7D2435]">{row.isGuest ? 'Guest' : row.customerName}</td>
+                    <td className="py-3 px-4 text-[12px] uppercase text-[#6E5C60]">{row.paymentMethod}</td>
                     <td className="py-3 px-4 text-right font-[var(--font-mono)] tabular-nums">{row.itemCount}</td>
-                    <td className="py-3 px-4 text-right font-[var(--font-mono)] font-medium tabular-nums text-[#161920]">
+                    <td className="py-3 px-4 text-right font-[var(--font-mono)] font-medium tabular-nums text-[#7D2435]">
                       {formatINR(row.revenue, true)}
                     </td>
                     <td className="py-3 px-4 sm:px-5">
@@ -352,6 +366,8 @@ export function SalesReportsPage() {
           </div>
         )}
       </Card>
+        </>
+      )}
     </div>
   );
 }

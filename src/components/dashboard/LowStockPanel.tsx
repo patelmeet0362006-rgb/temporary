@@ -107,7 +107,7 @@ export function LowStockPanel({ items, onViewInventory }: LowStockPanelProps) {
         <button
           type="button"
           onClick={onViewInventory}
-          className="w-full inline-flex items-center justify-between text-[13px] font-medium text-sapphire hover:text-sapphire-hover py-1 cursor-pointer transition-colors"
+          className="w-full inline-flex items-center justify-between text-[13px] font-medium text-burgundy hover:text-burgundy-hover py-1 cursor-pointer transition-colors"
         >
           <span>View Inventory</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

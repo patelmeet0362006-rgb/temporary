@@ -17,11 +17,11 @@ const AI_MODULES = [
 
 export function AiSummaryPanel({ connected, role, onOpenAiInsights }: AiSummaryPanelProps) {
   return (
-    <Card className="p-5 flex flex-col justify-between border-iris-border">
+    <Card className="p-5 flex flex-col justify-between border-champagne-border">
       <div>
-        <div className="flex items-start justify-between gap-2 pb-3.5 border-b border-iris-border">
+        <div className="flex items-start justify-between gap-2 pb-3.5 border-b border-champagne-border">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[8px] bg-iris-soft border border-iris-border text-iris flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-[8px] bg-champagne-soft border border-champagne-border text-champagne-ink flex items-center justify-center shrink-0">
               <LineChart className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
@@ -29,13 +29,13 @@ export function AiSummaryPanel({ connected, role, onOpenAiInsights }: AiSummaryP
               <p className="text-[12px] text-ink-muted">Forecast &amp; pricing engine</p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-full border border-iris-border bg-iris-soft px-2.5 py-1 text-[10.5px] font-medium text-iris-ink whitespace-nowrap">
+          <span className="inline-flex items-center rounded-full border border-champagne-border bg-champagne-soft px-2.5 py-1 text-[10.5px] font-medium text-champagne-ink whitespace-nowrap">
             Estimates only
           </span>
         </div>
 
-        <div className="mt-4 bg-iris-soft border border-iris-border rounded-[8px] p-3.5">
-          <div className="text-[13px] font-medium text-iris-ink">
+        <div className="mt-4 bg-champagne-soft border border-champagne-border rounded-[8px] p-3.5">
+          <div className="text-[13px] font-medium text-champagne-ink">
             {connected ? 'Forecasts available' : 'Awaiting sales history'}
           </div>
           <p className="text-[12px] text-ink-soft mt-1 leading-relaxed">
@@ -49,7 +49,7 @@ export function AiSummaryPanel({ connected, role, onOpenAiInsights }: AiSummaryP
           <ul className="space-y-1.5 text-[12px] text-ink-muted">
             {AI_MODULES.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span className="text-iris font-semibold leading-[18px]" aria-hidden="true">
+                <span className="text-champagne-ink font-semibold leading-[18px]" aria-hidden="true">
                   &ndash;
                 </span>
                 <span className="leading-[18px]">{item}</span>
@@ -65,11 +65,11 @@ export function AiSummaryPanel({ connected, role, onOpenAiInsights }: AiSummaryP
         </div>
       </div>
 
-      <div className="pt-3.5 border-t border-iris-border mt-4">
+      <div className="pt-3.5 border-t border-champagne-border mt-4">
         <button
           type="button"
           onClick={onOpenAiInsights}
-          className="w-full inline-flex items-center justify-between text-[13px] font-medium text-iris hover:text-iris-hover py-1 cursor-pointer transition-colors"
+          className="w-full inline-flex items-center justify-between text-[13px] font-medium text-champagne-ink hover:text-champagne-ink-hover py-1 cursor-pointer transition-colors"
         >
           <span>Open AI Insights</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

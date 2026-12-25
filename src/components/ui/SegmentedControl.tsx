@@ -81,7 +81,7 @@ export function SegmentedControl<T extends string>({
           >
             {Icon && (
               <Icon
-                className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-sapphire' : 'text-current'}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-burgundy' : 'text-current'}`}
                 strokeWidth={1.9}
                 aria-hidden="true"
               />

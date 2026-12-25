@@ -254,6 +254,7 @@ export function PosBillingPage() {
   const grandTotal = taxableBase + taxTotal;
 
   const handleConfirmBill = async () => {
+    if (submitting) return;
     setBillError(null);
     if (cart.length === 0) {
       setBillError('Add at least one product to the cart before confirming payment.');
@@ -394,10 +395,10 @@ export function PosBillingPage() {
                   }}
                   placeholder="Scan or enter barcode, then press Enter"
                   aria-label="Product barcode"
-                  className="w-full h-10 pl-9 pr-3 text-[13px] font-[var(--font-mono)] text-ink placeholder:text-ink-faint placeholder:font-[var(--font-sans)] bg-surface border border-line rounded-control hover:border-line-strong focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+                  className="w-full h-10 pl-9 pr-3 text-[13px] font-[var(--font-mono)] text-ink placeholder:text-ink-faint placeholder:font-[var(--font-sans)] bg-surface border border-line rounded-control hover:border-line-strong focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                 />
               </div>
-              <Button type="submit" variant="brand" size="md">
+              <Button type="submit" variant="primary" size="md">
                 Add by Barcode
               </Button>
               <Button type="button" variant="secondary" size="md" onClick={() => setScannerOpen(true)}>
@@ -517,7 +518,7 @@ export function PosBillingPage() {
                     value={selectedCustomerId}
                     onChange={(e) => setSelectedCustomerId(e.target.value)}
                     aria-label="Select customer"
-                    className="w-full h-9 px-3 text-[13px] bg-surface border border-line rounded-control focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+                    className="w-full h-9 px-3 text-[13px] bg-surface border border-line rounded-control focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                   >
                     <option value="">Select customer&hellip;</option>
                     {customers.map((c) => (
@@ -536,7 +537,7 @@ export function PosBillingPage() {
                   ref={paymentRef}
                   tabIndex={-1}
                   aria-label="Payment method"
-                  className="rounded-control outline-none focus-visible:ring-2 focus-visible:ring-sapphire focus-visible:ring-offset-2"
+                  className="rounded-control outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2"
                 >
                   <SegmentedControl
                     options={PAYMENT_OPTIONS}
@@ -566,7 +567,7 @@ export function PosBillingPage() {
                     value={billDiscount}
                     onChange={(e) => setBillDiscount(e.target.value)}
                     placeholder="0"
-                    className="w-full h-9 px-3 text-[13px] font-[var(--font-mono)] bg-surface border border-line rounded-control focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+                    className="w-full h-9 px-3 text-[13px] font-[var(--font-mono)] bg-surface border border-line rounded-control focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                   />
                 </div>
                 <div>
@@ -585,7 +586,7 @@ export function PosBillingPage() {
                     value={taxRate}
                     onChange={(e) => setTaxRate(e.target.value)}
                     placeholder="0"
-                    className="w-full h-9 px-3 text-[13px] font-[var(--font-mono)] bg-surface border border-line rounded-control focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+                    className="w-full h-9 px-3 text-[13px] font-[var(--font-mono)] bg-surface border border-line rounded-control focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                   />
                 </div>
               </div>
@@ -603,7 +604,7 @@ export function PosBillingPage() {
                   value={billNotes}
                   onChange={(e) => setBillNotes(e.target.value)}
                   placeholder="Optional reference note"
-                  className="w-full h-9 px-3 text-[13px] bg-surface border border-line rounded-control focus:border-sapphire focus:outline-none focus:ring-[3px] focus:ring-sapphire/15 transition-colors"
+                  className="w-full h-9 px-3 text-[13px] bg-surface border border-line rounded-control focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                 />
               </div>
 
@@ -649,7 +650,7 @@ export function PosBillingPage() {
               )}
 
               <Button
-                variant="brand"
+                variant="primary"
                 size="lg"
                 loading={submitting}
                 onClick={() => void handleConfirmBill()}

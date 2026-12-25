@@ -1,41 +1,41 @@
 /* ==========================================================================
    RetailIQ — Stage 2C "Counter Rhythm" homepage
    Scoped entirely under .hp so the other pages keep the existing design system.
-   Tokens: Sapphire & Coral. Type: Plus Jakarta Sans (display) + Inter (body).
+   Tokens: Burgundy & Champagne. Type: Plus Jakarta Sans (display) + Inter (body).
    ========================================================================== */
 
 .hp {
-  --ink: #243b63;
-  --ink-soft: #3b5175;
-  --muted: #5d6e89;
-  --paper: #f7f9fc;
+  --ink: #7d2435;
+  --ink-soft: #4a373b;
+  --muted: #7a666a;
+  --paper: #faf8f4;
   --white: #ffffff;
-  --cream: #edf3fa;
-  --line: #e1e8f2;
-  --line-strong: #c8d7ea;
-  --crimson: #d94a4a;
-  --crimson-deep: #c23c3c;
-  --crimson-ink: #a62b2b;
-  --crimson-press: #a93333;
-  --blush: #dce8f5;
-  --blush-soft: #f2f7fd;
-  --gold: #4a76b0;
-  --gold-ink: #21416e;
-  --gold-soft: #e5eefa;
-  --green: #12805f;
-  --mint: #e2f2eb;
+  --cream: #f4ebdb;
+  --line: #e8ddd0;
+  --line-strong: #d8c7ae;
+  --crimson: #e64b55;
+  --crimson-deep: #c73a45;
+  --crimson-ink: #a62e37;
+  --crimson-press: #b02f39;
+  --blush: #f4e2e5;
+  --blush-soft: #fbf2f3;
+  --gold: #b08d4f;
+  --gold-ink: #6b5220;
+  --gold-soft: #f7efe1;
+  --green: #1f6b4a;
+  --mint: #e6f2ea;
 
   --fd: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --fb: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --sh-1: 0 1px 2px rgba(30, 48, 80, 0.04), 0 14px 34px -22px rgba(30, 48, 80, 0.26);
+  --sh-1: 0 1px 2px rgba(86, 22, 34, 0.04), 0 14px 34px -22px rgba(86, 22, 34, 0.26);
 
   position: relative;
   min-height: 100vh;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--ink-soft);
   font: 400 15px/1.6 var(--fb);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -223,7 +223,7 @@
 .hp-btn--crimson {
   background: var(--crimson-deep);
   color: #fff;
-  box-shadow: 0 10px 22px -12px rgba(194, 60, 60, 0.8);
+  box-shadow: 0 10px 22px -12px rgba(199, 58, 69, 0.8);
 }
 
 .hp-btn--crimson:hover {
@@ -257,11 +257,11 @@
 }
 
 .hp-btn--quiet:hover {
-  background: rgba(30, 48, 80, 0.05);
+  background: rgba(86, 22, 34, 0.05);
 }
 
 .hp-btn--ghost {
-  border-color: rgba(30, 48, 80, 0.18);
+  border-color: rgba(86, 22, 34, 0.18);
   color: var(--ink);
   background: rgba(255, 255, 255, 0.65);
 }
@@ -274,8 +274,8 @@
 .hp-btn--light {
   background: var(--white);
   color: var(--crimson-ink);
-  border-color: rgba(166, 43, 43, 0.22);
-  box-shadow: 0 8px 18px -14px rgba(30, 48, 80, 0.4);
+  border-color: rgba(166, 46, 55, 0.22);
+  box-shadow: 0 8px 18px -14px rgba(86, 22, 34, 0.4);
 }
 
 .hp-btn--light:hover {
@@ -422,7 +422,7 @@
   border-radius: 26px;
   padding: 16px;
   border: 1px solid var(--line-strong);
-  box-shadow: 0 44px 80px -46px rgba(30, 48, 80, 0.34), 0 2px 4px rgba(30, 48, 80, 0.05);
+  box-shadow: 0 44px 80px -46px rgba(86, 22, 34, 0.34), 0 2px 4px rgba(86, 22, 34, 0.05);
   font-family: var(--fb);
 }
 
@@ -488,17 +488,17 @@
   height: 7px;
   border-radius: 50%;
   background: var(--crimson);
-  box-shadow: 0 0 0 4px rgba(217, 74, 74, 0.22);
+  box-shadow: 0 0 0 4px rgba(230, 75, 85, 0.22);
   animation: ccLive 2.6s ease-in-out infinite;
 }
 
 @keyframes ccLive {
   0%,
   100% {
-    box-shadow: 0 0 0 3px rgba(217, 74, 74, 0.18);
+    box-shadow: 0 0 0 3px rgba(230, 75, 85, 0.18);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(217, 74, 74, 0.08);
+    box-shadow: 0 0 0 6px rgba(230, 75, 85, 0.08);
   }
 }
 
@@ -535,7 +535,7 @@
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink-soft);
-  background: #E7EEF8;
+  background: #f4e8d6;
   border-radius: 99px;
   padding: 3px 8px;
   white-space: nowrap;
@@ -585,8 +585,8 @@
 }
 
 .cc-scan.is-scanning .cc-product {
-  border-color: rgba(217, 74, 74, 0.7);
-  box-shadow: 0 0 0 3px rgba(217, 74, 74, 0.14);
+  border-color: rgba(230, 75, 85, 0.7);
+  box-shadow: 0 0 0 3px rgba(230, 75, 85, 0.14);
   background: var(--blush-soft);
 }
 
@@ -637,7 +637,7 @@
   top: 50%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--crimson) 20%, #F08C8C 50%, var(--crimson) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--crimson) 20%, #f6a3a9 50%, var(--crimson) 80%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -804,7 +804,7 @@
 .cc-bar {
   height: 5px;
   border-radius: 99px;
-  background: #E3ECF7;
+  background: #f0e6d4;
   margin-top: 5px;
   overflow: hidden;
 }
@@ -813,7 +813,7 @@
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: #9FB8D6;
+  background: #d2b98a;
   transition: width 0.6s var(--ease), background 0.3s;
 }
 
@@ -850,9 +850,9 @@
 }
 
 .cc-insight.is-live {
-  border-color: rgba(74, 118, 176, 0.55);
-  box-shadow: 0 0 0 3px rgba(74, 118, 176, 0.12);
-  background: #F1F7FD;
+  border-color: rgba(176, 141, 79, 0.55);
+  box-shadow: 0 0 0 3px rgba(176, 141, 79, 0.12);
+  background: #fbf4e8;
 }
 
 .cc-insight__label {
@@ -979,7 +979,7 @@
 
 .cc-rail__nodes li.is-active::before {
   background: var(--crimson);
-  border-color: #F0B4B4;
+  border-color: #f3c6c9;
   transform: scale(1.15);
 }
 
@@ -992,7 +992,7 @@
   margin-left: -6px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(74, 118, 176, 0.2);
+  box-shadow: 0 0 0 4px rgba(176, 141, 79, 0.2);
   transition: left 0.55s var(--ease);
   z-index: 2;
   pointer-events: none;
@@ -1218,7 +1218,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 9px 11px 10px;
-  box-shadow: 0 1px 2px rgba(30, 48, 80, 0.04), 0 14px 24px -18px rgba(30, 48, 80, 0.35);
+  box-shadow: 0 1px 2px rgba(86, 22, 34, 0.04), 0 14px 24px -18px rgba(86, 22, 34, 0.35);
   transform: rotate(-2deg);
   font: 500 11px var(--fb);
 }
@@ -1275,7 +1275,7 @@
   padding: 4px 8px;
   border-radius: 8px;
   transform: rotate(3deg);
-  box-shadow: 0 6px 12px -6px rgba(18, 128, 95, 0.6);
+  box-shadow: 0 6px 12px -6px rgba(31, 107, 74, 0.6);
   white-space: nowrap;
 }
 
@@ -1325,7 +1325,7 @@
 }
 
 .hp-shelfcell--low {
-  border-color: rgba(217, 74, 74, 0.45);
+  border-color: rgba(230, 75, 85, 0.45);
   background: var(--blush);
 }
 
@@ -1340,7 +1340,7 @@
   font: 600 10px var(--fb);
   color: var(--crimson-ink);
   background: var(--blush);
-  border: 1px solid rgba(217, 74, 74, 0.16);
+  border: 1px solid rgba(230, 75, 85, 0.16);
   border-radius: 99px;
   padding: 4px 9px;
   white-space: nowrap;
@@ -1449,7 +1449,7 @@
 
 .hp-ai {
   background: var(--cream);
-  background-image: repeating-linear-gradient(0deg, transparent 0 47px, rgba(30, 48, 80, 0.035) 47px 48px);
+  background-image: repeating-linear-gradient(0deg, transparent 0 47px, rgba(86, 22, 34, 0.035) 47px 48px);
   color: var(--ink);
   padding: 58px max(32px, calc((100% - 1096px) / 2));
   display: grid;
@@ -1514,7 +1514,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 16px 18px;
-  box-shadow: 0 1px 2px rgba(30, 48, 80, 0.03), 0 18px 34px -28px rgba(30, 48, 80, 0.28);
+  box-shadow: 0 1px 2px rgba(86, 22, 34, 0.03), 0 18px 34px -28px rgba(86, 22, 34, 0.28);
   transition: border-color 0.3s, background 0.3s;
 }
 
@@ -1585,8 +1585,8 @@
 }
 
 .hp-aicard.is-approved {
-  border-color: rgba(18, 128, 95, 0.4);
-  background: #EFF8F4;
+  border-color: rgba(31, 107, 74, 0.4);
+  background: #f0f7f2;
 }
 
 .hp-aicard.is-approved .hp-btn {
@@ -1607,7 +1607,7 @@
 /* ---------- CTA band ---------- */
 
 .hp-cta {
-  background: var(--blush);
+  background: linear-gradient(100deg, #f3e6cd 0%, #e9d8b8 100%);
   color: var(--ink);
   padding: 50px max(32px, calc((100% - 1096px) / 2));
   display: flex;
