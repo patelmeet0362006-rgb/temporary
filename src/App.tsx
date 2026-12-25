@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, PublicOnlyAuthRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
+import { MotionProvider } from './components/motion/MotionProvider';
 import { AuthProvider } from './context/AuthContext';
 import { AiInsightsPage } from './pages/AiInsightsPage';
 import { CustomersPage } from './pages/CustomersPage';
@@ -45,8 +46,9 @@ function WorkspaceRoute({ activeNavId, pageTitle, children }: WorkspaceRouteProp
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+      <MotionProvider>
+        <BrowserRouter>
+          <Routes>
           {/* Public Landing Page */}
           <Route path="/" element={<LandingPage />} />
 
@@ -177,8 +179,9 @@ export default function App() {
 
           {/* Redirect unknown routes to Landing Page */}
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+          </Routes>
+        </BrowserRouter>
+      </MotionProvider>
     </AuthProvider>
   );
 }

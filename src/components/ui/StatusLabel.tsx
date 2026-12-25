@@ -8,10 +8,10 @@ interface StatusLabelProps {
 }
 
 const TONE_MAP: Record<StatusTone, { color: string; Icon: typeof CheckCircle2 }> = {
-  success: { color: 'text-[#166534]', Icon: CheckCircle2 },
-  warning: { color: 'text-[#A16207]', Icon: AlertTriangle },
-  danger: { color: 'text-[#B42318]', Icon: AlertCircle },
-  neutral: { color: 'text-[#5C6470]', Icon: RotateCcw },
+  success: { color: 'text-positive', Icon: CheckCircle2 },
+  warning: { color: 'text-warning', Icon: AlertTriangle },
+  danger: { color: 'text-danger', Icon: AlertCircle },
+  neutral: { color: 'text-ink-muted', Icon: RotateCcw },
 };
 
 export function StatusLabel({ tone, label }: StatusLabelProps) {
