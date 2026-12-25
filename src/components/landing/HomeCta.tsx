@@ -17,19 +17,19 @@ export function HomeCta() {
       <Reveal delay={0.08} className="hp-cta__actions">
         {isAuthenticated ? (
           <>
-            <Link to="/dashboard" className="hp-btn hp-btn--ivory hp-btn--lg">
+            <Link to="/dashboard" className="hp-btn hp-btn--crimson hp-btn--lg">
               Open dashboard <ArrowRight className="ico" aria-hidden="true" />
             </Link>
-            <Link to="/pos" className="hp-btn hp-btn--outline hp-btn--lg">
+            <Link to="/pos" className="hp-btn hp-btn--light hp-btn--lg">
               Start a bill
             </Link>
           </>
         ) : (
           <>
-            <Link to="/signup" className="hp-btn hp-btn--ivory hp-btn--lg">
+            <Link to="/signup" className="hp-btn hp-btn--crimson hp-btn--lg">
               Start free trial <ArrowRight className="ico" aria-hidden="true" />
             </Link>
-            <Link to="/login" className="hp-btn hp-btn--outline hp-btn--lg">
+            <Link to="/login" className="hp-btn hp-btn--light hp-btn--lg">
               Sign in
             </Link>
           </>
