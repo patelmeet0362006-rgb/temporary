@@ -60,9 +60,11 @@ export function AiInsightsPage() {
   const [loading, setLoading] = useState(isBackendConfigured);
   const [error, setError] = useState<string | null>(null);
   const [actionId, setActionId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   const loadInsights = useCallback(async () => {
+    setActionError(null);
     if (!isBackendConfigured) {
       setData(null);
       setError(null);
@@ -95,7 +97,8 @@ export function AiInsightsPage() {
   const handleDecision = async (id: string, decision: 'approved' | 'rejected') => {
     if (!isOwner || actionId) return;
     setActionId(id);
-    setError(null);
+    setActionError(null);
+    setNotice(null);
     try {
       const updated = await submitRecommendationDecision(id, decision);
       setData((prev) =>
@@ -114,7 +117,11 @@ export function AiInsightsPage() {
           : `Recommendation "${updated.title}" rejected by Owner.`
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to submit approval decision.');
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : "We couldn't save that decision. Please try again."
+      );
     } finally {
       setActionId(null);
     }
@@ -226,6 +233,26 @@ export function AiInsightsPage() {
 
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
 
+      {actionError && (
+        <div
+          role="alert"
+          className="bg-danger-soft border border-danger-border rounded-[8px] px-4 py-3 flex items-start justify-between gap-3 text-[13px] text-danger"
+        >
+          <span className="flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            {actionError}
+          </span>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            className="p-1 rounded-[5px] hover:bg-danger-border/40 cursor-pointer"
+            aria-label="Dismiss error message"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {error && (
         <ErrorState title="Unable to load AI insights" description={error} onRetry={() => void loadInsights()} />
       )}
@@ -237,7 +264,7 @@ export function AiInsightsPage() {
         </div>
       )}
 
-      {!loading && (
+      {!loading && !error && (
         <>
       {/* Tabs */}
       <div className="border-b border-[#E8DDD0] flex items-center gap-6 overflow-x-auto">

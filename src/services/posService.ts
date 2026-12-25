@@ -11,10 +11,11 @@ import type {
 
 export async function fetchPosCatalog(search?: string): Promise<PosCatalogProduct[]> {
   assertBackendConfigured('Searching POS product catalog');
-  const { data } = await apiClient.get<{ items: PosCatalogProduct[] }>('/api/pos/products', {
-    params: search?.trim() ? { search: search.trim() } : undefined,
-  });
-  return data.items;
+  const { data } = await apiClient.get<{ items: PosCatalogProduct[] } | PosCatalogProduct[]>(
+    '/api/pos/products',
+    { params: search?.trim() ? { search: search.trim() } : undefined }
+  );
+  return Array.isArray(data) ? data : data.items;
 }
 
 export async function lookupProductByBarcode(barcode: string): Promise<PosCatalogProduct> {

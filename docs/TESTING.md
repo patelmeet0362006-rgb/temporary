@@ -1,7 +1,9 @@
-# RetailIQ — Testing & QA Report
+# RetailIQ — Testing & QA Report (redesign pass — historical)
 
 Date: 25 December 2026
 Scope: app-wide Burgundy & Champagne redesign, motion system, loading/error/empty states, backend-readiness hardening (17 pages).
+
+> **Superseded for final delivery:** see [`FINAL_VERIFICATION_REPORT.md`](./FINAL_VERIFICATION_REPORT.md) for the last audit, which re-tested all routes/responsive widths, added a mock-FastAPI integration run and lists the current known limitations. Some UI copy quoted below (e.g. the old invalid-barcode message) has since been updated.
 
 > A backend was **not** connected during this pass (`VITE_API_BASE_URL` empty). Every test below was actually executed in this environment unless explicitly listed under "Not verified".
 

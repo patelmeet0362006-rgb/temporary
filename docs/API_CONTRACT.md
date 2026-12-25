@@ -28,16 +28,17 @@ The client parses FastAPI's default error envelope (`{ "detail": ... }`). Suppor
 
 | HTTP status | Expected body | Frontend behaviour |
 | --- | --- | --- |
-| `401` | `{ "detail": "..." }` (optional) | Clears stored token, broadcasts `retailiq:unauthorized`, `AuthContext` drops the session and protected routes redirect to `/login`. |
+| `401` on `/api/auth/login` | `{ "detail": "..." }` (optional) | Shown on the sign-in form (e.g. "Incorrect email or password."); storage is **not** cleared. |
+| `401` on any other endpoint | `{ "detail": "..." }` (optional, not shown) | Clears stored token, stores a one-time notice, broadcasts `retailiq:unauthorized`, `AuthContext` drops the session and protected routes redirect to `/login`, where **"Your session has expired. Please sign in again to continue."** is displayed once. |
 | `403` | `{ "detail": "..." }` | Shows message (role restriction). |
-| `404` | `{ "detail": "..." }` | Shows message; barcode lookup treats `404` as "Invalid barcode". |
+| `404` | `{ "detail": "..." }` | Shows message; barcode lookup and invoice lookup treat `404` with dedicated friendly copy. |
 | `409` | `{ "detail": "..." }` | Shows conflict message (e.g. duplicate SKU/barcode/reference). |
 | `422` | `{ "detail": [{ "loc": ["body","field"], "msg": "..." }] }` | Marks matching form fields (`fieldErrors`) and shows a summary message. |
 | `429` | `{ "detail": "..." }` | Shows rate-limit message. |
-| `5xx` | any | Generic "server encountered an unexpected error" message, retry available. |
-| Network / timeout | – | "Unable to reach the server…" / "took too long to respond". |
+| `5xx` | any (body ignored) | Generic **"Something went wrong on our side. Please try again shortly."** message, retry available. |
+| Network / timeout | – | **"We're having trouble connecting. Please check your internet connection and try again."** / "The server took too long to respond. Please check your connection and try again." |
 
-The client never inspects `message` for logic; it uses HTTP status codes.
+The client never inspects `message` for logic; it uses HTTP status codes. The central copy lives in `API_MESSAGES` in `src/services/api.ts`. In development builds only, failed requests are logged once as `[RetailIQ API] METHOD url -> status` (no headers or bodies, so no tokens are logged).
 
 ## 2. Authentication (`src/services/authService.ts`)
 
@@ -124,6 +125,8 @@ Notes
 - **Stock integrity:** `UpdateProductPayload` has no `stockQty`. All stock changes must flow through inventory movements (sale, purchase, sales return, purchase return, manual adjustment). Creating a product with `openingStockQty > 0` should create an `opening_stock` movement.
 - The frontend sends either `categoryId` or `categoryName` (never both) depending on whether the user picked an existing category or typed a new one.
 - Client-side validation: name ≥ 2 chars, unique SKU/barcode (checked against the loaded list), cost ≥ 0, selling > 0, integers for opening stock and threshold.
+- **Barcode generation:** the Add Product drawer has a "Generate unique code" action that creates a valid **in-store EAN-13** (`200` GS1 prefix + 9 random digits + check digit) and re-rolls until it does not collide with any loaded product. The backend must still validate the format (`^[A-Za-z0-9-]{4,24}$`) and enforce a **unique index on `(shop_id, barcode)`**; on a duplicate return `422` with `detail: [{ loc: ["body", "barcode"], msg: "This barcode is already assigned to another product." }]` so the drawer can show the inline field error.
+- Products are the unit that carries a barcode; a product variant must be its own product row with its own unique barcode.
 - Client displays a warning when `sellingPrice < costPrice` (it does not block saving).
 - `deleteProduct` is exposed by the service; confirm backend behaviour when a product has historical sales/movements (hard delete vs soft delete / archive) — **Pending confirmation**.
 
@@ -240,15 +243,20 @@ interface SaleConfirmation {
 
 ### 5.2 Frontend-side totals
 
-The bill summary the user sees is calculated client-side as:
-`subtotal = Σ (quantity × unitPrice − discountAmount)`, `taxable = max(0, subtotal − billDiscountAmount)`, `taxTotal = taxable × taxRatePercent / 100`, `grandTotal = taxable + taxTotal`.
+The bill summary the user sees is calculated client-side by `computePosTotals` (`src/utils/posTotals.ts`, unit-tested):
+`subtotal = round2(Σ (quantity × unitPrice − discountAmount))`, `taxable = round2(max(0, subtotal − billDiscountAmount))`, `taxTotal = round2(taxable × taxRatePercent / 100)`, `grandTotal = round2(taxable + taxTotal)`. Amounts are rounded to paise (2 decimals) on the client.
 **The backend must recompute totals and prices server-side** (never trust the submitted `unitPrice`/`discountAmount` blindly — validate against the product record) and return its authoritative figures in `SaleConfirmation`. Confirm tax rounding rules (half-up vs bankers) — **Pending confirmation**.
 
-### 5.3 Barcode lookup
+### 5.3 Barcode lookup, generation and printing
 
-- `GET /api/pos/lookup/{barcode}` returns the matching active product, or `404` when no product matches (the UI shows "Invalid barcode: no product matched …").
-- Products with `stockQty = 0` can be returned; the client blocks adding them with an "Out of stock" message.
-- The client caps cart quantity at `stockQty` and shows "Insufficient stock" errors.
+- `GET /api/pos/lookup/{barcode}` returns the matching active product, or `404` when no product matches. On `404` the UI shows **"We couldn't find this product. Please check the barcode and try again."**
+- Products with `stockQty = 0` can be returned; the client blocks adding them with **"… is currently unavailable. Please check the available stock."**
+- The client caps cart quantity at `stockQty` and shows **"Only N unit(s) of … are available in stock."**
+- The client sends the barcode URL-encoded (`encodeURIComponent`). Alphanumeric, hyphenated and numeric codes must all be accepted. Lookups should be scoped to the authenticated user's shop.
+- `GET /api/pos/products` may return `{ items: PosCatalogProduct[] }` or a bare `PosCatalogProduct[]`; both are accepted since the hardening pass.
+- **Generation** happens in the browser (in-store EAN-13, prefix `200`, valid check digit, checked against loaded products). Backend: validate format, enforce unique `(shop_id, barcode)`, return `422` field error on duplicates.
+- **Display & printing** are client-side: the Products table has a "View barcode label" action that renders a Code 128 barcode (JsBarcode) in a modal with a print-only label sheet (`window.print()`), so no endpoint is needed for labels.
+- **Phone → laptop screen:** a phone signed in to the same shop opens POS Billing, uses the camera scanner, and posts the same `GET /api/pos/lookup/{barcode}`. The cart is client-side, so the scanned item is added to the phone's cart; the sale is then completed from that device via `POST /api/sales`.
 
 ### 5.4 Invoice PDF
 

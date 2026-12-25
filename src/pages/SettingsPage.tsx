@@ -33,11 +33,18 @@ const PERMISSIONS_MATRIX = [
   { capability: 'Modify Store Settings', owner: true, cashier: false },
 ];
 
+interface SettingsFieldErrors {
+  storeName?: string;
+  invoicePrefix?: string;
+  defaultTaxRatePercent?: string;
+}
+
 export function SettingsPage() {
   const { effectiveRole } = useAuth();
   const isOwner = effectiveRole === 'owner';
 
   const [form, setForm] = useState<StoreSettings>(DEFAULT_LOCAL_SETTINGS);
+  const [fieldErrors, setFieldErrors] = useState<SettingsFieldErrors>({});
   const [loading, setLoading] = useState(isBackendConfigured);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -70,15 +77,46 @@ export function SettingsPage() {
     return () => window.clearTimeout(t);
   }, [notice]);
 
+  const validate = (): SettingsFieldErrors => {
+    const next: SettingsFieldErrors = {};
+    if (form.storeName.trim().length < 2) {
+      next.storeName = 'Enter your store name (at least 2 characters).';
+    }
+    if (!/^[A-Z0-9]{2,8}$/.test(form.invoicePrefix.trim().toUpperCase())) {
+      next.invoicePrefix = 'Use 2–8 letters or digits, for example RIQ.';
+    }
+    if (
+      !Number.isFinite(form.defaultTaxRatePercent) ||
+      form.defaultTaxRatePercent < 0 ||
+      form.defaultTaxRatePercent > 100
+    ) {
+      next.defaultTaxRatePercent = 'Enter a tax rate between 0 and 100.';
+    }
+    return next;
+  };
+
   const handleSave = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!isOwner || saving) return;
     setError(null);
+    const nextErrors = validate();
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
     setSaving(true);
     try {
-      const updated = await updateSettings(form);
+      const updated = await updateSettings({
+        ...form,
+        storeName: form.storeName.trim(),
+        ownerName: form.ownerName.trim(),
+        phone: form.phone.trim(),
+        gstNumber: form.gstNumber.trim().toUpperCase(),
+        address: form.address.trim(),
+        invoicePrefix: form.invoicePrefix.trim().toUpperCase(),
+        invoiceFooterNote: form.invoiceFooterNote.trim(),
+      });
       setForm(updated);
-      setNotice('Store settings saved.');
+      setFieldErrors({});
+      setNotice('Store settings saved successfully.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to save settings.');
     } finally {
@@ -132,10 +170,22 @@ export function SettingsPage() {
                 type="text"
                 disabled={!isOwner || loading}
                 value={form.storeName}
-                onChange={(e) => setForm((p) => ({ ...p, storeName: e.target.value }))}
+                onChange={(e) => {
+                  setForm((p) => ({ ...p, storeName: e.target.value }));
+                  if (fieldErrors.storeName) setFieldErrors((p) => ({ ...p, storeName: undefined }));
+                }}
                 placeholder="Enter your business name"
-                className="w-full h-10 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] disabled:bg-[#F4EEE4]"
+                aria-invalid={Boolean(fieldErrors.storeName)}
+                aria-describedby={fieldErrors.storeName ? 'set-store-error' : undefined}
+                className={`w-full h-10 px-3 text-[13px] bg-white border rounded-[6px] disabled:bg-[#F4EEE4] ${
+                  fieldErrors.storeName ? 'border-[#A62E37]' : 'border-[#E8DDD0]'
+                }`}
               />
+              {fieldErrors.storeName && (
+                <p id="set-store-error" role="alert" className="mt-1 text-[12px] text-[#A62E37]">
+                  {fieldErrors.storeName}
+                </p>
+              )}
             </div>
             <div>
               <label htmlFor="set-owner" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
@@ -210,11 +260,27 @@ export function SettingsPage() {
               <input
                 id="set-prefix"
                 type="text"
+                maxLength={8}
                 disabled={!isOwner || loading}
                 value={form.invoicePrefix}
-                onChange={(e) => setForm((p) => ({ ...p, invoicePrefix: e.target.value }))}
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px] disabled:bg-[#F4EEE4]"
+                onChange={(e) => {
+                  setForm((p) => ({ ...p, invoicePrefix: e.target.value.toUpperCase() }));
+                  if (fieldErrors.invoicePrefix) {
+                    setFieldErrors((p) => ({ ...p, invoicePrefix: undefined }));
+                  }
+                }}
+                placeholder="RIQ"
+                aria-invalid={Boolean(fieldErrors.invoicePrefix)}
+                aria-describedby={fieldErrors.invoicePrefix ? 'set-prefix-error' : undefined}
+                className={`w-full h-10 px-3 text-[13px] font-[var(--font-mono)] uppercase bg-white border rounded-[6px] disabled:bg-[#F4EEE4] ${
+                  fieldErrors.invoicePrefix ? 'border-[#A62E37]' : 'border-[#E8DDD0]'
+                }`}
               />
+              {fieldErrors.invoicePrefix && (
+                <p id="set-prefix-error" role="alert" className="mt-1 text-[12px] text-[#A62E37]">
+                  {fieldErrors.invoicePrefix}
+                </p>
+              )}
             </div>
             <div>
               <label htmlFor="set-tax" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">
@@ -228,9 +294,23 @@ export function SettingsPage() {
                 step="0.1"
                 disabled={!isOwner || loading}
                 value={form.defaultTaxRatePercent}
-                onChange={(e) => setForm((p) => ({ ...p, defaultTaxRatePercent: Number(e.target.value) || 0 }))}
-                className="w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px] disabled:bg-[#F4EEE4]"
+                onChange={(e) => {
+                  setForm((p) => ({ ...p, defaultTaxRatePercent: Number(e.target.value) || 0 }));
+                  if (fieldErrors.defaultTaxRatePercent) {
+                    setFieldErrors((p) => ({ ...p, defaultTaxRatePercent: undefined }));
+                  }
+                }}
+                aria-invalid={Boolean(fieldErrors.defaultTaxRatePercent)}
+                aria-describedby={fieldErrors.defaultTaxRatePercent ? 'set-tax-error' : undefined}
+                className={`w-full h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border rounded-[6px] disabled:bg-[#F4EEE4] ${
+                  fieldErrors.defaultTaxRatePercent ? 'border-[#A62E37]' : 'border-[#E8DDD0]'
+                }`}
               />
+              {fieldErrors.defaultTaxRatePercent && (
+                <p id="set-tax-error" role="alert" className="mt-1 text-[12px] text-[#A62E37]">
+                  {fieldErrors.defaultTaxRatePercent}
+                </p>
+              )}
             </div>
             <div>
               <label htmlFor="set-currency" className="block text-[13px] font-medium text-[#7D2435] mb-1.5">

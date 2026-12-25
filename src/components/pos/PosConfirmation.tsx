@@ -25,6 +25,8 @@ export function PosConfirmation({
 
   return (
     <m.div
+      role="status"
+      aria-live="polite"
       initial={reduce ? false : { opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.26, ease: EASE }}
@@ -51,7 +53,7 @@ export function PosConfirmation({
             </m.span>
             <div>
               <h2 className="text-[15px] font-semibold text-positive flex flex-wrap items-center gap-2">
-                Bill confirmed
+                Your bill is ready!
                 <span className="inline-flex items-center gap-1 rounded-full border border-champagne-border bg-champagne-soft px-2 py-0.5 font-[var(--font-mono)] text-[12px] font-semibold text-champagne-ink tabular-nums">
                   <ReceiptText className="w-3.5 h-3.5" aria-hidden="true" />
                   {confirmation.invoiceNumber}

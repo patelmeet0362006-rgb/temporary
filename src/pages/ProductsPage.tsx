@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Lock, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Lock, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { BarcodeLabelModal } from '../components/products/BarcodeLabelModal';
 import { DeleteProductModal } from '../components/products/DeleteProductModal';
 import { ProductFormDrawer } from '../components/products/ProductFormDrawer';
 import { ProductSummaryStrip } from '../components/products/ProductSummaryStrip';
@@ -40,6 +41,8 @@ export function ProductsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState<boolean>(isBackendConfigured);
   const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [labelProduct, setLabelProduct] = useState<Product | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -158,13 +161,16 @@ export function ProductsPage() {
   const handleConfirmDelete = async () => {
     if (!deletingProduct || deleting) return;
     setDeleting(true);
+    setActionError(null);
     try {
       await deleteProduct(deletingProduct.id);
       setProducts((prev) => prev.filter((item) => item.id !== deletingProduct.id));
       setNoticeMessage(`Deleted "${deletingProduct.name}".`);
       setDeletingProduct(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to delete product.');
+      setActionError(
+        err instanceof Error ? err.message : "We couldn't delete that product. Please try again."
+      );
       setDeletingProduct(null);
     } finally {
       setDeleting(false);
@@ -234,6 +240,26 @@ export function ProductsPage() {
             onClick={() => setNoticeMessage(null)}
             className="p-1 rounded-[4px] hover:bg-[#DDF0E4] cursor-pointer"
             aria-label="Dismiss message"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {actionError && (
+        <div
+          role="alert"
+          className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[8px] px-4 py-3 flex items-start justify-between gap-3 text-[13px] text-[#A62E37]"
+        >
+          <span className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            {actionError}
+          </span>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            className="p-1 rounded-[4px] hover:bg-[#F3C6C9]/40 cursor-pointer"
+            aria-label="Dismiss error message"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -358,6 +384,7 @@ export function ProductsPage() {
                 canManage={canManage}
                 onEdit={handleOpenEdit}
                 onDelete={(product) => setDeletingProduct(product)}
+                onShowBarcode={setLabelProduct}
                 onResetFilters={resetFilters}
                 hasActiveFilters={hasActiveFilters}
               />
@@ -388,6 +415,8 @@ export function ProductsPage() {
         onCancel={() => !deleting && setDeletingProduct(null)}
         onConfirm={handleConfirmDelete}
       />
+
+      <BarcodeLabelModal product={labelProduct} onClose={() => setLabelProduct(null)} />
     </div>
   );
 }

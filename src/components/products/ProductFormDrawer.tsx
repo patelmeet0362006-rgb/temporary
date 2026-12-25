@@ -7,6 +7,7 @@ import type {
   Product,
   UpdateProductPayload,
 } from '../../types/product';
+import { generateUniqueEan13 } from '../../utils/barcode';
 import { formatINR } from '../../utils/formatters';
 import { MotionDrawer } from '../motion/Overlay';
 import { Button } from '../ui/Button';
@@ -182,6 +183,24 @@ export function ProductFormDrawer({
     };
   };
 
+  const handleGenerateBarcode = () => {
+    const otherBarcodes = existingProducts
+      .filter((item) => item.id !== editingProduct?.id)
+      .map((item) => item.barcode);
+    try {
+      setBarcode(generateUniqueEan13(otherBarcodes));
+      setErrors((prev) => ({ ...prev, barcode: undefined }));
+    } catch (err) {
+      setErrors((prev) => ({
+        ...prev,
+        barcode:
+          err instanceof Error
+            ? err.message
+            : 'Unable to generate a barcode. Enter one manually.',
+      }));
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
@@ -305,9 +324,18 @@ export function ProductFormDrawer({
             </div>
 
             <div>
-              <label htmlFor="prod-barcode" className="block text-[13px] font-medium text-[#7D2435] mb-1">
-                Barcode <span className="text-[#A62E37]">*</span>
-              </label>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <label htmlFor="prod-barcode" className="block text-[13px] font-medium text-[#7D2435]">
+                  Barcode <span className="text-[#A62E37]">*</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={handleGenerateBarcode}
+                  className="text-[12px] font-medium text-[#7D2435] hover:underline cursor-pointer"
+                >
+                  Generate unique code
+                </button>
+              </div>
               <input
                 id="prod-barcode"
                 type="text"
@@ -317,9 +345,19 @@ export function ProductFormDrawer({
                   if (errors.barcode) setErrors((p) => ({ ...p, barcode: undefined }));
                 }}
                 placeholder="Numeric or alphanumeric"
+                aria-invalid={Boolean(errors.barcode)}
+                aria-describedby={errors.barcode ? 'prod-barcode-error' : 'prod-barcode-hint'}
                 className={`${fieldBase(errors.barcode)} font-[var(--font-mono)]`}
               />
-              {errors.barcode && <p className="mt-1 text-[11px] text-[#A62E37]">{errors.barcode}</p>}
+              {errors.barcode ? (
+                <p id="prod-barcode-error" className="mt-1 text-[11px] text-[#A62E37]">
+                  {errors.barcode}
+                </p>
+              ) : (
+                <p id="prod-barcode-hint" className="mt-1 text-[11px] text-[#6E5C60]">
+                  One unique barcode per product variant. Generated codes use in-store EAN-13.
+                </p>
+              )}
             </div>
           </div>
 

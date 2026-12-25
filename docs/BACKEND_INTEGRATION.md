@@ -64,8 +64,9 @@ If CORS is misconfigured, the browser reports it as a network error and the UI s
 
 ### 3.2 Expired / unauthorized sessions
 
-- Any `401` response clears stored auth, dispatches an internal `retailiq:unauthorized` event, and `AuthContext` drops the session. `ProtectedRoute` immediately redirects to `/login`.
-- Protected pages therefore unmount; in-flight requests may still reject — pages already catch errors and show an error state, so no unhandled rejections occur.
+- Any `401` response on a protected request clears stored auth, writes a one-time notice, dispatches an internal `retailiq:unauthorized` event, and `AuthContext` drops the session. `ProtectedRoute` immediately redirects to `/login`, where the notice **"Your session has expired. Please sign in again to continue."** is shown once. The backend's `detail` for a protected-request `401` is not displayed — keep it for logs.
+- `401` on `POST /api/auth/login` is treated as bad credentials (not an expired session): nothing is cleared and the JSON form shows the `detail` (e.g. `"Incorrect email or password."`) or the default "Incorrect email or password. Please check your details and try again.".
+- Protected pages unmount on session loss; in-flight requests may still reject — pages catch errors and show an error state, so no unhandled rejections occur.
 - Return `401` (not `403`) for missing/invalid/expired JWTs. Return `403` for valid tokens with insufficient role.
 
 ### 3.3 Role enforcement (must be server-side)
@@ -99,9 +100,11 @@ Use FastAPI's default shapes; the client already maps them (see `parseFastApiErr
 
 Guidelines
 - `detail` sentences are shown directly to shop staff: keep them short, specific and actionable. Field errors from `422` map to the matching form field when `loc` ends with the field name (`body.sku` → `sku`).
-- Use `409` for business conflicts (duplicate SKU/barcode, returning more than sold, insufficient stock, already-decided recommendation).
+- Use `409` for business conflicts (returning more than sold, insufficient stock, already-decided recommendation).
+- For duplicate **SKU/barcode** on `POST/PUT /api/products`, return `422` with a field error (`loc: ["body", "barcode"]` / `["body", "sku"]`) so the Product drawer highlights the field; a `409` with a plain `detail` is the fallback if validation can't pinpoint the field.
 - Use `404` for missing records and unknown barcodes (`GET /api/pos/lookup/{barcode}`).
-- `5xx` messages are replaced by a generic friendly message on the client; log details server-side.
+- `5xx` bodies are replaced on the client by **"Something went wrong on our side. Please try again shortly."**; log details server-side.
+- `401` on a protected endpoint always shows the fixed session-expired message (see §3.2); `401` on login shows the `detail` you send.
 - Never return `200` with an error body — the client checks HTTP status only.
 
 ## 5. Critical business rules the API must own
@@ -168,7 +171,20 @@ Every stock change (opening stock, sale, purchase, sales return, purchase return
 - A decision is terminal; record `decidedAt` + approver.
 - Approving purchase/pricing suggestions must not silently mutate catalog prices or post stock — draft actions for review (confirm exact side effects with product).
 
-### 5.5 Validation (server side is authoritative)
+### 5.5 Barcode workflow (generation → label → scan → cart → bill)
+
+| Step | Where it happens | Backend touchpoint |
+| --- | --- | --- |
+| Generate a unique code | Add Product drawer → **Generate unique code** (`src/utils/barcode.ts`). Creates an in-store EAN-13: GS1 prefix `200` + 9 random digits + valid check digit, re-rolled if it matches a loaded product. Also available for edits. | `POST/PUT /api/products` must accept any `^[A-Za-z0-9-]{4,24}$` value, enforce `UNIQUE (shop_id, barcode)`, and return the `422` field error on conflicts. |
+| Store the code | One barcode per product row. A variant (size/colour) must be its own product row with its own barcode. | DB unique index is the final authority; never reuse a code across shop rows. |
+| Display & print label | Products table → **View barcode label** (`src/components/products/BarcodeLabelModal.tsx`). Renders Code 128 with JsBarcode, shows a large scannable code (for scanning a laptop screen with a phone), and prints a 70 mm label via a print-only portal (`window.print()`). | None — fully client-side. |
+| Scan on a phone (mobile POS) | POS Billing → **Scan Camera** (`BarcodeScannerModal`, lazy-loaded `@zxing/browser`). Permission/denied/no-camera errors are explained and a manual code field is always available in the same modal. | `GET /api/pos/lookup/{barcode}` with URL-encoded code. |
+| Scan a laptop screen with a phone | Phone opens RetailIQ POS Billing (same shop), taps **Scan Camera**, points at the label modal on the laptop. | Same lookup endpoint, authenticated as the phone's session. The cart is client-side, so the item lands in the phone's cart and the bill is completed from the phone. |
+| Manual entry | POS barcode field (Enter adds, Esc clears, F9 jumps to payment) or the scanner modal's "Or type the barcode manually". | Same `GET /api/pos/lookup/{barcode}` — the client never fabricates a product on a miss. |
+| Cart & quantity | Client adds the product, increments quantity on repeat scans, caps at `stockQty` returned by lookup. | Lookup must return live `stockQty`; `POST /api/sales` re-validates stock and returns `409` if it changed. |
+| Errors | `404` → "We couldn't find this product. Please check the barcode and try again."; `stockQty = 0` → "… is currently unavailable. Please check the available stock."; over-stock → "Only N unit(s) of … are available in stock." | No extra endpoints required. |
+
+### 5.6 Validation (server side is authoritative)
 
 Mirror the client rules and add anything stricter:
 - Product: `name` ≥ 2 chars, `sku` and `barcode` unique per shop, `costPrice ≥ 0`, `sellingPrice > 0`, integer `openingStockQty ≥ 0`, integer `minThreshold ≥ 0`.
@@ -258,6 +274,7 @@ def get_current_user(
 - [ ] CORS allows the frontend origin and the `Authorization`, `Content-Type`, `Idempotency-Key` headers.
 - [ ] `POST /api/auth/login`, `/register`, `/forgot-password`, `GET /api/auth/me`, `POST /api/auth/logout` implemented with `{ token, user }` and `AuthUser` shape.
 - [ ] JWT expiry returns `401`; role violations return `403`.
+- [ ] `UNIQUE (shop_id, barcode)` and `UNIQUE (shop_id, sku)` enforced; duplicates return the `422` field error.
 - [ ] Every endpoint from `API_CONTRACT.md` implemented with camelCase JSON fields.
 - [ ] `Idempotency-Key` handled atomically on `POST /api/sales`.
 - [ ] Stock only changes via movements; returns restock sellable items only.

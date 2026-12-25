@@ -47,6 +47,7 @@ import type {
   SaleConfirmation,
 } from '../types/pos';
 import { formatINR } from '../utils/formatters';
+import { computePosTotals } from '../utils/posTotals';
 
 // The barcode decoder is heavy and only needed once the camera scanner opens.
 const BarcodeScannerModal = lazy(() =>
@@ -96,6 +97,7 @@ export function PosBillingPage() {
   const [idempotencyKey, setIdempotencyKey] = useState<string>(createIdempotencyKey);
 
   const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookingUp, setLookingUp] = useState(false);
   const [billError, setBillError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<SaleConfirmation | null>(null);
@@ -105,6 +107,7 @@ export function PosBillingPage() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const scanInputRef = useRef<HTMLInputElement>(null);
   const paymentRef = useRef<HTMLDivElement>(null);
+  const lookupInFlightRef = useRef(false);
 
   const loadPosDependencies = useCallback(async () => {
     if (!isBackendConfigured) {
@@ -159,7 +162,9 @@ export function PosBillingPage() {
     setConfirmation(null);
 
     if (product.stockQty <= 0) {
-      setLookupError(`Out of stock: "${product.name}" has 0 units available.`);
+      setLookupError(
+        `"${product.name}" is currently unavailable. Please check the available stock.`
+      );
       return;
     }
 
@@ -168,7 +173,7 @@ export function PosBillingPage() {
       if (existing) {
         if (existing.quantity + 1 > product.stockQty) {
           setLookupError(
-            `Insufficient stock for "${product.name}". Only ${product.stockQty} unit(s) available.`
+            `Only ${product.stockQty} unit(s) of "${product.name}" are available in stock.`
           );
           return prev;
         }
@@ -190,28 +195,38 @@ export function PosBillingPage() {
 
   const handleBarcodeLookup = useCallback(
     async (rawCode: string) => {
+      if (lookupInFlightRef.current) return;
       const code = rawCode.trim();
       setLookupError(null);
       if (!code) {
-        setLookupError('Enter or scan a barcode value first.');
+        setLookupError('Enter or scan a barcode first.');
         return;
       }
 
       if (!isBackendConfigured) {
-        setLookupError(`Unable to look up barcode "${code}" right now. Please try again.`);
+        setLookupError('Barcode lookup is currently unavailable. Please try again later.');
         return;
       }
 
+      lookupInFlightRef.current = true;
+      setLookingUp(true);
       try {
         const product = await lookupProductByBarcode(code);
         addProductToCart(product);
         setBarcodeInput('');
       } catch (err) {
         if (isApiError(err) && err.status === 404) {
-          setLookupError(`Invalid barcode: no product matched "${code}".`);
+          setLookupError("We couldn't find this product. Please check the barcode and try again.");
         } else {
-          setLookupError(err instanceof Error ? err.message : 'Barcode lookup failed.');
+          setLookupError(
+            err instanceof Error
+              ? err.message
+              : "We couldn't look up that barcode. Please try again."
+          );
         }
+      } finally {
+        lookupInFlightRef.current = false;
+        setLookingUp(false);
       }
     },
     [addProductToCart]
@@ -243,15 +258,13 @@ export function PosBillingPage() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const subtotal = useMemo(
-    () => cart.reduce((sum, item) => sum + item.quantity * item.unitPrice - item.discountAmount, 0),
-    [cart]
-  );
-  const parsedDiscount = Math.max(0, Number(billDiscount) || 0);
-  const parsedTaxRate = Math.max(0, Number(taxRate) || 0);
-  const taxableBase = Math.max(0, subtotal - parsedDiscount);
-  const taxTotal = (taxableBase * parsedTaxRate) / 100;
-  const grandTotal = taxableBase + taxTotal;
+  const {
+    subtotal,
+    discount: parsedDiscount,
+    taxRate: parsedTaxRate,
+    taxTotal,
+    grandTotal,
+  } = useMemo(() => computePosTotals(cart, billDiscount, taxRate), [cart, billDiscount, taxRate]);
 
   const handleConfirmBill = async () => {
     if (submitting) return;
@@ -262,6 +275,18 @@ export function PosBillingPage() {
     }
     if (!isGuest && !selectedCustomerId) {
       setBillError('Select a customer profile or switch to Guest Billing.');
+      return;
+    }
+    if (billDiscount.trim() !== '' && (!Number.isFinite(Number(billDiscount)) || Number(billDiscount) < 0)) {
+      setBillError('Enter a valid discount amount (0 or more).');
+      return;
+    }
+    if (parsedDiscount > subtotal) {
+      setBillError(`Discount cannot be more than the bill subtotal (${formatINR(subtotal, true)}).`);
+      return;
+    }
+    if (taxRate.trim() !== '' && (!Number.isFinite(Number(taxRate)) || Number(taxRate) < 0 || Number(taxRate) > 100)) {
+      setBillError('Tax rate must be a number between 0 and 100.');
       return;
     }
 
@@ -398,7 +423,7 @@ export function PosBillingPage() {
                   className="w-full h-10 pl-9 pr-3 text-[13px] font-[var(--font-mono)] text-ink placeholder:text-ink-faint placeholder:font-[var(--font-sans)] bg-surface border border-line rounded-control hover:border-line-strong focus:border-burgundy focus:outline-none focus:ring-[3px] focus:ring-burgundy/15 transition-colors"
                 />
               </div>
-              <Button type="submit" variant="primary" size="md">
+              <Button type="submit" variant="primary" size="md" loading={lookingUp} disabled={lookingUp}>
                 Add by Barcode
               </Button>
               <Button type="button" variant="secondary" size="md" onClick={() => setScannerOpen(true)}>

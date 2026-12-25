@@ -13,13 +13,15 @@ RetailIQ is a premium retail management web application for daily counter billin
 │   ├── pages/          # 17 route-level pages (4 public + 13 workspace)
 │   ├── services/       # Typed Axios service layer (FastAPI-ready)
 │   ├── types/          # API request/response contracts
+│   ├── utils/          # Formatters, POS totals and EAN-13 barcode helpers (+ unit tests)
 │   ├── context/        # Auth, session and role state
 │   └── index.css       # Burgundy & Champagne design tokens
 ├── public/             # Brand favicon and static assets
 ├── backend/            # FastAPI backend service folder (guide inside)
-├── docs/               # Design system, API contract, backend guide, testing
+├── docs/               # Design system, API contract, backend guide, QA + final audit report
 ├── index.html          # Application HTML entry point
 ├── package.json        # Frontend dependencies and scripts
+├── tsconfig.json       # Strict TypeScript configuration
 ├── vite.config.ts      # Vite + Tailwind CSS configuration
 └── .env.example        # Environment variable template (no secrets)
 ```
@@ -47,9 +49,14 @@ npm run dev
 # Type-check
 npm run lint
 
+# Unit tests (POS totals, EAN-13 generator) — uses the Bun test runner
+bun test
+
 # Production build
 npm run build
 ```
+
+A FastAPI backend is not required to run the frontend: with `VITE_API_BASE_URL` empty the app renders honest empty states and offers a session-only "workspace preview" from the sign-in page. Nothing is faked when a request fails.
 
 ## Application Flow
 
@@ -64,6 +71,9 @@ npm run build
 - **Typed contracts** — `src/types/*.ts` mirrors every request/response model; services stay separate from components.
 - **Duplicate-safe billing** — POS generates an idempotency key per bill, sends it as both `Idempotency-Key` header and body field, keeps it on failure so retries are safe, and regenerates it only after success; the API must dedupe transactionally.
 - **Stock integrity** — stock changes only through inventory movements (sales, purchases, returns, adjustments); product updates never accept stock quantities.
+- **Barcode workflow** — "Generate unique code" creates an in-store EAN-13 (`src/utils/barcode.ts`); duplicates are blocked client-side against loaded products and via backend `422` field errors; Products rows open a Code 128 label modal with a large on-screen barcode (scan a laptop screen from a phone) and a print-only label sheet; camera scanning falls back to manual entry and explains permission errors.
+- **Messages & sessions** — all fallback copy lives in `API_MESSAGES` (`src/services/api.ts`); a `401` on a protected call redirects to `/login` with a one-time "Your session has expired…" notice, while bad login credentials stay on the form and never clear storage.
+- **Unit tests** — `bun test` covers POS totals (rounding, discount/tax order, clamping) and EAN-13 generation (check digit, uniqueness, collision skipping).
 - **Motion system** — `MotionProvider` + `PageTransition`, `Reveal`, `AnimatedNumber`, `MotionDialog`, `MotionDrawer`, chart entrances, POS cart/confirmation animations; all respect `prefers-reduced-motion`.
 - **Accessibility** — focus-visible rings, focus-trapped overlays with Escape/restore, labelled icon buttons, announced validation errors, AA contrast.
 
@@ -71,7 +81,8 @@ npm run build
 
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — palette, typography, components, motion specs
 - [`docs/API_CONTRACT.md`](./docs/API_CONTRACT.md) — endpoint-by-endpoint contract, role matrix, pending confirmations
-- [`docs/BACKEND_INTEGRATION.md`](./docs/BACKEND_INTEGRATION.md) — FastAPI integration guide
-- [`docs/TESTING.md`](./docs/TESTING.md) — QA evidence, results and remaining limitations
+- [`docs/BACKEND_INTEGRATION.md`](./docs/BACKEND_INTEGRATION.md) — FastAPI integration guide (start here on the backend team)
+- [`docs/FINAL_VERIFICATION_REPORT.md`](./docs/FINAL_VERIFICATION_REPORT.md) — final audit: routes, responsive matrix, logic tests, barcode workflow, security and remaining limitations
+- [`docs/TESTING.md`](./docs/TESTING.md) — earlier redesign QA pass
 - [`docs/README.md`](./docs/README.md) — routes and source organization
 - [`backend/README.md`](./backend/README.md) — backend folder quick-start

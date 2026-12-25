@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, ScanBarcode, Trash2 } from 'lucide-react';
 import { getProductStockHealth, type Product } from '../../types/product';
 import { formatINR } from '../../utils/formatters';
 import { StatusLabel } from '../ui/StatusLabel';
@@ -8,6 +8,7 @@ interface ProductTableProps {
   canManage: boolean;
   onEdit: (product: Product) => void;
   onDelete: (product: Product) => void;
+  onShowBarcode: (product: Product) => void;
   onResetFilters?: () => void;
   hasActiveFilters: boolean;
 }
@@ -17,6 +18,7 @@ export function ProductTable({
   canManage,
   onEdit,
   onDelete,
+  onShowBarcode,
   onResetFilters,
   hasActiveFilters,
 }: ProductTableProps) {
@@ -113,6 +115,15 @@ export function ProductTable({
 
                   <td className="py-2.5 px-5 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => onShowBarcode(product)}
+                        title={`View or print barcode label for ${product.name}`}
+                        aria-label={`View barcode label for ${product.name}`}
+                        className="p-2 rounded-[5px] text-[#6E5C60] hover:text-[#7D2435] hover:bg-[#F0E7DB] cursor-pointer transition-colors"
+                      >
+                        <ScanBarcode className="w-3.5 h-3.5" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => onEdit(product)}

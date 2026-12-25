@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/auth/AuthLayout';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../context/auth-context';
-import { isBackendConfigured } from '../services/api';
+import { consumeAuthNotice, isBackendConfigured } from '../services/api';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -19,6 +19,7 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [authNotice] = useState<string | null>(() => consumeAuthNotice());
 
   const validate = () => {
     const errors: { email?: string; password?: string } = {};
@@ -70,6 +71,16 @@ export function LoginPage() {
         </>
       }
     >
+      {authNotice && (
+        <div
+          role="status"
+          className="mb-5 bg-[#FBF5EA] border border-[#E2D1B2] rounded-[6px] px-3.5 py-2.5 flex items-start gap-2.5 text-[13px] text-[#57421A]"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+          <span className="leading-relaxed">{authNotice}</span>
+        </div>
+      )}
+
       {formError && (
         <div
           role="alert"

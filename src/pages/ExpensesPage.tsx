@@ -45,6 +45,7 @@ export function ExpensesPage() {
   const [summary, setSummary] = useState<ExpenseSummary | null>(null);
   const [loading, setLoading] = useState(isBackendConfigured);
   const [error, setError] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | ExpenseCategory>('all');
   const [notice, setNotice] = useState<string | null>(null);
@@ -184,6 +185,7 @@ export function ExpensesPage() {
   const handleConfirmDelete = async () => {
     if (!deleteTarget || deleting) return;
     setDeleting(true);
+    setDeleteError(null);
     try {
       await deleteExpense(deleteTarget.id);
       setExpenses((prev) => prev.filter((row) => row.id !== deleteTarget.id));
@@ -191,7 +193,9 @@ export function ExpensesPage() {
       setDeleteTarget(null);
       void loadExpenses();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to delete expense.');
+      setDeleteError(
+        err instanceof Error ? err.message : "We couldn't delete that expense. Please try again."
+      );
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -226,6 +230,26 @@ export function ExpensesPage() {
       )}
 
       {notice && <SuccessBanner message={notice} onDismiss={() => setNotice(null)} />}
+
+      {deleteError && (
+        <div
+          role="alert"
+          className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[8px] px-4 py-3 flex items-start justify-between gap-3 text-[13px] text-[#A62E37]"
+        >
+          <span className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            {deleteError}
+          </span>
+          <button
+            type="button"
+            onClick={() => setDeleteError(null)}
+            className="p-1 rounded-[4px] hover:bg-[#F3C6C9]/40 cursor-pointer"
+            aria-label="Dismiss error message"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       <Card className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E8DDD0] overflow-hidden">
         {[

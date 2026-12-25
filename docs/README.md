@@ -5,7 +5,8 @@
 - [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Burgundy & Champagne palette, typography, components, motion rules, accessibility.
 - [`API_CONTRACT.md`](./API_CONTRACT.md) — Every endpoint, payload and response the frontend expects, plus open questions for the backend team.
 - [`BACKEND_INTEGRATION.md`](./BACKEND_INTEGRATION.md) — FastAPI integration guide: CORS, auth, error contract, idempotent billing, role enforcement, checklist.
-- [`TESTING.md`](./TESTING.md) — QA performed, results, known limitations and pending backend dependencies.
+- [`FINAL_VERIFICATION_REPORT.md`](./FINAL_VERIFICATION_REPORT.md) — final audit: every route, responsive matrix, browser + mock-API test evidence, barcode workflow, security audit, remaining limitations.
+- [`TESTING.md`](./TESTING.md) — earlier redesign QA pass (historical), results and pending backend dependencies.
 
 ## Page & Navigation Order
 
@@ -39,7 +40,7 @@
 - `src/components/landing/` — Counter Rhythm landing page (scoped `.hp` tokens in `landing.css`)
 - `src/components/motion/` — `PageTransition`, `Reveal`, `AnimatedNumber`, `MotionDialog`, `MotionDrawer`
 - `src/components/dashboard/` — KPI grid, charts, low-stock panel, recent bills, invoice drawer
-- `src/components/products/` — Product summary, table, animated form drawer, delete dialog
+- `src/components/products/` — Product summary, table, animated form drawer, delete dialog, barcode label modal (Code 128 + print sheet)
 - `src/components/inventory/` — Inventory summary, stock table, movements table, adjustment drawer
 - `src/components/pos/` — Cart table, catalog, barcode scanner modal, bill confirmation
 - `src/components/ui/` — Shared brand logo, buttons, cards, dialogs, summary strips, loading skeletons, table tokens
@@ -48,7 +49,8 @@
 - `src/types/` — TypeScript domain models and API error types
 - `src/context/` — Authentication and role state provider
 - `src/config/` — Ordered navigation metadata
-- `src/utils/` — Formatting helpers (INR, dates, percentages)
+- `src/utils/` — Formatting helpers (INR, dates, percentages), POS totals (`posTotals.ts`), in-store EAN-13 generator (`barcode.ts`) and their `bun test` unit tests (`*.test.ts`)
+- `src/components/ui/StateFeedback.tsx` / `PageChrome.tsx` — Empty/error states, role banners, success banners, drawer shell
 
 ## Role Permissions
 

@@ -10,7 +10,7 @@ import {
   Tooltip,
   type ChartOptions,
 } from 'chart.js';
-import { Download, RefreshCw } from 'lucide-react';
+import { AlertCircle, Download, RefreshCw, X } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { Chart } from 'react-chartjs-2';
 import { Button } from '../components/ui/Button';
@@ -52,8 +52,20 @@ export function SalesReportsPage() {
   const [loading, setLoading] = useState(isBackendConfigured);
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+
+  const rangeInvalid = Boolean(fromDate && toDate && fromDate > toDate);
 
   const loadReport = useCallback(async () => {
+    setExportError(null);
+    if (rangeInvalid) {
+      setSummary(null);
+      setSeries([]);
+      setSales([]);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     if (!isBackendConfigured) {
       setSummary(null);
       setSeries([]);
@@ -77,7 +89,7 @@ export function SalesReportsPage() {
     } finally {
       setLoading(false);
     }
-  }, [fromDate, toDate]);
+  }, [fromDate, toDate, rangeInvalid]);
 
   useEffect(() => {
     void loadReport();
@@ -92,8 +104,12 @@ export function SalesReportsPage() {
 
   const handleExportCsv = async () => {
     if (!isBackendConfigured || exporting) return;
+    setExportError(null);
+    if (rangeInvalid) {
+      setExportError('The start date must be on or before the end date.');
+      return;
+    }
     setExporting(true);
-    setError(null);
     try {
       const blob = await downloadSalesReportCsv({ from: fromDate, to: toDate });
       const url = URL.createObjectURL(blob);
@@ -105,7 +121,9 @@ export function SalesReportsPage() {
       link.remove();
       URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to export CSV report.');
+      setExportError(
+        err instanceof Error ? err.message : "We couldn't export the CSV report. Please try again."
+      );
     } finally {
       setExporting(false);
     }
@@ -281,18 +299,51 @@ export function SalesReportsPage() {
         ))}
       </Card>
 
+      {rangeInvalid && (
+        <div
+          role="alert"
+          className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[8px] px-4 py-3 flex items-start gap-2.5 text-[13px] text-[#A62E37]"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            The start date must be on or before the end date. Choose a valid range to load the
+            report.
+          </span>
+        </div>
+      )}
+
+      {exportError && (
+        <div
+          role="alert"
+          className="bg-[#FCEEEF] border border-[#F3C6C9] rounded-[8px] px-4 py-3 flex items-start justify-between gap-3 text-[13px] text-[#A62E37]"
+        >
+          <span className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            {exportError}
+          </span>
+          <button
+            type="button"
+            onClick={() => setExportError(null)}
+            className="p-1 rounded-[4px] hover:bg-[#F3C6C9]/40 cursor-pointer"
+            aria-label="Dismiss export error"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {error && (
         <ErrorState title="Unable to load report" description={error} onRetry={() => void loadReport()} />
       )}
 
-      {loading && !error && (
+      {loading && !error && !rangeInvalid && (
         <div className="space-y-5">
           <PanelSkeleton label="Loading sales report chart" heightClass="h-[300px]" />
           <ListSkeleton label="Loading sales history" rows={5} toolbar={false} />
         </div>
       )}
 
-      {!loading && (
+      {!loading && !error && !rangeInvalid && (
         <>
       {/* Chart */}
       <Card className="p-5">

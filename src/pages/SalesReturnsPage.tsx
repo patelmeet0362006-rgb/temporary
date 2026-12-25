@@ -31,6 +31,7 @@ import type {
   SalesReturnRecord,
   SalesReturnSummary,
 } from '../types/pos';
+import { isApiError } from '../types/api';
 import { formatINR } from '../utils/formatters';
 
 export function SalesReturnsPage() {
@@ -122,6 +123,7 @@ export function SalesReturnsPage() {
   };
 
   const handleInvoiceLookup = async () => {
+    if (lookupLoading) return;
     setLookupError(null);
     setMatchedSale(null);
     if (!invoiceQuery.trim()) {
@@ -141,7 +143,15 @@ export function SalesReturnsPage() {
         setRefundAmount(String(sale.items[0].unitPrice));
       }
     } catch (err) {
-      setLookupError(err instanceof Error ? err.message : 'Invoice not found.');
+      if (isApiError(err) && err.status === 404) {
+        setLookupError(
+          "We couldn't find an invoice with that number. Please check the number and try again."
+        );
+      } else {
+        setLookupError(
+          err instanceof Error ? err.message : "We couldn't look up that invoice. Please try again."
+        );
+      }
     } finally {
       setLookupLoading(false);
     }
@@ -149,6 +159,7 @@ export function SalesReturnsPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     setFormError(null);
 
     if (!invoiceQuery.trim()) {
@@ -193,9 +204,9 @@ export function SalesReturnsPage() {
       });
       setReturnsList((prev) => [created, ...prev]);
       setNotice(
-        condition === 'sellable'
-          ? `Return ${created.returnNumber} recorded. Sellable stock will be restored (+${qty}).`
-          : `Return ${created.returnNumber} logged as damaged. Sellable stock was not incremented.`
+        created.restocked
+          ? `Return ${created.returnNumber} recorded. ${qty} sellable unit(s) added back to stock.`
+          : `Return ${created.returnNumber} logged without restoring stock.`
       );
       setDrawerOpen(false);
       void loadReturns();
@@ -282,12 +293,14 @@ export function SalesReturnsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search return #, invoice #, product, or reason"
+                aria-label="Search sales returns"
                 className="w-full h-9 pl-8 pr-8 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
+                  aria-label="Clear search"
                   className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6E5C60] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -297,6 +310,7 @@ export function SalesReturnsPage() {
             <select
               value={conditionFilter}
               onChange={(e) => setConditionFilter(e.target.value as 'all' | ReturnCondition)}
+              aria-label="Filter returns by item condition"
               className="h-9 px-3 text-[13px] bg-white border border-[#E8DDD0] rounded-[6px]"
             >
               <option value="all">All Conditions</option>
@@ -386,15 +400,31 @@ export function SalesReturnsPage() {
                 id="ret-invoice"
                 type="text"
                 value={invoiceQuery}
-                onChange={(e) => setInvoiceQuery(e.target.value)}
+                onChange={(e) => {
+                  setInvoiceQuery(e.target.value);
+                  if (lookupError) setLookupError(null);
+                }}
                 placeholder="Enter invoice number"
+                aria-invalid={Boolean(lookupError)}
+                aria-describedby={lookupError ? 'ret-invoice-error' : undefined}
                 className="flex-1 h-10 px-3 text-[13px] font-[var(--font-mono)] bg-white border border-[#E8DDD0] rounded-[6px] focus:border-[#7D2435] focus:outline-none focus:ring-[3px] focus:ring-[#7D2435]/12"
               />
-              <Button type="button" variant="secondary" size="md" loading={lookupLoading} onClick={() => void handleInvoiceLookup()}>
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                loading={lookupLoading}
+                disabled={lookupLoading}
+                onClick={() => void handleInvoiceLookup()}
+              >
                 Find
               </Button>
             </div>
-            {lookupError && <p className="mt-1 text-[12px] text-[#A62E37]">{lookupError}</p>}
+            {lookupError && (
+              <p id="ret-invoice-error" role="alert" className="mt-1 text-[12px] text-[#A62E37]">
+                {lookupError}
+              </p>
+            )}
           </div>
 
           {matchedSale && (
