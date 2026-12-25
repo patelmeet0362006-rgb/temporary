@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { NavItem } from '../../config/navigation';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/auth-context';
 import { PageTransition } from '../motion/PageTransition';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';

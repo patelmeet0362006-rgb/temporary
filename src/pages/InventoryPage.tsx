@@ -7,7 +7,7 @@ import { StockAdjustmentDrawer } from '../components/inventory/StockAdjustmentDr
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isBackendConfigured } from '../services/api';
 import {
   createStockAdjustment,

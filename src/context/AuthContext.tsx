@@ -1,12 +1,11 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
+import { AuthContext, type AuthContextValue } from './auth-context';
 import {
   AUTH_TOKEN_KEY,
   AUTH_USER_KEY,
@@ -25,22 +24,6 @@ import type { AuthUser, LoginPayload, RegisterPayload } from '../types/auth';
 import type { UserRole } from '../types/dashboard';
 
 const PREVIEW_SESSION_KEY = 'retailiq_preview_session';
-
-interface AuthContextValue {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  isPreviewSession: boolean;
-  canAccessWorkspace: boolean;
-  effectiveRole: UserRole;
-  isInitializing: boolean;
-  login: (payload: LoginPayload) => Promise<void>;
-  register: (payload: RegisterPayload) => Promise<void>;
-  enterPreviewSession: () => void;
-  togglePreviewRole: () => void;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function readStoredUser(): AuthUser | null {
   try {
@@ -218,12 +201,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside AuthProvider');
-  }
-  return ctx;
 }

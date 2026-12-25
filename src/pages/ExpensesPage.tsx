@@ -19,7 +19,7 @@ import {
 } from '../components/ui/PageChrome';
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
 import { ListSkeleton } from '../components/ui/LoadingStates';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isBackendConfigured } from '../services/api';
 import {
   createExpense,

@@ -1,7 +1,7 @@
 import { m, useReducedMotion, type Variants } from 'motion/react';
 import { ArrowDown, ArrowRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/auth-context';
 import { BrandMark } from './HomeBrand';
 import { CounterStage } from './CounterStage';
 

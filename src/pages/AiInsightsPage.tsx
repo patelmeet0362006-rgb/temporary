@@ -32,7 +32,7 @@ import {
 import { EmptyState, ErrorState } from '../components/ui/StateFeedback';
 import { ListSkeleton, PanelSkeleton } from '../components/ui/LoadingStates';
 import { StatusLabel } from '../components/ui/StatusLabel';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import {
   fetchAiInsights,
   submitRecommendationDecision,

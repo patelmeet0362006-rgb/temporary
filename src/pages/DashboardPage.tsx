@@ -13,7 +13,7 @@ import { Button } from '../components/ui/Button';
 import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
 import { ErrorState } from '../components/ui/StateFeedback';
 import { NAV_ITEMS } from '../config/navigation';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isBackendConfigured } from '../services/api';
 import { fetchDashboardSummary } from '../services/dashboardService';
 import type { DashboardPayload, DateRangeKey, RecentSale } from '../types/dashboard';

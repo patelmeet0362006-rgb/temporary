@@ -15,7 +15,7 @@ import {
   ReadOnlyRoleBanner,
   SuccessBanner,
 } from '../components/ui/PageChrome';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 import { isBackendConfigured } from '../services/api';
 import { fetchSettings, updateSettings } from '../services/settingsService';
 import { DEFAULT_LOCAL_SETTINGS, type StoreSettings } from '../types/settings';
