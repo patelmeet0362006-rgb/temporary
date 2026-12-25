@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Approved RetailIQ palette: Obsidian Ink + Deep Sapphire + Muted Iris */
+  --color-obsidian: #161920;
+  --color-obsidian-hover: #272C36;
+  --color-sapphire: #254E8A;
+  --color-sapphire-hover: #1C3D6E;
+  --color-sapphire-soft: #EEF3FA;
+  --color-iris: #5B4394;
+  --color-iris-hover: #4A357A;
+  --color-iris-soft: #F4F1FA;
+  --color-iris-border: #DED6EE;
+
+  /* Neutral light-theme surfaces & ink */
+  --color-canvas: #F4F5F7;
+  --color-rail: #ECEEF2;
+  --color-surface: #FFFFFF;
+  --color-row-hover: #F8F9FB;
+  --color-border-subtle: #E2E4E9;
+  --color-border-strong: #CBCFD8;
+  --color-ink-body: #343942;
+  --color-ink-muted: #5C6470;
+
+  /* Semantic tokens (WCAG AA compliant) */
+  --color-pewter: #525B6B;
+  --color-positive: #166534;
+  --color-positive-soft: #F0FDF4;
+  --color-warning: #A16207;
+  --color-warning-soft: #FEFCE8;
+  --color-danger: #B42318;
+  --color-danger-soft: #FEF3F2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sapphire);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
