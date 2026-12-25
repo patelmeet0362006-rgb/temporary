@@ -5,50 +5,95 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Approved RetailIQ palette: Obsidian Ink + Deep Sapphire + Muted Iris */
-  --color-obsidian: #161920;
-  --color-obsidian-hover: #272C36;
-  --color-sapphire: #254E8A;
-  --color-sapphire-hover: #1C3D6E;
-  --color-sapphire-soft: #EEF3FA;
-  --color-iris: #5B4394;
-  --color-iris-hover: #4A357A;
-  --color-iris-soft: #F4F1FA;
-  --color-iris-border: #DED6EE;
+  /* RetailIQ approved brand palette — Sapphire & Porcelain */
+  --color-ink: #10141c;
+  --color-ink-hover: #1d2634;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #a9b2c0;
+  --color-on-ink-line: #2b3343;
+  --color-ink-soft: #323a47;
+  --color-ink-muted: #58606e;
+  --color-ink-faint: #8a93a1;
 
-  /* Neutral light-theme surfaces & ink */
-  --color-canvas: #F4F5F7;
-  --color-rail: #ECEEF2;
-  --color-surface: #FFFFFF;
-  --color-row-hover: #F8F9FB;
-  --color-border-subtle: #E2E4E9;
-  --color-border-strong: #CBCFD8;
-  --color-ink-body: #343942;
-  --color-ink-muted: #5C6470;
+  --color-sapphire: #1f4f8f;
+  --color-sapphire-hover: #173e72;
+  --color-sapphire-soft: #edf2fa;
+  --color-sapphire-border: #c6d6eb;
+  --color-sapphire-on-dark: #9db9e4;
 
-  /* Semantic tokens (WCAG AA compliant) */
-  --color-pewter: #525B6B;
+  --color-iris: #5b4699;
+  --color-iris-hover: #49377c;
+  --color-iris-ink: #4a3880;
+  --color-iris-soft: #f2eff9;
+  --color-iris-border: #dcd3ee;
+
+  /* Neutral surfaces */
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fb;
+  --color-rail: #eef0f4;
+  --color-line: #e1e4ea;
+  --color-line-strong: #c8cdd8;
+
+  /* Semantic status tokens (WCAG AA on white) */
   --color-positive: #166534;
-  --color-positive-soft: #F0FDF4;
-  --color-warning: #A16207;
-  --color-warning-soft: #FEFCE8;
-  --color-danger: #B42318;
-  --color-danger-soft: #FEF3F2;
+  --color-positive-soft: #f0fdf4;
+  --color-positive-border: #bbf0ce;
+  --color-warning: #9a5b06;
+  --color-warning-soft: #fef8e7;
+  --color-warning-border: #f1d9a6;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-border: #f6c9c4;
+  --color-positive-on-dark: #8fe0ae;
+  --color-danger-on-dark: #ffb4ab;
+
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  --shadow-card: 0 1px 2px rgba(16, 20, 28, 0.05), 0 1px 1px rgba(16, 20, 28, 0.02);
+  --shadow-lift: 0 14px 34px -16px rgba(16, 20, 28, 0.22);
+  --shadow-panel: 0 24px 60px -24px rgba(16, 20, 28, 0.38);
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
-    color: var(--color-ink-body);
+    color: var(--color-ink-soft);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-soft);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
-    color: var(--color-obsidian);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-sapphire-soft);
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -61,13 +106,35 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Low-contrast shimmer sweep that matches final card geometry. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-rail);
+  border-radius: 6px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 1.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .skeleton::after {
+    animation: none;
   }
 }

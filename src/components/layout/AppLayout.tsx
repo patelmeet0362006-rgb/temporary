@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import type { NavItem } from '../../config/navigation';
 import { useAuth } from '../../context/AuthContext';
+import { PageTransition } from '../motion/PageTransition';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 
@@ -13,6 +14,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ activeNavId, pageTitle, children }: AppLayoutProps) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, isPreviewSession, effectiveRole, togglePreviewRole, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -32,7 +34,7 @@ export function AppLayout({ activeNavId, pageTitle, children }: AppLayoutProps) 
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#343942]">
+    <div className="min-h-screen bg-canvas text-ink-soft">
       <Sidebar
         activeId={activeNavId}
         user={user}
@@ -52,7 +54,7 @@ export function AppLayout({ activeNavId, pageTitle, children }: AppLayoutProps) 
           onNewBillClick={handleNewBillClick}
         />
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
-          {children}
+          <PageTransition routeKey={location.pathname}>{children}</PageTransition>
         </main>
       </div>
     </div>

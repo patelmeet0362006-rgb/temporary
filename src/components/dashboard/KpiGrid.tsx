@@ -1,6 +1,17 @@
-import { AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  ReceiptText,
+  TrendingUp,
+  Wallet,
+} from 'lucide-react';
 import type { DashboardKPI } from '../../types/dashboard';
 import { formatINR, formatSignedPercent } from '../../utils/formatters';
+import { AnimatedNumber } from '../motion/AnimatedNumber';
+import { Reveal } from '../motion/Reveal';
+import { Card } from '../ui/Card';
 
 interface KpiGridProps {
   kpis: DashboardKPI | null;
@@ -9,7 +20,7 @@ interface KpiGridProps {
 }
 
 /**
- * Unified hairline-divided KPI strip.
+ * Hero Total Sales panel plus three compact secondary tiles.
  * Shows "—" cleanly when no records are recorded yet (never fake numbers).
  */
 export function KpiGrid({ kpis, periodLabel, onViewInventory }: KpiGridProps) {
@@ -17,136 +28,173 @@ export function KpiGrid({ kpis, periodLabel, onViewInventory }: KpiGridProps) {
   const expensesLower = kpis ? kpis.expensesDeltaPercent <= 0 : true;
 
   return (
-    <section
-      aria-label="Key business metrics"
-      className="bg-white border border-[#E2E4E9] rounded-[8px] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 divide-[#E2E4E9] overflow-hidden"
-    >
-      {/* Total Sales */}
-      <div className="p-5 sm:border-r sm:border-b xl:border-b-0 border-[#E2E4E9] flex flex-col justify-between gap-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[#5C6470]">Total Sales</span>
-          {kpis && (
-            <span className="text-[11px] text-[#5C6470] font-[var(--font-mono)] tabular-nums">
-              {kpis.billsCount} bills
-            </span>
-          )}
-        </div>
-        <div className="font-[var(--font-mono)] text-[28px] sm:text-[30px] leading-[1.1] font-semibold text-[#161920] tabular-nums tracking-[-0.025em]">
-          {kpis ? formatINR(kpis.totalSales) : '—'}
-        </div>
-        <div className="flex items-center gap-1.5 text-[12px]">
-          {kpis ? (
-            <>
-              <span
-                className={`inline-flex items-center gap-0.5 font-medium tabular-nums ${
-                  salesPositive ? 'text-[#166534]' : 'text-[#B42318]'
-                }`}
-              >
-                {salesPositive ? (
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+    <section aria-label="Key business metrics" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      {/* Total Sales — hero KPI */}
+      <Reveal className="lg:col-span-5 h-full">
+        <div className="h-full bg-ink text-on-ink rounded-panel p-5 sm:p-6 shadow-card flex flex-col justify-between gap-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="font-[var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.12em] text-on-ink-muted">
+                Total Sales
+              </div>
+              <div className="mt-3 font-[var(--font-mono)] text-[34px] sm:text-[40px] leading-none font-semibold tabular-nums tracking-[-0.03em] text-on-ink">
+                {kpis ? (
+                  <AnimatedNumber value={kpis.totalSales} format={(value) => formatINR(value)} />
                 ) : (
-                  <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="text-on-ink-muted">&mdash;</span>
                 )}
-                {formatSignedPercent(kpis.salesDeltaPercent)}
-              </span>
-              <span className="text-[#5C6470] truncate">vs previous period</span>
-            </>
-          ) : (
-            <span className="text-[#5C6470]">No sales data available</span>
-          )}
-        </div>
-      </div>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-on-ink-line bg-ink-hover px-2.5 py-1 text-[11px] font-[var(--font-mono)] text-on-ink-muted whitespace-nowrap">
+              <ReceiptText className="w-3 h-3" aria-hidden="true" />
+              {kpis ? `${kpis.billsCount} bills` : 'No bills yet'}
+            </span>
+          </div>
 
-      {/* Estimated Net Profit */}
-      <div className="p-5 sm:border-b xl:border-b-0 xl:border-r border-[#E2E4E9] flex flex-col justify-between gap-2.5">
-        <div className="text-[12px] font-medium text-[#5C6470]">Estimated Net Profit</div>
-        <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-[#161920] tabular-nums tracking-[-0.02em]">
-          {kpis ? formatINR(kpis.netProfit) : '—'}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]">
+            {kpis ? (
+              <>
+                <span
+                  className={`inline-flex items-center gap-0.5 font-medium tabular-nums ${
+                    salesPositive ? 'text-positive-on-dark' : 'text-danger-on-dark'
+                  }`}
+                >
+                  {salesPositive ? (
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  {formatSignedPercent(kpis.salesDeltaPercent)}
+                </span>
+                <span className="text-on-ink-muted">vs previous period</span>
+                {periodLabel && (
+                  <>
+                    <span className="text-on-ink-muted" aria-hidden="true">
+                      &middot;
+                    </span>
+                    <span className="text-on-ink-muted truncate">{periodLabel}</span>
+                  </>
+                )}
+              </>
+            ) : (
+              <span className="text-on-ink-muted">No sales data available</span>
+            )}
+          </div>
         </div>
-        <div className="flex items-center gap-1.5 text-[12px] text-[#5C6470] truncate">
-          {kpis ? (
-            <>
-              <span className="font-medium text-[#166534] font-[var(--font-mono)] tabular-nums">
-                {kpis.profitMarginPercent.toFixed(1)}%
-              </span>
-              <span>margin</span>
-              {periodLabel && (
-                <>
-                  <span className="text-[#CBCFD8]" aria-hidden="true">&middot;</span>
-                  <span className="truncate">{periodLabel.split('(')[0].trim()}</span>
-                </>
+      </Reveal>
+
+      {/* Secondary tiles */}
+      <Reveal className="lg:col-span-7" delay={0.06}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 h-full">
+          {/* Estimated Net Profit */}
+          <Card className="p-5 flex flex-col justify-between gap-3 h-full">
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-[12px] font-medium text-ink-muted">Estimated Net Profit</span>
+              <TrendingUp className="w-4 h-4 text-ink-faint shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-ink tabular-nums tracking-[-0.02em]">
+              {kpis ? (
+                <AnimatedNumber value={kpis.netProfit} format={(value) => formatINR(value)} />
+              ) : (
+                '—'
               )}
-            </>
-          ) : (
-            <span>No profit data available</span>
-          )}
-        </div>
-      </div>
+            </div>
+            <div className="flex items-center gap-1.5 text-[12px] text-ink-muted truncate">
+              {kpis ? (
+                <>
+                  <span className="font-medium text-positive font-[var(--font-mono)] tabular-nums">
+                    {kpis.profitMarginPercent.toFixed(1)}%
+                  </span>
+                  <span>margin</span>
+                  {periodLabel && (
+                    <>
+                      <span className="text-line-strong" aria-hidden="true">
+                        &middot;
+                      </span>
+                      <span className="truncate">{periodLabel.split('(')[0].trim()}</span>
+                    </>
+                  )}
+                </>
+              ) : (
+                <span>No profit data available</span>
+              )}
+            </div>
+          </Card>
 
-      {/* Total Expenses */}
-      <div className="p-5 sm:border-r border-[#E2E4E9] flex flex-col justify-between gap-2.5">
-        <div className="text-[12px] font-medium text-[#5C6470]">Total Expenses</div>
-        <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-[#161920] tabular-nums tracking-[-0.02em]">
-          {kpis ? formatINR(kpis.totalExpenses) : '—'}
-        </div>
-        <div className="flex items-center gap-1.5 text-[12px]">
-          {kpis ? (
-            <>
-              <span
-                className={`inline-flex items-center gap-0.5 font-medium tabular-nums ${
-                  expensesLower ? 'text-[#166534]' : 'text-[#A16207]'
-                }`}
+          {/* Total Expenses */}
+          <Card className="p-5 flex flex-col justify-between gap-3 h-full">
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-[12px] font-medium text-ink-muted">Total Expenses</span>
+              <Wallet className="w-4 h-4 text-ink-faint shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-ink tabular-nums tracking-[-0.02em]">
+              {kpis ? (
+                <AnimatedNumber value={kpis.totalExpenses} format={(value) => formatINR(value)} />
+              ) : (
+                '—'
+              )}
+            </div>
+            <div className="flex items-center gap-1.5 text-[12px]">
+              {kpis ? (
+                <>
+                  <span
+                    className={`inline-flex items-center gap-0.5 font-medium tabular-nums ${
+                      expensesLower ? 'text-positive' : 'text-warning'
+                    }`}
+                  >
+                    {expensesLower ? (
+                      <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                    {formatSignedPercent(kpis.expensesDeltaPercent)}
+                  </span>
+                  <span className="text-ink-muted truncate">operating costs</span>
+                </>
+              ) : (
+                <span className="text-ink-muted">No expense records available</span>
+              )}
+            </div>
+          </Card>
+
+          {/* Low Stock Items */}
+          <Card className="p-5 flex flex-col justify-between gap-3 h-full">
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-[12px] font-medium text-ink-muted">Low Stock Items</span>
+              <button
+                type="button"
+                onClick={onViewInventory}
+                className="inline-flex items-center gap-0.5 text-[12px] font-medium text-sapphire hover:text-sapphire-hover hover:underline cursor-pointer whitespace-nowrap -mt-0.5"
               >
-                {kpis.expensesDeltaPercent <= 0 ? (
-                  <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-                ) : (
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                )}
-                {formatSignedPercent(kpis.expensesDeltaPercent)}
-              </span>
-              <span className="text-[#5C6470] truncate">operating costs</span>
-            </>
-          ) : (
-            <span className="text-[#5C6470]">No expense records available</span>
-          )}
+                Review
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-ink tabular-nums tracking-[-0.02em]">
+              {kpis ? (
+                <>
+                  <AnimatedNumber value={kpis.lowStockCount} format={(value) => String(Math.round(value))} />{' '}
+                  <span className="text-[14px] font-normal text-ink-muted">items</span>
+                </>
+              ) : (
+                '—'
+              )}
+            </div>
+            <div className="flex items-center gap-1.5 text-[12px]">
+              {kpis ? (
+                <span className="inline-flex items-center gap-1.5 text-warning font-medium truncate">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  {kpis.outOfStockCount > 0
+                    ? `${kpis.outOfStockCount} out of stock · reorder soon`
+                    : 'At or below reorder threshold'}
+                </span>
+              ) : (
+                <span className="text-ink-muted">No inventory data available</span>
+              )}
+            </div>
+          </Card>
         </div>
-      </div>
-
-      {/* Low Stock Items */}
-      <div className="p-5 flex flex-col justify-between gap-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[#5C6470]">Low Stock Items</span>
-          <button
-            type="button"
-            onClick={onViewInventory}
-            className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#254E8A] hover:text-[#1C3D6E] hover:underline cursor-pointer whitespace-nowrap"
-          >
-            Review
-            <ArrowRight className="w-3 h-3" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="font-[var(--font-mono)] text-[24px] leading-[1.15] font-semibold text-[#161920] tabular-nums tracking-[-0.02em]">
-          {kpis ? (
-            <>
-              {kpis.lowStockCount} <span className="text-[14px] font-normal text-[#5C6470]">items</span>
-            </>
-          ) : (
-            '—'
-          )}
-        </div>
-        <div className="flex items-center gap-1.5 text-[12px]">
-          {kpis ? (
-            <span className="inline-flex items-center gap-1.5 text-[#A16207] font-medium truncate">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {kpis.outOfStockCount > 0
-                ? `${kpis.outOfStockCount} out of stock · reorder soon`
-                : 'At or below reorder threshold'}
-            </span>
-          ) : (
-            <span className="text-[#5C6470]">No inventory data available</span>
-          )}
-        </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

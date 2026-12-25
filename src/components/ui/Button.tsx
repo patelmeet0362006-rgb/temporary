@@ -1,7 +1,15 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';
 
-type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ai' | 'danger' | 'ghost' | 'inverted';
+type ButtonVariant =
+  | 'brand'
+  | 'primary'
+  | 'accent'
+  | 'secondary'
+  | 'ai'
+  | 'danger'
+  | 'ghost'
+  | 'inverted';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,13 +20,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-[#161920] text-white border border-transparent hover:bg-[#272C36]',
-  accent: 'bg-[#254E8A] text-white border border-transparent hover:bg-[#1C3D6E]',
-  secondary: 'bg-white text-[#161920] border border-[#CBCFD8] hover:bg-[#F8F9FB]',
-  ai: 'bg-[#5B4394] text-white border border-transparent hover:bg-[#4A357A]',
-  danger: 'bg-white text-[#B42318] border border-[#FECACA] hover:bg-[#FEF3F2]',
-  ghost: 'bg-transparent text-[#343942] border border-transparent hover:bg-[#ECEEF2]',
-  inverted: 'bg-white text-[#161920] border border-transparent hover:bg-[#F4F5F7]',
+  brand: 'bg-sapphire text-white border border-transparent hover:bg-sapphire-hover',
+  primary: 'bg-ink text-white border border-transparent hover:bg-ink-hover',
+  accent: 'bg-sapphire text-white border border-transparent hover:bg-sapphire-hover',
+  secondary: 'bg-surface text-ink border border-line-strong hover:bg-surface-muted',
+  ai: 'bg-iris text-white border border-transparent hover:bg-iris-hover',
+  danger: 'bg-surface text-danger border border-danger-border hover:bg-danger-soft',
+  ghost: 'bg-transparent text-ink-soft border border-transparent hover:bg-rail',
+  inverted: 'bg-surface text-ink border border-transparent hover:bg-canvas',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -41,7 +50,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-[6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap shrink-0 transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />}
